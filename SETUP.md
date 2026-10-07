@@ -1,6 +1,5 @@
 # Benchmark setup
 
-This setup follows the advisor's direction to start directly with tau2/tau3.
 The maintained upstream is [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench), which now contains the tau3 release while retaining the `tau2` package and command names.
 
 - Upstream package: `tau2==1.0.1`
