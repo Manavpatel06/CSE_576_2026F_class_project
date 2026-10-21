@@ -27,3 +27,21 @@
 ## Next
 - Positive control (rewrite the final sentence to name another tool); alternative filler; tool+argument scoring;
   check what the final sentences contain (IDs? restated policy?) to answer RQ2's "which parts" directly.
+
+## Follow-up: last-sentence ablation + positive control (job 66257426, same 37 points; file tau_control.csv)
+| condition | P(gold) | P(alt) | margin | argmax=gold | argmax=alt |
+|---|---|---|---|---|---|
+| full trace | 0.996 | 0.004 | 9.52 | 100% | 0% |
+| no trace | 0.678 | 0.144 | 1.42 | 68% | 14% |
+| last sentence -> filler | 0.972 | 0.026 | 8.50 | 97% | 3% |
+| one random other sentence -> filler (x3) | 0.988 | 0.010 | 9.35 | 100% | 0% |
+| last sentence rewritten for runner-up tool, no tool name | 0.881 | 0.119 | 5.88 | 89% | 11% |
+| last sentence = "So the right next step is to call <runner-up>." | 0.496 | 0.503 | -1.02 | 49% | 51% |
+(alt = runner-up tool under the full trace)
+
+- Positive control works: naming another tool in the conclusion flips 51% of decisions -> the pipeline is sound and the trace can steer the call.
+- A semantic counterfactual conclusion (same action described, no tool name) flips only 11% and cuts the margin 9.5 -> 5.9.
+- Removing just the last sentence barely matters (margin 9.5 -> 8.5); it hurts more than removing a random sentence on 23/37 points (sign test p = 0.19, n.s.).
+- Reading: the decision lives in the END of the trace but is REDUNDANT across the last several sentences (consistent with backward
+  unmasking needing 3-8 sentences); no single sentence is necessary. Final sentences typically restate the planned action plus
+  its identifier (e.g. 'Let me check the details of WUNA5K first.').

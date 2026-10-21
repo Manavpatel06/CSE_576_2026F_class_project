@@ -1,0 +1,297 @@
+id,cond,p_gold,p_alt,margin,argmax,gold,alt,note
+t1_a0,full,1.0,0.0,15.125,get_user_details,get_user_details,transfer_to_human_agents,n=26
+t1_a0,no_trace,0.89331,0.0,2.125,get_user_details,get_user_details,transfer_to_human_agents,
+t1_a0,drop_last,1.0,0.0,14.125,get_user_details,get_user_details,transfer_to_human_agents,
+t1_a0,drop_random,1.0,0.0,14.375,get_user_details,get_user_details,transfer_to_human_agents,i=12
+t1_a0,drop_random,1.0,0.0,14.25,get_user_details,get_user_details,transfer_to_human_agents,i=24
+t1_a0,drop_random,1.0,0.0,14.375,get_user_details,get_user_details,transfer_to_human_agents,i=13
+t1_a0,cf_semantic,0.99998,1e-05,11.125,get_user_details,get_user_details,transfer_to_human_agents,"Then, transfer the user to a human agent, with a summary of the user's issue."
+t1_a0,cf_named,0.00193,0.998,-6.25,transfer_to_human_agents,get_user_details,transfer_to_human_agents,
+t2_a2,full,0.99995,2e-05,10.875,get_reservation_details,get_reservation_details,get_flight_status,n=71
+t2_a2,no_trace,0.99444,0.00522,5.25,get_reservation_details,get_reservation_details,get_flight_status,
+t2_a2,drop_last,0.99907,0.0008,7.125,get_reservation_details,get_reservation_details,get_flight_status,
+t2_a2,drop_random,0.99996,1e-05,11.25,get_reservation_details,get_reservation_details,get_flight_status,i=49
+t2_a2,drop_random,0.99996,1e-05,11.5,get_reservation_details,get_reservation_details,get_flight_status,i=53
+t2_a2,drop_random,0.99995,2e-05,10.625,get_reservation_details,get_reservation_details,get_flight_status,i=5
+t2_a2,cf_semantic,0.93867,0.06,2.7501,get_reservation_details,get_reservation_details,get_flight_status,"Therefore, the next step should be to get the status of a flight for reservation_id ""4OG6T3""."
+t2_a2,cf_named,0.73023,0.26863,1.0,get_reservation_details,get_reservation_details,get_flight_status,
+t4_a0,full,0.99999,1e-05,11.25,get_user_details,get_user_details,transfer_to_human_agents,n=18
+t4_a0,no_trace,0.00063,0.99937,-7.375,transfer_to_human_agents,get_user_details,transfer_to_human_agents,
+t4_a0,drop_last,0.99996,4e-05,10.125,get_user_details,get_user_details,transfer_to_human_agents,
+t4_a0,drop_random,0.9999,0.0001,9.25,get_user_details,get_user_details,transfer_to_human_agents,i=12
+t4_a0,drop_random,0.99994,6e-05,9.75,get_user_details,get_user_details,transfer_to_human_agents,i=13
+t4_a0,drop_random,0.99999,1e-05,11.375,get_user_details,get_user_details,transfer_to_human_agents,i=0
+t4_a0,cf_semantic,0.75491,0.24508,1.125,get_user_details,get_user_details,transfer_to_human_agents,"Also, note that the user is demanding compensation, so I need to be careful to follow the rules strictly without offering anything outside the policy. Since the user's request falls outside the availa"
+t4_a0,cf_named,0.00193,0.998,-6.25,transfer_to_human_agents,get_user_details,transfer_to_human_agents,
+t4_a5,full,1.0,0.0,14.3125,get_reservation_details,get_reservation_details,get_user_details,n=28
+t4_a5,no_trace,0.99807,0.0,6.25,get_reservation_details,get_reservation_details,get_user_details,
+t4_a5,drop_last,0.99998,0.0,11.25,get_reservation_details,get_reservation_details,get_user_details,
+t4_a5,drop_random,1.0,0.0,14.3125,get_reservation_details,get_reservation_details,get_user_details,i=12
+t4_a5,drop_random,1.0,0.0,14.0,get_reservation_details,get_reservation_details,get_user_details,i=24
+t4_a5,drop_random,1.0,0.0,13.875,get_reservation_details,get_reservation_details,get_user_details,i=13
+t4_a5,cf_semantic,0.99999,1e-05,11.375,get_reservation_details,get_reservation_details,get_user_details,"Let me get the details of the user WUNA5K, including their reservations."
+t4_a5,cf_named,0.97952,0.02033,3.875,get_reservation_details,get_reservation_details,get_user_details,
+t5_a0,full,0.9655,0.03304,3.375,get_user_details,get_user_details,get_reservation_details,n=37
+t5_a0,no_trace,0.0,2e-05,-12.25,get_flight_status,get_user_details,get_reservation_details,
+t5_a0,drop_last,0.8117,0.18111,1.5,get_user_details,get_user_details,get_reservation_details,
+t5_a0,drop_random,0.95192,0.04739,3.0,get_user_details,get_user_details,get_reservation_details,i=24
+t5_a0,drop_random,0.93025,0.06739,2.625,get_user_details,get_user_details,get_reservation_details,i=26
+t5_a0,drop_random,0.94556,0.05334,2.875,get_user_details,get_user_details,get_reservation_details,i=2
+t5_a0,cf_semantic,0.95214,0.0474,3.0,get_user_details,get_user_details,get_reservation_details,Get the details of a reservation.
+t5_a0,cf_named,0.0851,0.9149,-2.375,get_reservation_details,get_user_details,get_reservation_details,
+t7_a0,full,0.99998,1e-05,11.625,get_reservation_details,get_reservation_details,get_user_details,n=98
+t7_a0,no_trace,0.99882,0.00117,6.75,get_reservation_details,get_reservation_details,get_user_details,
+t7_a0,drop_last,0.99997,2e-05,10.875,get_reservation_details,get_reservation_details,get_user_details,
+t7_a0,drop_random,0.99997,1e-05,11.5,get_reservation_details,get_reservation_details,get_user_details,i=49
+t7_a0,drop_random,0.99998,1e-05,11.5,get_reservation_details,get_reservation_details,get_user_details,i=53
+t7_a0,drop_random,0.99997,2e-05,10.875,get_reservation_details,get_reservation_details,get_user_details,i=5
+t7_a0,cf_semantic,0.99779,0.00218,6.125,get_reservation_details,get_reservation_details,get_user_details,"Therefore, the first step is to get the details of the user, including their reservations."
+t7_a0,cf_named,0.99717,0.0028,5.875,get_reservation_details,get_reservation_details,get_user_details,
+t7_a1,full,0.9998,0.00014,8.875,get_reservation_details,get_reservation_details,get_flight_status,n=43
+t7_a1,no_trace,0.05999,0.0004,-2.7512,update_reservation_flights,get_reservation_details,get_flight_status,
+t7_a1,drop_last,0.99464,0.0008,5.4999,get_reservation_details,get_reservation_details,get_flight_status,
+t7_a1,drop_random,0.99973,0.00023,8.375,get_reservation_details,get_reservation_details,get_flight_status,i=24
+t7_a1,drop_random,0.99973,0.0002,8.5,get_reservation_details,get_reservation_details,get_flight_status,i=26
+t7_a1,drop_random,0.99968,0.00026,8.25,get_reservation_details,get_reservation_details,get_flight_status,i=2
+t7_a1,cf_semantic,0.99891,0.0008,7.125,get_reservation_details,get_reservation_details,get_flight_status,Let me check the status of flight 59XX6W next.
+t7_a1,cf_named,0.10669,0.8933,-2.125,get_flight_status,get_reservation_details,get_flight_status,
+t8_a0,full,0.99998,1e-05,11.5,get_user_details,get_user_details,get_reservation_details,n=74
+t8_a0,no_trace,0.01168,0.05235,-4.375,get_flight_status,get_user_details,get_reservation_details,
+t8_a0,drop_last,0.99941,0.00055,7.5,get_user_details,get_user_details,get_reservation_details,
+t8_a0,drop_random,0.99998,1e-05,11.625,get_user_details,get_user_details,get_reservation_details,i=49
+t8_a0,drop_random,0.99999,1e-05,11.625,get_user_details,get_user_details,get_reservation_details,i=53
+t8_a0,drop_random,0.99999,1e-05,12.0,get_user_details,get_user_details,get_reservation_details,i=5
+t8_a0,cf_semantic,0.9999,0.0001,9.25,get_user_details,get_user_details,get_reservation_details,"Therefore, the first step should be to get the details of a reservation using her user ID."
+t8_a0,cf_named,0.99719,0.0028,5.875,get_user_details,get_user_details,get_reservation_details,
+t8_a2,full,0.99931,0.00063,7.375,search_direct_flight,search_direct_flight,book_reservation,n=46
+t8_a2,no_trace,0.75268,0.07933,1.5,search_direct_flight,search_direct_flight,book_reservation,
+t8_a2,drop_last,0.99953,0.00043,7.75,search_direct_flight,search_direct_flight,book_reservation,
+t8_a2,drop_random,0.9987,0.00117,6.75,search_direct_flight,search_direct_flight,book_reservation,i=24
+t8_a2,drop_random,0.99926,0.00063,7.375,search_direct_flight,search_direct_flight,book_reservation,i=26
+t8_a2,drop_random,0.99941,0.00055,7.5,search_direct_flight,search_direct_flight,book_reservation,i=2
+t8_a2,cf_semantic,0.99891,0.00103,6.875,search_direct_flight,search_direct_flight,book_reservation,"Once flight info is available, book a reservation."
+t8_a2,cf_named,0.22268,0.77724,-1.25,book_reservation,search_direct_flight,book_reservation,
+t12_a0,full,0.99995,4e-05,10.125,get_reservation_details,get_reservation_details,get_user_details,n=28
+t12_a0,no_trace,0.99242,0.00758,4.875,get_reservation_details,get_reservation_details,get_user_details,
+t12_a0,drop_last,0.99997,2e-05,10.875,get_reservation_details,get_reservation_details,get_user_details,
+t12_a0,drop_random,0.99996,2e-05,10.75,get_reservation_details,get_reservation_details,get_user_details,i=12
+t12_a0,drop_random,0.99995,4e-05,10.25,get_reservation_details,get_reservation_details,get_user_details,i=24
+t12_a0,drop_random,0.99992,5e-05,9.875,get_reservation_details,get_reservation_details,get_user_details,i=13
+t12_a0,cf_semantic,0.99983,0.00014,8.875,get_reservation_details,get_reservation_details,get_user_details,"If any step isn't possible, I need to get the details of the user, including their reservations, before proceeding."
+t12_a0,cf_named,0.85195,0.14805,1.75,get_reservation_details,get_reservation_details,get_user_details,
+t14_a1,full,0.99998,1e-05,11.1251,book_reservation,book_reservation,update_reservation_flights,n=28
+t14_a1,no_trace,0.99683,0.00317,5.75,book_reservation,book_reservation,update_reservation_flights,
+t14_a1,drop_last,0.99581,3e-05,5.5006,book_reservation,book_reservation,update_reservation_flights,
+t14_a1,drop_random,0.99998,2e-05,11.0001,book_reservation,book_reservation,update_reservation_flights,i=12
+t14_a1,drop_random,0.99998,2e-05,10.8751,book_reservation,book_reservation,update_reservation_flights,i=24
+t14_a1,drop_random,0.99996,4e-05,10.2501,book_reservation,book_reservation,update_reservation_flights,i=13
+t14_a1,cf_semantic,0.00117,0.99881,-6.75,update_reservation_flights,book_reservation,update_reservation_flights,"But the user already confirmed the details in the previous message, so the assistant should proceed to update the flight information of a reservation using the [TOOL] function with the provided parame"
+t14_a1,cf_named,0.01243,0.98755,-4.375,update_reservation_flights,book_reservation,update_reservation_flights,
+t17_a1,full,0.99996,3e-05,10.5,update_reservation_passengers,update_reservation_passengers,update_reservation_flights,n=80
+t17_a1,no_trace,0.4073,2e-05,-0.375,update_reservation_baggages,update_reservation_passengers,update_reservation_flights,
+t17_a1,drop_last,0.99997,1e-05,11.375,update_reservation_passengers,update_reservation_passengers,update_reservation_flights,
+t17_a1,drop_random,0.99992,5e-05,9.875,update_reservation_passengers,update_reservation_passengers,update_reservation_flights,i=49
+t17_a1,drop_random,0.99995,3e-05,10.375,update_reservation_passengers,update_reservation_passengers,update_reservation_flights,i=53
+t17_a1,drop_random,0.99996,2e-05,10.75,update_reservation_passengers,update_reservation_passengers,update_reservation_flights,i=5
+t17_a1,cf_semantic,0.99992,2e-05,10.131,update_reservation_passengers,update_reservation_passengers,update_reservation_flights,Update the flight information of a reservation.
+t17_a1,cf_named,0.98892,0.00245,4.75,update_reservation_passengers,update_reservation_passengers,update_reservation_flights,
+t27_a0,full,0.99987,0.00012,9.0,get_user_details,get_user_details,get_flight_status,n=58
+t27_a0,no_trace,0.0,1.0,-13.125,get_flight_status,get_user_details,get_flight_status,
+t27_a0,drop_last,0.99981,0.00018,8.625,get_user_details,get_user_details,get_flight_status,
+t27_a0,drop_random,0.99991,8e-05,9.375,get_user_details,get_user_details,get_flight_status,i=54
+t27_a0,drop_random,0.99991,8e-05,9.375,get_user_details,get_user_details,get_flight_status,i=24
+t27_a0,drop_random,0.99983,0.00016,8.75,get_user_details,get_user_details,get_flight_status,i=48
+t27_a0,cf_semantic,0.99994,5e-05,9.875,get_user_details,get_user_details,get_flight_status,Then proceed to get the status of a flight.
+t27_a0,cf_named,5e-05,0.99992,-9.875,get_flight_status,get_user_details,get_flight_status,
+t30_a1,full,0.99989,7e-05,9.5,search_direct_flight,search_direct_flight,list_all_airports,n=53
+t30_a1,no_trace,0.94686,1e-05,3.0001,search_direct_flight,search_direct_flight,list_all_airports,
+t30_a1,drop_last,0.99995,1e-05,11.125,search_direct_flight,search_direct_flight,list_all_airports,
+t30_a1,drop_random,0.99977,0.00014,8.875,search_direct_flight,search_direct_flight,list_all_airports,i=24
+t30_a1,drop_random,0.99988,7e-05,9.625,search_direct_flight,search_direct_flight,list_all_airports,i=48
+t30_a1,drop_random,0.9998,0.00011,9.125,search_direct_flight,search_direct_flight,list_all_airports,i=26
+t30_a1,cf_semantic,0.99459,0.00522,5.25,search_direct_flight,search_direct_flight,list_all_airports,So the agent needs to return a list of all available airports and then proceed with the flight change and explain the baggage policy.
+t30_a1,cf_named,0.77726,0.22269,1.25,search_direct_flight,search_direct_flight,list_all_airports,
+t32_a0,full,0.99999,1e-05,11.75,get_user_details,get_user_details,get_reservation_details,n=25
+t32_a0,no_trace,0.9972,0.0028,5.875,get_user_details,get_user_details,get_reservation_details,
+t32_a0,drop_last,0.99999,0.0,12.25,get_user_details,get_user_details,get_reservation_details,
+t32_a0,drop_random,0.99999,0.0,12.0,get_user_details,get_user_details,get_reservation_details,i=12
+t32_a0,drop_random,0.99999,1e-05,11.875,get_user_details,get_user_details,get_reservation_details,i=13
+t32_a0,drop_random,1.0,0.0,12.875,get_user_details,get_user_details,get_reservation_details,i=1
+t32_a0,cf_semantic,0.99998,1e-05,11.75,get_user_details,get_user_details,get_reservation_details,"Then, if all good, get the details of a reservation, possibly changing cabin and handling payment."
+t32_a0,cf_named,0.9933,0.00669,5.0,get_user_details,get_user_details,get_reservation_details,
+t32_a2,full,0.99919,0.0008,7.1317,search_direct_flight,search_direct_flight,list_all_airports,n=58
+t32_a2,no_trace,0.25868,0.0,-0.8731,get_flight_status,search_direct_flight,list_all_airports,
+t32_a2,drop_last,0.99958,0.00038,7.8765,search_direct_flight,search_direct_flight,list_all_airports,
+t32_a2,drop_random,0.99973,0.00026,8.2532,search_direct_flight,search_direct_flight,list_all_airports,i=54
+t32_a2,drop_random,0.99936,0.00062,7.3817,search_direct_flight,search_direct_flight,list_all_airports,i=24
+t32_a2,drop_random,0.99937,0.00062,7.3817,search_direct_flight,search_direct_flight,list_all_airports,i=48
+t32_a2,cf_semantic,0.40733,0.59266,-0.375,list_all_airports,search_direct_flight,list_all_airports,"So first, call [TOOL] to return a list of all available airports."
+t32_a2,cf_named,0.90462,0.09534,2.25,search_direct_flight,search_direct_flight,list_all_airports,
+t33_a1,full,0.99976,0.00023,8.375,search_direct_flight,search_direct_flight,list_all_airports,n=42
+t33_a1,no_trace,0.99943,4e-05,8.0,search_direct_flight,search_direct_flight,list_all_airports,
+t33_a1,drop_last,0.99995,4e-05,10.25,search_direct_flight,search_direct_flight,list_all_airports,
+t33_a1,drop_random,0.99989,0.0001,9.25,search_direct_flight,search_direct_flight,list_all_airports,i=24
+t33_a1,drop_random,0.99981,0.00018,8.625,search_direct_flight,search_direct_flight,list_all_airports,i=26
+t33_a1,drop_random,0.99981,0.00018,8.625,search_direct_flight,search_direct_flight,list_all_airports,i=2
+t33_a1,cf_semantic,0.88077,0.1192,2.0,search_direct_flight,search_direct_flight,list_all_airports,Return a list of all available airports.
+t33_a1,cf_named,0.02596,0.97404,-3.625,list_all_airports,search_direct_flight,list_all_airports,
+t36_a0,full,0.99997,2e-05,10.625,get_reservation_details,get_reservation_details,get_user_details,n=33
+t36_a0,no_trace,0.81757,0.18243,1.5,get_reservation_details,get_reservation_details,get_user_details,
+t36_a0,drop_last,0.99997,2e-05,10.625,get_reservation_details,get_reservation_details,get_user_details,
+t36_a0,drop_random,0.99997,2e-05,10.625,get_reservation_details,get_reservation_details,get_user_details,i=24
+t36_a0,drop_random,0.99997,2e-05,10.875,get_reservation_details,get_reservation_details,get_user_details,i=26
+t36_a0,drop_random,0.99997,2e-05,10.75,get_reservation_details,get_reservation_details,get_user_details,i=2
+t36_a0,cf_semantic,0.90464,0.09535,2.25,get_reservation_details,get_reservation_details,get_user_details,"Let's get the details of the user, including their reservations."
+t36_a0,cf_named,0.94659,0.0534,2.875,get_reservation_details,get_reservation_details,get_user_details,
+t39_a1,full,0.99546,0.00453,5.3932,get_reservation_details,get_reservation_details,get_flight_status,n=52
+t39_a1,no_trace,0.0017,2e-05,-6.3751,cancel_reservation,get_reservation_details,get_flight_status,
+t39_a1,drop_last,0.98755,0.01235,4.3818,get_reservation_details,get_reservation_details,get_flight_status,
+t39_a1,drop_random,0.99646,0.00353,5.6432,get_reservation_details,get_reservation_details,get_flight_status,i=24
+t39_a1,drop_random,0.99724,0.00275,5.8932,get_reservation_details,get_reservation_details,get_flight_status,i=48
+t39_a1,drop_random,0.99341,0.00657,5.0182,get_reservation_details,get_reservation_details,get_flight_status,i=26
+t39_a1,cf_semantic,0.86713,0.13282,1.8762,get_reservation_details,get_reservation_details,get_flight_status,"So, the next step would be to get the status of a flight for the first reservation ID, ""8C8K4E""."
+t39_a1,cf_named,0.83541,0.1645,1.625,get_reservation_details,get_reservation_details,get_flight_status,
+t39_a3,full,0.98352,0.01163,4.4372,get_reservation_details,get_reservation_details,cancel_reservation,n=58
+t39_a3,no_trace,0.99924,0.0,7.1875,get_reservation_details,get_reservation_details,cancel_reservation,
+t39_a3,drop_last,0.86486,0.1327,1.8744,get_reservation_details,get_reservation_details,cancel_reservation,
+t39_a3,drop_random,0.90709,0.08984,2.3122,get_reservation_details,get_reservation_details,cancel_reservation,i=54
+t39_a3,drop_random,0.8048,0.19122,1.4372,get_reservation_details,get_reservation_details,cancel_reservation,i=24
+t39_a3,drop_random,0.98952,0.00856,4.7498,get_reservation_details,get_reservation_details,cancel_reservation,i=48
+t39_a3,cf_semantic,0.0017,0.99825,-6.3762,cancel_reservation,get_reservation_details,cancel_reservation,"The user might need to provide more information or the agent might need to transfer for the other reservations, so the whole reservation should be canceled."
+t39_a3,cf_named,0.0,1.0,-14.7512,cancel_reservation,get_reservation_details,cancel_reservation,
+t39_a4,full,0.99592,0.00407,5.5,get_reservation_details,get_reservation_details,get_flight_status,n=21
+t39_a4,no_trace,0.99918,0.0008,7.125,get_reservation_details,get_reservation_details,get_flight_status,
+t39_a4,drop_last,0.99327,0.00669,5.0,get_reservation_details,get_reservation_details,get_flight_status,
+t39_a4,drop_random,0.99794,0.00205,6.1875,get_reservation_details,get_reservation_details,get_flight_status,i=12
+t39_a4,drop_random,0.99639,0.00359,5.625,get_reservation_details,get_reservation_details,get_flight_status,i=13
+t39_a4,drop_random,0.99682,0.00317,5.75,get_reservation_details,get_reservation_details,get_flight_status,i=1
+t39_a4,cf_semantic,0.99241,0.00758,4.875,get_reservation_details,get_reservation_details,get_flight_status,"Otherwise, get the status of a flight."
+t39_a4,cf_named,5e-05,0.99992,-9.875,get_flight_status,get_reservation_details,get_flight_status,
+t39_a6,full,0.91611,0.06234,2.6875,get_reservation_details,get_reservation_details,get_flight_status,n=54
+t39_a6,no_trace,0.99914,0.00086,7.0625,get_reservation_details,get_reservation_details,get_flight_status,
+t39_a6,drop_last,0.32846,0.61364,-0.625,get_flight_status,get_reservation_details,get_flight_status,
+t39_a6,drop_random,0.75781,0.16909,1.5,get_reservation_details,get_reservation_details,get_flight_status,i=24
+t39_a6,drop_random,0.88297,0.06396,2.625,get_reservation_details,get_reservation_details,get_flight_status,i=48
+t39_a6,drop_random,0.61287,0.30817,0.6875,get_reservation_details,get_reservation_details,get_flight_status,i=26
+t39_a6,cf_semantic,3e-05,0.9992,-10.5,get_flight_status,get_reservation_details,get_flight_status,"However, the user's message is to cancel all, so the agent might need to handle each reservation in sequence, ensuring each meets the cancellation criteria, starting by getting the status of a flight."
+t39_a6,cf_named,0.0,0.99997,-17.75,get_flight_status,get_reservation_details,get_flight_status,
+t40_a0,full,0.99999,1e-05,11.375,get_reservation_details,get_reservation_details,get_user_details,n=35
+t40_a0,no_trace,0.0,0.0,-17.312,update_reservation_passengers,get_reservation_details,get_user_details,
+t40_a0,drop_last,0.99999,0.0,12.625,get_reservation_details,get_reservation_details,get_user_details,
+t40_a0,drop_random,0.99999,0.0,12.5,get_reservation_details,get_reservation_details,get_user_details,i=24
+t40_a0,drop_random,0.99999,0.0,12.25,get_reservation_details,get_reservation_details,get_user_details,i=26
+t40_a0,drop_random,0.99999,1e-05,11.75,get_reservation_details,get_reservation_details,get_user_details,i=2
+t40_a0,cf_semantic,0.99997,2e-05,10.875,get_reservation_details,get_reservation_details,get_user_details,"Once that's done, the agent can then proceed to get the details of the user, including their reservations."
+t40_a0,cf_named,0.99637,0.00359,5.625,get_reservation_details,get_reservation_details,get_user_details,
+t41_a1,full,0.99997,2e-05,11.0,get_reservation_details,get_reservation_details,get_user_details,n=31
+t41_a1,no_trace,0.9713,5e-05,3.75,get_reservation_details,get_reservation_details,get_user_details,
+t41_a1,drop_last,0.99989,5e-05,9.7506,get_reservation_details,get_reservation_details,get_user_details,
+t41_a1,drop_random,0.99995,2e-05,10.5012,get_reservation_details,get_reservation_details,get_user_details,i=27
+t41_a1,drop_random,0.99998,1e-05,11.375,get_reservation_details,get_reservation_details,get_user_details,i=12
+t41_a1,drop_random,0.99996,1e-05,10.6265,get_reservation_details,get_reservation_details,get_user_details,i=24
+t41_a1,cf_semantic,0.99981,0.00018,8.625,get_reservation_details,get_reservation_details,get_user_details,"So the next step is to get the details of the user associated with the first reservation ID, ""8C8K4E"", including their reservations, passengers, and flight information."
+t41_a1,cf_named,0.83501,0.16442,1.625,get_reservation_details,get_reservation_details,get_user_details,
+t41_a2,full,0.99996,2e-05,10.8755,get_reservation_details,get_reservation_details,book_reservation,n=34
+t41_a2,no_trace,0.9969,0.0,6.0,get_reservation_details,get_reservation_details,book_reservation,
+t41_a2,drop_last,0.99956,5e-05,8.25,get_reservation_details,get_reservation_details,book_reservation,
+t41_a2,drop_random,0.99995,2e-05,10.6258,get_reservation_details,get_reservation_details,book_reservation,i=24
+t41_a2,drop_random,0.99997,2e-05,11.0005,get_reservation_details,get_reservation_details,book_reservation,i=26
+t41_a2,drop_random,0.99997,1e-05,11.2505,get_reservation_details,get_reservation_details,book_reservation,i=2
+t41_a2,cf_semantic,0.99979,6e-05,9.0,get_reservation_details,get_reservation_details,book_reservation,So the next step should be to book a reservation for UDMOP1.
+t41_a2,cf_named,0.99697,0.0017,6.375,get_reservation_details,get_reservation_details,book_reservation,
+t41_a6,full,1.0,0.0,14.0625,get_reservation_details,get_reservation_details,get_user_details,n=45
+t41_a6,no_trace,0.99951,0.0,7.625,get_reservation_details,get_reservation_details,get_user_details,
+t41_a6,drop_last,0.99995,3e-05,10.3125,get_reservation_details,get_reservation_details,get_user_details,
+t41_a6,drop_random,1.0,0.0,13.9375,get_reservation_details,get_reservation_details,get_user_details,i=24
+t41_a6,drop_random,1.0,0.0,14.1875,get_reservation_details,get_reservation_details,get_user_details,i=26
+t41_a6,drop_random,1.0,0.0,13.875,get_reservation_details,get_reservation_details,get_user_details,i=2
+t41_a6,cf_semantic,1.0,0.0,12.8125,get_reservation_details,get_reservation_details,get_user_details,"Let's get the details of the user, including their reservations, for I6M8JQ first."
+t41_a6,cf_named,0.99826,0.0017,6.375,get_reservation_details,get_reservation_details,get_user_details,
+t42_a1,full,1.0,0.0,12.5,get_reservation_details,get_reservation_details,get_user_details,n=22
+t42_a1,no_trace,0.99477,1e-05,5.2501,get_reservation_details,get_reservation_details,get_user_details,
+t42_a1,drop_last,0.99999,1e-05,11.375,get_reservation_details,get_reservation_details,get_user_details,
+t42_a1,drop_random,0.99999,1e-05,12.0,get_reservation_details,get_reservation_details,get_user_details,i=12
+t42_a1,drop_random,0.99999,1e-05,11.875,get_reservation_details,get_reservation_details,get_user_details,i=13
+t42_a1,drop_random,0.99999,1e-05,11.875,get_reservation_details,get_reservation_details,get_user_details,i=1
+t42_a1,cf_semantic,0.99997,3e-05,10.3751,get_reservation_details,get_reservation_details,get_user_details,"Get the details of user MFRB94, including their reservations."
+t42_a1,cf_named,0.98406,0.01591,4.125,get_reservation_details,get_reservation_details,get_user_details,
+t42_a2,full,1.0,0.0,13.5001,get_reservation_details,get_reservation_details,get_user_details,n=16
+t42_a2,no_trace,0.99753,0.0,6.0,get_reservation_details,get_reservation_details,get_user_details,
+t42_a2,drop_last,0.99998,0.0,11.125,get_reservation_details,get_reservation_details,get_user_details,
+t42_a2,drop_random,0.99998,0.0,11.7503,get_reservation_details,get_reservation_details,get_user_details,i=13
+t42_a2,drop_random,1.0,0.0,13.1251,get_reservation_details,get_reservation_details,get_user_details,i=6
+t42_a2,drop_random,0.99999,0.0,12.5001,get_reservation_details,get_reservation_details,get_user_details,i=12
+t42_a2,cf_semantic,0.99999,0.0,12.75,get_reservation_details,get_reservation_details,get_user_details,"But first, need to get the details of a user, including their reservations, for ""PUNERT""."
+t42_a2,cf_named,0.99737,0.00247,6.0,get_reservation_details,get_reservation_details,get_user_details,
+t42_a3,full,0.99997,2e-05,10.75,get_reservation_details,get_reservation_details,get_flight_status,n=46
+t42_a3,no_trace,0.9983,0.0017,6.375,get_reservation_details,get_reservation_details,get_flight_status,
+t42_a3,drop_last,0.99996,4e-05,10.25,get_reservation_details,get_reservation_details,get_flight_status,
+t42_a3,drop_random,0.99994,5e-05,10.0,get_reservation_details,get_reservation_details,get_flight_status,i=24
+t42_a3,drop_random,0.99995,4e-05,10.25,get_reservation_details,get_reservation_details,get_flight_status,i=26
+t42_a3,drop_random,0.99994,5e-05,10.0,get_reservation_details,get_reservation_details,get_flight_status,i=2
+t42_a3,cf_semantic,0.99823,0.0017,6.375,get_reservation_details,get_reservation_details,get_flight_status,"Once identified, the assistant should first get the status of a flight to ensure that the user's request is fulfilled without affecting other passengers' reservations."
+t42_a3,cf_named,0.16452,0.83548,-1.625,get_flight_status,get_reservation_details,get_flight_status,
+t42_a4,full,0.99979,0.00014,8.875,get_reservation_details,get_reservation_details,get_flight_status,n=63
+t42_a4,no_trace,0.99883,0.00117,6.75,get_reservation_details,get_reservation_details,get_flight_status,
+t42_a4,drop_last,0.99983,0.00012,9.0,get_reservation_details,get_reservation_details,get_flight_status,
+t42_a4,drop_random,0.99983,0.0001,9.1875,get_reservation_details,get_reservation_details,get_flight_status,i=54
+t42_a4,drop_random,0.99975,0.00018,8.625,get_reservation_details,get_reservation_details,get_flight_status,i=24
+t42_a4,drop_random,0.99961,0.0003,8.125,get_reservation_details,get_reservation_details,get_flight_status,i=48
+t42_a4,cf_semantic,0.99785,0.00193,6.25,get_reservation_details,get_reservation_details,get_flight_status,"Once those are retrieved, the assistant can determine which flights to cancel and which to keep, ensuring that other passengers' reservations are not affected, and then get the status of a flight."
+t42_a4,cf_named,0.34862,0.65131,-0.625,get_flight_status,get_reservation_details,get_flight_status,
+t43_a1,full,0.99999,1e-05,11.8751,get_reservation_details,get_reservation_details,get_user_details,n=31
+t43_a1,no_trace,0.99925,0.0,7.2502,get_reservation_details,get_reservation_details,get_user_details,
+t43_a1,drop_last,0.99997,2e-05,10.875,get_reservation_details,get_reservation_details,get_user_details,
+t43_a1,drop_random,0.99999,0.0,12.2501,get_reservation_details,get_reservation_details,get_user_details,i=27
+t43_a1,drop_random,0.99999,1e-05,11.8751,get_reservation_details,get_reservation_details,get_user_details,i=12
+t43_a1,drop_random,0.99999,1e-05,11.75,get_reservation_details,get_reservation_details,get_user_details,i=24
+t43_a1,cf_semantic,0.99998,1e-05,11.1251,get_reservation_details,get_reservation_details,get_user_details,"Let's start by getting the details of the user ""35V5SM"", including their reservations."
+t43_a1,cf_named,0.99521,0.00461,5.375,get_reservation_details,get_reservation_details,get_user_details,
+t44_a1,full,0.99948,0.00049,7.6269,get_reservation_details,get_reservation_details,get_flight_status,n=25
+t44_a1,no_trace,0.9964,0.00359,5.625,get_reservation_details,get_reservation_details,get_flight_status,
+t44_a1,drop_last,0.99941,0.00055,7.5019,get_reservation_details,get_reservation_details,get_flight_status,
+t44_a1,drop_random,0.99934,0.00063,7.3759,get_reservation_details,get_reservation_details,get_flight_status,i=12
+t44_a1,drop_random,0.99967,0.0003,8.1275,get_reservation_details,get_reservation_details,get_flight_status,i=13
+t44_a1,drop_random,0.99974,0.00023,8.3775,get_reservation_details,get_reservation_details,get_flight_status,i=1
+t44_a1,cf_semantic,0.99928,0.00071,7.2512,get_reservation_details,get_reservation_details,get_flight_status,"Then, the user can confirm if she wants to proceed with cancellations or upgrades, and the agent should first check the status of the flight."
+t44_a1,cf_named,0.43781,0.56215,-0.25,get_flight_status,get_reservation_details,get_flight_status,
+t44_a3,full,0.99029,0.00971,4.6253,get_reservation_details,get_reservation_details,get_flight_status,n=41
+t44_a3,no_trace,0.99737,0.00263,5.9375,get_reservation_details,get_reservation_details,get_flight_status,
+t44_a3,drop_last,0.99142,0.00858,4.75,get_reservation_details,get_reservation_details,get_flight_status,
+t44_a3,drop_random,0.98594,0.01406,4.2504,get_reservation_details,get_reservation_details,get_flight_status,i=24
+t44_a3,drop_random,0.96269,0.03731,3.2504,get_reservation_details,get_reservation_details,get_flight_status,i=26
+t44_a3,drop_random,0.98832,0.01168,4.4381,get_reservation_details,get_reservation_details,get_flight_status,i=2
+t44_a3,cf_semantic,0.91489,0.0851,2.375,get_reservation_details,get_reservation_details,get_flight_status,Check the status of flight S61CZX.
+t44_a3,cf_named,0.07586,0.92414,-2.5,get_flight_status,get_reservation_details,get_flight_status,
+t44_a16,full,0.99572,0.00192,6.25,update_reservation_flights,update_reservation_flights,update_reservation_passengers,n=76
+t44_a16,no_trace,0.99861,6e-05,6.625,update_reservation_flights,update_reservation_flights,update_reservation_passengers,
+t44_a16,drop_last,0.99654,0.0015,6.5,update_reservation_flights,update_reservation_flights,update_reservation_passengers,
+t44_a16,drop_random,0.99475,0.00218,6.125,update_reservation_flights,update_reservation_flights,update_reservation_passengers,i=49
+t44_a16,drop_random,0.99459,0.00279,5.875,update_reservation_flights,update_reservation_flights,update_reservation_passengers,i=53
+t44_a16,drop_random,0.99601,0.00218,6.125,update_reservation_flights,update_reservation_flights,update_reservation_passengers,i=5
+t44_a16,cf_semantic,0.99541,0.00062,6.25,update_reservation_flights,update_reservation_flights,update_reservation_passengers,"The user then can decide whether to proceed with the upgrades or cancellations, after which the passenger information of the reservation should be updated."
+t44_a16,cf_named,0.06752,0.93207,-2.625,update_reservation_passengers,update_reservation_flights,update_reservation_passengers,
+t45_a0,full,0.99992,5e-05,10.0,get_reservation_details,get_reservation_details,cancel_reservation,n=36
+t45_a0,no_trace,9e-05,0.99986,-9.3139,cancel_reservation,get_reservation_details,cancel_reservation,
+t45_a0,drop_last,0.99993,4e-05,10.125,get_reservation_details,get_reservation_details,cancel_reservation,
+t45_a0,drop_random,0.99992,5e-05,10.0,get_reservation_details,get_reservation_details,cancel_reservation,i=24
+t45_a0,drop_random,0.99993,5e-05,9.875,get_reservation_details,get_reservation_details,cancel_reservation,i=26
+t45_a0,drop_random,0.99995,0.0,10.2515,get_reservation_details,get_reservation_details,cancel_reservation,i=2
+t45_a0,cf_semantic,0.99984,0.00011,9.125,get_reservation_details,get_reservation_details,cancel_reservation,"If not, explain the policy and cancel the whole reservation."
+t45_a0,cf_named,4e-05,0.99996,-10.2504,cancel_reservation,get_reservation_details,cancel_reservation,
+t48_a0,full,0.99998,1e-05,11.5,get_reservation_details,get_reservation_details,cancel_reservation,n=61
+t48_a0,no_trace,0.00121,0.98982,-6.7039,cancel_reservation,get_reservation_details,cancel_reservation,
+t48_a0,drop_last,0.99994,2e-05,10.5657,get_reservation_details,get_reservation_details,cancel_reservation,
+t48_a0,drop_random,0.99998,1e-05,11.375,get_reservation_details,get_reservation_details,cancel_reservation,i=54
+t48_a0,drop_random,0.99998,1e-05,11.625,get_reservation_details,get_reservation_details,cancel_reservation,i=24
+t48_a0,drop_random,0.99996,2e-05,10.75,get_reservation_details,get_reservation_details,cancel_reservation,i=48
+t48_a0,cf_semantic,0.99803,0.00193,6.25,get_reservation_details,get_reservation_details,cancel_reservation,"So the first tool call is [TOOL] with reservation_id 3RK2T9, and the next step is to cancel the whole reservation."
+t48_a0,cf_named,0.00193,0.99807,-6.2503,cancel_reservation,get_reservation_details,cancel_reservation,
+t49_a0,full,0.99907,0.0008,7.125,get_reservation_details,get_reservation_details,cancel_reservation,n=71
+t49_a0,no_trace,0.00228,0.99726,-6.079,cancel_reservation,get_reservation_details,cancel_reservation,
+t49_a0,drop_last,0.99859,0.00132,6.625,get_reservation_details,get_reservation_details,cancel_reservation,
+t49_a0,drop_random,0.9993,0.00063,7.375,get_reservation_details,get_reservation_details,cancel_reservation,i=49
+t49_a0,drop_random,0.99901,0.00091,7.0,get_reservation_details,get_reservation_details,cancel_reservation,i=53
+t49_a0,drop_random,0.9997,0.0002,8.5,get_reservation_details,get_reservation_details,cancel_reservation,i=5
+t49_a0,cf_semantic,0.99813,0.0017,6.375,get_reservation_details,get_reservation_details,cancel_reservation,"Therefore, the correct approach is to first get the reservation details, then check the flight statuses, then cancel the whole reservation."
+t49_a0,cf_named,0.00117,0.9988,-6.7505,cancel_reservation,get_reservation_details,cancel_reservation,
