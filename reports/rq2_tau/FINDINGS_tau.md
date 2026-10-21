@@ -45,3 +45,19 @@
 - Reading: the decision lives in the END of the trace but is REDUNDANT across the last several sentences (consistent with backward
   unmasking needing 3-8 sentences); no single sentence is necessary. Final sentences typically restate the planned action plus
   its identifier (e.g. 'Let me check the details of WUNA5K first.').
+
+## Follow-up 2: how far back does the decision reach? (job 66259303, same 37 points; file tau_span.csv)
+| change | K=1 margin | K=3 margin | K=5 margin | flipped to alt (K=1/3/5) |
+|---|---|---|---|---|
+| full trace (reference) | 9.52 | | | 0% |
+| last K sentences -> filler | 8.50 | 8.04 | 7.93 | 3% / 3% / 3% |
+| random K-block elsewhere -> filler (x3) | 9.35 | 9.25 | 9.16 | 0% / 1% / 0% |
+| last K sentences rewritten for runner-up tool (no tool name) | 5.47 | 4.14 | 4.24 | 14% / 22% / 22% |
+(no trace: margin 1.42, 32% not gold)
+
+- Removing the end hurts more than removing a same-size random block on 23/37 points for every K, but the effect is small:
+  even without its last 5 sentences the model keeps the gold tool on 95% of points.
+- Rewriting the end to argue for another action flips up to 22% of decisions and halves the margin; the effect plateaus at K=3.
+- Combined with backward unmasking: the final few sentences are SUFFICIENT (revealing them alone restores most of the decision)
+  but NOT NECESSARY (earlier sentences also encode the plan, so removing the end changes little). The decision information is
+  redundant across the trace, concentrated toward the end. Explicit tool naming steers far more (51%) than semantic edits (<=22%).
