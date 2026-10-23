@@ -21,6 +21,7 @@ MODEL=${MODEL:-Qwen/Qwen3-14B}
 N=${N:-30}
 export HF_HOME=${HF_HOME:-/scratch/$USER/hf_cache}
 export HF_HUB_OFFLINE=1          # weights are already in scratch; never hit the network mid-job
+export PYTHONUNBUFFERED=1         # print progress to the log immediately
 export TAU2_DATA_DIR=$PWD/vendor/tau2-bench/data
 
 echo "== $(date) on $(hostname): model=$MODEL snapshots=$N"
