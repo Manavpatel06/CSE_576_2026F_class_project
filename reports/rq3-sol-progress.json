@@ -54,8 +54,12 @@
     {
       "id": "66431579",
       "purpose": "RQ3 model environment and tokenized input preparation",
-      "state": "SUBMITTED_OUTCOME_PENDING",
-      "exit_code": null
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "marker": "RQ3_INPUTS_READY",
+      "validated_snapshots": 37,
+      "tasks": 23,
+      "model_inference_calls": 0
     }
   ],
   "local_offline_tests_passed": 27,
@@ -64,5 +68,15 @@
   "historical_rq2_model_revision": null,
   "gpu_scorer_parity_verified": false,
   "rq3_gpu_compression_results_available": false,
-  "tokenskip_status": "Pending compatible genuine implementation/checkpoint"
+  "tokenskip_status": "Pending compatible genuine implementation/checkpoint",
+  "prepared_input_directory_on_sol": "artifacts/rq3-prepared-66431579",
+  "observed_environment": {
+    "gpu_compatibility_verified": false,
+    "transformers": "4.51.3",
+    "model_revision_value_inspected": false,
+    "accelerate": "1.15.0",
+    "model_revision_file": "artifacts/rq3-prepared-66431579/model-revision.txt",
+    "torch": "2.14.1"
+  },
+  "gpu_smoke_status": "Script prepared; not submitted"
 }

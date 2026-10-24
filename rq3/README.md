@@ -1,6 +1,6 @@
 # RQ3: compression on shared frozen decision points
 
-Current status: see [the root README](../README.md) and [Sol job record](../reports/rq3-sol-progress.json). The RQ3 branch was pushed and cloned on Sol. Generated inputs have been rebuilt: 142 decision points, 81 matching saved traces and 37 successful traces. Model/tokenizer preparation job 66431579 is submitted, with its outcome pending. No RQ3 GPU result is claimed.
+Current status: see [the root README](../README.md) and [Sol job record](../reports/rq3-sol-progress.json). The RQ3 branch was pushed and cloned on Sol. Generated inputs have been rebuilt: 142 decision points, 81 matching saved traces and 37 successful traces. Model/tokenizer preparation job 66431579 completed with exit 0:0: 37 snapshots from 23 tasks validated, no inference. A one-point GPU smoke script is prepared but not yet submitted. No RQ3 GPU result is claimed.
 
 The default model is **Qwen/Qwen3-14B**, matching the team's meeting slides.
 The current route uses inputs reconstructed on Sol from Manav's snapshot script, the pinned benchmark and his cached customer messages: 43 tasks with gold actions and 142 decision points. The generated files remain on Sol. All 81 saved traces matched by ID and gold tool; 37 successful traces are selected. Manav's sanitizer strips tool names/variants but preserves argument mentions. Historical byte-for-byte input parity remains unverified.
@@ -13,7 +13,7 @@ candidate-sequence scoring, gold-tool and reviewed acceptable-tool metrics,
 shared-data import contracts, a scorer plugin interface, baseline parity checks,
 task-balanced reporting, and 27 offline tests.
 
-**Pending:** outcome of model/tokenizer preparation job 66431579, GPU smoke/scorer parity checks, all RQ3 GPU compression results and graphs, and a compatible genuine TokenSkip implementation/checkpoint. Prem's separate export/adapter is optional for this Manav-based route.
+**Pending:** GPU smoke/scorer parity checks, all RQ3 GPU compression results and graphs, and a compatible genuine TokenSkip implementation/checkpoint. Prem's separate export/adapter is optional for this Manav-based route.
 
 The shared importer is an explicit interface, **not a completed adapter to
 Prem's unavailable file format**. The example manifest contains placeholders and

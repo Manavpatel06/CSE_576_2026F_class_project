@@ -63,7 +63,7 @@ Use a fresh output directory, then run inside the CPU allocation:
 Job 66431579 installs `rq3/requirements.txt` in `.venv-rq3`, resolves and records
 an exact Qwen3-14B revision, runs `rq3.from_rq2` with rebuilt points/tools/policy
 and saved traces/scorer, validates snapshots and records pip freeze.
-Intended output: `artifacts/rq3-prepared-66431579/`; outcome pending.
+Confirmed output: `artifacts/rq3-prepared-66431579/`. Job completed 0:0 with `RQ3_INPUTS_READY`: 37 snapshots from 23 tasks validated; zero inference calls.
 
 ID/gold matching is not historical byte identity. Model inference, numerical
 scorer parity and compression results remain pending.

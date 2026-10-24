@@ -6,8 +6,10 @@
 decision? Branch: `punarva/rq3-trace-compression`.
 
 **Status — October 23, 2026 (Arizona):** initial implementation and CPU validation
-are complete; airline inputs have been rebuilt on Sol. Model-environment and
-tokenizer preparation job **66431579** is submitted, with its outcome pending.
+are complete; airline inputs have been rebuilt on Sol. Preparation job
+**66431579 completed successfully**: 37 tokenized snapshots from 23 tasks
+validated, with zero model inference calls. A one-point GPU smoke script is
+prepared but has not been submitted.
 **No RQ3 GPU compression results are available yet.**
 
 ### Completed and evidenced
@@ -19,6 +21,7 @@ tokenizer preparation job **66431579** is submitted, with its outcome pending.
 | Verify pinned benchmark | Job `66431416`: `RQ3_BENCHMARK_READY`; 45 data files verified; airline has 50 base tasks and 14 tools |
 | Rebuild snapshots, tools and policy | Job `66431499`: 43 tasks with gold actions, 142 decision points |
 | Construct chat points from cached customer messages | Job `66431528`: 142 points; all 81 saved traces matched by ID and gold tool; 37 successful traces |
+| Prepare model environment and tokenizer inputs | Job `66431579`: `RQ3_INPUTS_READY`; 37 snapshots from 23 tasks validated; no inference |
 
 These counts are transcribed from Punarva's Sol terminal outputs. See the
 [job record](reports/rq3-sol-progress.json) for evidence limits. Generated inputs
@@ -52,8 +55,10 @@ implementation/checkpoint. Implemented methods have not yet produced GPU results
 - His sanitizer removes tool names and space/hyphen variants; identifiers and
   argument mentions remain. His historical model revision is unrecorded in the
   inspected outputs. Numerical scorer parity remains pending.
-- Next: inspect job `66431579`, validate tokenized inputs, run a one-point GPU
-  smoke test and baseline checks, then compression comparisons and graphs.
+- Preparation is complete. Environment: Torch 2.14.1, Transformers 4.51.3,
+  Accelerate 1.15.0; CUDA 13 packages installed, GPU compatibility unchecked.
+- Next: run [the one-point GPU smoke test](scripts/rq3_gpu_smoke.sbatch), check
+  scorer agreement, then full compression comparisons and graphs.
 
 ### Navigation
 

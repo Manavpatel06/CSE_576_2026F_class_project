@@ -1,37 +1,48 @@
 # Start here: Punarva's RQ3
 
-The [root README](README.md) is the supervisor-facing status summary.
-Branch `punarva/rq3-trace-compression` was pushed and cloned on Sol at
+The [root README](README.md) is the supervisor-facing summary. Branch
+`punarva/rq3-trace-compression` was pushed and cloned on Sol at
 `~/cse576/rq3-project`.
 
 ## Completed
 
 - 27 local offline tests; Sol test job `66430727` exited successfully.
-- Benchmark installation and verification: job `66431416` succeeded.
-- Rebuilt snapshots, tools and policy: job `66431499` succeeded.
-- Rebuilt chat points: job `66431528` succeeded: 142 points, all 81 saved traces
-  matched by ID and gold tool, 37 successful traces.
+- Benchmark setup: job `66431416` succeeded.
+- Snapshot replay: job `66431499` succeeded (43 tasks, 142 points).
+- Chat construction: job `66431528` succeeded (all 81 saved traces matched;
+  37 successful traces).
+- Model/tokenizer preparation: job `66431579` completed with exit 0:0 and
+  `RQ3_INPUTS_READY`: **37 snapshots from 23 tasks validated**, no inference.
 
-Generated inputs are in `artifacts/rq2-rebuilt-66431499/` on Sol. Reference
-files are in `artifacts/rq2-reference/`. These ignored files are not on GitHub.
+Rebuilt inputs: `artifacts/rq2-rebuilt-66431499/`.
+Prepared inputs: `artifacts/rq3-prepared-66431579/`.
+References: `artifacts/rq2-reference/`. These files remain on Sol, outside Git.
 
-## Current step
+## Current step: one-point GPU smoke test
 
-Model-environment/tokenizer preparation job **66431579** is submitted; its
-outcome has not been inspected. On Sol:
+After the latest commit is pushed from Windows, update the clean Sol clone:
 
 ```bash
 cd ~/cse576/rq3-project
-sacct -j 66431579 --format=JobID,State,ExitCode
-tail -n 60 rq3-prepare-66431579.log
+git status --short
+git pull --ff-only
+sbatch -A class_cse57669240fall2026 scripts/rq3_gpu_smoke.sbatch
 ```
 
-Expected success: `COMPLETED 0:0`, 37 prepared/validated snapshots and
-`RQ3_INPUTS_READY`. Its intended output directory is
-`artifacts/rq3-prepared-66431579/`; existence is not yet confirmed.
+The script requests one A100 using the team's public/class setup. It first
+reports driver/runtime versions and executes a CUDA tensor operation. If CUDA
+fails, it exits before loading model weights. The installed environment contains
+Torch 2.14.1 and CUDA 13 packages; GPU compatibility is not yet established.
 
-Next: a one-point GPU smoke test and scorer checks, then full comparisons.
-No RQ3 GPU results or graphs are available yet. See [rq3/README.md](rq3/README.md)
-for methods and limitations.
+It then loads the pinned model revision, downloading weights if necessary, and
+scores the first prepared snapshot in five conditions: original, empty trace,
+half-length beginning truncation, end truncation and one seeded random deletion.
+This tests execution, not historical scorer parity or full RQ3 findings.
 
-Keep status and README updates committed and pushed so Venkatesh can review them.
+Read `rq3-gpu-smoke-JOBID.log` and scheduler exit status. Expected success:
+`RQ3_GPU_SMOKE_PASSED`; results go to `artifacts/rq3-smoke-JOBID/`.
+The script has not yet been run on Sol. No GPU job submission is recorded yet.
+
+Next: numerical scorer checks, complete comparisons and graphs. Historical RQ2
+model revision is unknown; original baseline scores are not supplied.
+Keep README/status updates committed and pushed for Venkatesh.

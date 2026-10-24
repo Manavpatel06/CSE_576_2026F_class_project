@@ -21,6 +21,7 @@ The editable span consists of tokens overlapping the trace; boundary whitespace
 can share a trace token. Token-space empty deletion need not equal separately
 retokenizing an empty-string prompt.
 
-Preparation job `66431579` is submitted; outcome pending. Historical model
-revision and numerical scorer parity remain unverified. Prem's separate export
+Preparation job `66431579` completed with exit 0:0: 37 tokenized snapshots
+from 23 tasks validated, no model inference. Historical model revision and
+numerical scorer parity remain unverified. Prem's separate export
 is not a prerequisite for this Manav-based route.

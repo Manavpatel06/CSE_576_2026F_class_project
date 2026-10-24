@@ -10,10 +10,11 @@ script and cached customer messages, I reconstructed 142 decision points from
 43 airline tasks. All 81 saved traces matched by ID and gold tool; 37 successful
 traces form the initial RQ3 analysis population.
 
-Model-environment and tokenizer preparation job `66431579` is submitted, with
-its outcome pending. I do not have RQ3 GPU compression results yet. Next I will
-validate prepared inputs, check a one-point GPU run and scorer agreement, then
-run comparisons and generate graphs.
+Model-environment and tokenizer preparation job `66431579` completed successfully:
+37 tokenized snapshots from 23 tasks validated, with zero model inference calls.
+I do not have RQ3 GPU compression results yet. A one-point GPU smoke script is
+prepared; next I will check that run and scorer agreement, then run comparisons
+and generate graphs.
 
 Rebuilt inputs are not verified against Manav's original files, and his
 historical model revision is unknown. TokenSkip remains pending. The
