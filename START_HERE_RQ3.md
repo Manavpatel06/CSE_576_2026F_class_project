@@ -1,50 +1,37 @@
-# RQ3 — updated to the team's shared-replay direction
+# Start here: Punarva's RQ3
 
-Latest local-clone status: see [LOCAL_CLONE_STATUS.md](LOCAL_CLONE_STATUS.md). The local RQ3 branch now exists. Manav's actual scorer and 81 traces (37 successful) were found; three generated input files remain missing. The new rq3.from_rq2 importer has offline checks; no live GPU result is claimed.
+The [root README](README.md) is the supervisor-facing status summary.
+Branch `punarva/rq3-trace-compression` was pushed and cloned on Sol at
+`~/cse576/rq3-project`.
 
-**Your question:** How much reasoning can be removed while preserving the
-next-tool decision?
+## Completed
 
-The primary workflow now uses **Qwen3-14B and shared frozen decision points**.
-It does not require a user simulator or new full trajectories. The independent
-collector is retained only as an optional fallback.
+- 27 local offline tests; Sol test job `66430727` exited successfully.
+- Benchmark installation and verification: job `66431416` succeeded.
+- Rebuilt snapshots, tools and policy: job `66431499` succeeded.
+- Rebuilt chat points: job `66431528` succeeded: 142 points, all 81 saved traces
+  matched by ID and gold tool, 37 successful traces.
 
-## Completed locally
+Generated inputs are in `artifacts/rq2-rebuilt-66431499/` on Sol. Reference
+files are in `artifacts/rq2-reference/`. These ignored files are not on GitHub.
 
-- Qwen3-14B defaults.
-- 50% and 25% token budgets: beginning truncation, end-preserving truncation,
-  random deletion, and separate-model summaries.
-- Exact-length beginning/end/random controls for summaries and imported outputs.
-- Natural-length and filler-padded conditions.
-- Shared-export inspection and explicit field mapping, preserving original
-  context and candidate token IDs. No guessed Prem schema.
-- Optional team-scorer factory interface and baseline parity checks.
-- Separate gold-next-tool probability and reviewed acceptable-tool probability.
-- CSV/graphs; four-trial task-grouping defaults matching Ishita's stated cutoffs.
-- 27 passing offline tests. No real Qwen/Sol results yet.
+## Current step
 
-## Next dependency
+Model-environment/tokenizer preparation job **66431579** is submitted; its
+outcome has not been inspected. On Sol:
 
-We need Prem's actual snapshot export and scorer code from
-`rq4-helper-vs-reasoning`, including model/tokenizer revisions, trace-cleaning
-procedure, exact candidate serialization, and original baseline scores.
-GitHub access to that fork and the class repo is still unavailable in this chat.
-No real shared snapshots have been imported or tested.
+```bash
+cd ~/cse576/rq3-project
+sacct -j 66431579 --format=JobID,State,ExitCode
+tail -n 60 rq3-prepare-66431579.log
+```
 
-Ask Prem for the files using [this draft](REQUEST_SHARED_FILES.md).
-The updated [run guide](rq3/README.md) explains how to inspect the real schema,
-fill a manifest, and run a one-snapshot GPU smoke check before the full comparison.
+Expected success: `COMPLETED 0:0`, 37 prepared/validated snapshots and
+`RQ3_INPUTS_READY`. Its intended output directory is
+`artifacts/rq3-prepared-66431579/`; existence is not yet confirmed.
 
-For your meeting, use [RQ3_MEETING_UPDATE.md](RQ3_MEETING_UPDATE.md).
-It distinguishes implementation work from experiments and team-reported results.
+Next: a one-point GPU smoke test and scorer checks, then full comparisons.
+No RQ3 GPU results or graphs are available yet. See [rq3/README.md](rq3/README.md)
+for methods and limitations.
 
-## Where the code is
-
-The updated working copy is in this extracted package. Your original source
-folder is unchanged. A local RQ3 branch now exists in the writable clone. A local commit is prepared for transfer. No remote push, pull request or team message has been made.
-
-Copy `rq3/`, `tests/test_rq3*.py`, and `scripts/rq3.sh` into your branch of the
-real class clone. Add `.venv-rq3/`, `artifacts/`, `rq3-results/`, and
-`.pytest_cache/` to its `.gitignore`. Do not overwrite your teammates' files.
-
-For laptop/GitHub/Sol authentication and CPU test jobs, follow [SOL_GITHUB_SETUP.md](SOL_GITHUB_SETUP.md).
+Keep status and README updates committed and pushed so Venkatesh can review them.

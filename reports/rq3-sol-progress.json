@@ -1,0 +1,68 @@
+{
+  "as_of_local_date": "2026-10-23",
+  "timezone": "America/Phoenix",
+  "owner": "Punarva Bettadamane Channabasappa",
+  "branch": "punarva/rq3-trace-compression",
+  "evidence_source": "User-supplied Sol terminal output; raw logs have not been copied into this repository",
+  "initial_implementation_commit_pushed": "933a00b",
+  "benchmark_commit": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+  "manav_reference_commit": "d05908538a537c61e7c21e0d5fe820eb5facd55e",
+  "jobs": [
+    {
+      "id": "66430722",
+      "purpose": "CPU test environment",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "marker": "RQ3_TEST_ENV_READY"
+    },
+    {
+      "id": "66430727",
+      "purpose": "Offline software tests",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "test_log_summary_inspected": false
+    },
+    {
+      "id": "66431416",
+      "purpose": "Pinned benchmark setup and verification",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "marker": "RQ3_BENCHMARK_READY",
+      "verified_data_files": 45,
+      "airline_base_tasks": 50,
+      "airline_tools": 14
+    },
+    {
+      "id": "66431499",
+      "purpose": "Rebuild airline snapshots, tools and policy",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "marker": "RQ3_SNAPSHOTS_READY",
+      "tasks_with_gold_actions": 43,
+      "decision_points": 142
+    },
+    {
+      "id": "66431528",
+      "purpose": "Construct chat points and check trace joins",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "marker": "RQ3_POINTS_READY",
+      "decision_points": 142,
+      "matched_saved_traces": 81,
+      "successful_saved_traces": 37
+    },
+    {
+      "id": "66431579",
+      "purpose": "RQ3 model environment and tokenized input preparation",
+      "state": "SUBMITTED_OUTCOME_PENDING",
+      "exit_code": null
+    }
+  ],
+  "local_offline_tests_passed": 27,
+  "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
+  "reconstructed_context_historical_byte_parity_verified": false,
+  "historical_rq2_model_revision": null,
+  "gpu_scorer_parity_verified": false,
+  "rq3_gpu_compression_results_available": false,
+  "tokenskip_status": "Pending compatible genuine implementation/checkpoint"
+}

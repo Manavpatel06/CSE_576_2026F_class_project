@@ -2,9 +2,7 @@
 
 There are two separate connections: your laptop signs in to Sol using ASURITE
 and Duo; Sol signs in to GitHub using a key registered to your GitHub account.
-The current local code is on branch `punarva/rq3-trace-compression` in the working
-copy below. GitHub CLI reported its current local login invalid; refresh it in
-your terminal if needed. No Sol login or remote push has been completed here.
+Current state: the RQ3 branch was pushed and cloned on Sol; GitHub SSH authenticated as Pun29. CPU checks, benchmark setup and input rebuilding succeeded. Preparation job 66431579 is submitted, outcome pending. See [README.md](README.md) for current status. The numbered connection steps below document initial setup and do not need to be repeated.
 
 ## 1. Sign in to Sol from Windows
 
@@ -124,23 +122,17 @@ Read `rq3-tests-JOBID.log`. Success shows `Ran 27 tests`, `OK`, and
 tail -n 60 rq3-tests-JOBID.log
 ```
 
-These scripts were statically reviewed, but local Bash could not start in this
-Windows session. Shell syntax and actual scheduler/module execution still need
-to be verified on Sol. If your allocation uses different
-partitions or QoS, override the directives using the values approved for you.
+Sol setup job 66430722 and test job 66430727 completed with exit 0:0. The environment-ready marker was inspected; the full Sol test-log summary has not been supplied. The earlier local run recorded 27 passing tests. Public partition/class QoS and account class_cse57669240fall2026 were accepted.
 
 ## 6. Then run the real RQ3 experiment
 
-Get these exports from Manav's same RQ2 run:
+These generated inputs were rebuilt on Sol rather than obtained as original exports:
 
 - `tau_decision_points.jsonl`
 - `tau_tools.json`
 - `tau_policy.md`
 
-His tracked traces/scorer are on `origin/Manav`; the three generated exports are
-absent from the clone. Follow `LOCAL_CLONE_STATUS.md` and `rq3/from_rq2.py` for
-input preparation. Allocate an A100 GPU for Qwen3-14B inference; CPU unit-test
-success is separate from a successful GPU experiment.
+His traces/scorer are on `origin/Manav`; the generated exports are absent from that branch. Jobs 66431499 and 66431528 rebuilt them under `artifacts/rq2-rebuilt-66431499/`: 142 points, all 81 trace IDs/gold tools matched, 37 successful traces. Historical byte parity remains unverified. Check preparation job 66431579 using [START_HERE_RQ3.md](START_HERE_RQ3.md) before GPU inference. See [reproduction notes](reports/rq3-sol-reproduction.md).
 
 ## Official references checked
 

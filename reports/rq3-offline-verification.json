@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "checked_at": "2026-10-24T00:51:44.279547+00:00",
+  "checked_at": "2026-10-23T17:51:44.279547-07:00",
   "tests_passed": 27,
   "command": "python -m unittest discover -s tests -p test_rq3*.py -v",
   "model_calls": 0,
@@ -16,5 +16,6 @@
     "tau_tools.json",
     "tau_policy.md"
   ],
-  "live_gpu_parity_verified": false
+  "live_gpu_parity_verified": false,
+  "scope_note": "Historical local verification snapshot before Sol rebuilding. Current status is reports/rq3-sol-progress.json."
 }

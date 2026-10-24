@@ -1,12 +1,9 @@
 # RQ3: compression on shared frozen decision points
 
-Latest local-clone status: see [LOCAL_CLONE_STATUS.md](../LOCAL_CLONE_STATUS.md). The local RQ3 branch now exists. Manav's actual scorer and 81 traces (37 successful) were found; three generated input files remain missing. The new rq3.from_rq2 importer has offline checks; no live GPU result is claimed.
+Current status: see [the root README](../README.md) and [Sol job record](../reports/rq3-sol-progress.json). The RQ3 branch was pushed and cloned on Sol. Generated inputs have been rebuilt: 142 decision points, 81 matching saved traces and 37 successful traces. Model/tokenizer preparation job 66431579 is submitted, with its outcome pending. No RQ3 GPU result is claimed.
 
 The default model is **Qwen/Qwen3-14B**, matching the team's meeting slides.
-The primary input is the shared gold-replay snapshot export described by Prem:
-43 airline tasks, 142 decision points with real tool outputs, with tool names
-and arguments stripped from reasoning. Those counts are team-reported; this
-package does not contain or independently verify those data.
+The current route uses inputs reconstructed on Sol from Manav's snapshot script, the pinned benchmark and his cached customer messages: 43 tasks with gold actions and 142 decision points. The generated files remain on Sol. All 81 saved traces matched by ID and gold tool; 37 successful traces are selected. Manav's sanitizer strips tool names/variants but preserves argument mentions. Historical byte-for-byte input parity remains unverified.
 
 ## What is ready, and what is pending
 
@@ -16,9 +13,7 @@ candidate-sequence scoring, gold-tool and reviewed acceptable-tool metrics,
 shared-data import contracts, a scorer plugin interface, baseline parity checks,
 task-balanced reporting, and 27 offline tests.
 
-**Pending:** Prem's actual snapshot/scorer files and schema; real preprocessing
-review; shared-scorer GPU parity; all Qwen/Sol inference and benchmark results;
-and a compatible genuine TokenSkip implementation/checkpoint.
+**Pending:** outcome of model/tokenizer preparation job 66431579, GPU smoke/scorer parity checks, all RQ3 GPU compression results and graphs, and a compatible genuine TokenSkip implementation/checkpoint. Prem's separate export/adapter is optional for this Manav-based route.
 
 The shared importer is an explicit interface, **not a completed adapter to
 Prem's unavailable file format**. The example manifest contains placeholders and
@@ -85,19 +80,11 @@ simulator, provider key, new full baseline, or task DB replay is needed **once
 the real shared frozen inputs are available**. Do not rerun Ishita's 200 baseline
 simulations just to start RQ3. Keep initial comparisons on the same shared points.
 
-### 1. Copy code into your branch
+### 1. Use the existing RQ3 branch
 
-Use the real Git clone, which has history, and preserve teammates' local work:
+The branch already exists and was pushed. On Sol, use `~/cse576/rq3-project`; check `git branch --show-current` and `git status --short` before updating. Keep work on `punarva/rq3-trace-compression` and use `git pull --ff-only` when the working tree is clean. Do not recreate it from an old ZIP.
 
-```bash
-git switch main
-git pull --ff-only
-git switch -c punarva/rq3-trace-compression
-```
-
-Copy `rq3/`, the `tests/test_rq3*.py` files, and `scripts/rq3.sh` from this package.
-Add the artifact/environment ignore entries shown in `START_HERE_RQ3.md`.
-The ZIP itself is only a source snapshot; no remote branch has been created here.
+The current Manav-based route uses `python -m rq3.from_rq2`. See [the current step](../START_HERE_RQ3.md) and [reproduction notes](../reports/rq3-sol-reproduction.md). The generic adapter below is optional for other actual exports.
 
 ### 2. Prepare the scorer environment
 
@@ -262,8 +249,7 @@ correctness are not prerequisites for this compression study. Manav's result
 motivates end truncation; RQ3 must independently measure whether compression
 preserves choices. No team's numbers are counted as Punarva's own results.
 
-Team alignment facts come from the screenshots shared on October 23, 2026.
-The actual fork/source files were not accessible here. Existing upstream links:
+Team direction comes from screenshots shared on October 23, 2026. Manav's actual branch source was inspected; Sol progress is recorded from Punarva's terminal output. Prem's separate fork was not inspected. Existing upstream links:
 
 - https://huggingface.co/Qwen/Qwen3-14B
 - https://github.com/sierra-research/tau2-bench/tree/4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699

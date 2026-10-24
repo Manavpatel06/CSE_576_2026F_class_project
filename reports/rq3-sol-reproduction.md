@@ -1,0 +1,69 @@
+# Reproducing the completed CPU preparation
+
+These are reusable equivalents of the inline Sol jobs recorded in
+[rq3-sol-progress.json](rq3-sol-progress.json). Run from the RQ3 repository root
+inside a CPU allocation. Generated inputs remain under ignored `artifacts/`.
+The original inline sbatch wrappers are not separately tracked.
+
+## Benchmark setup
+
+Job 66431416 put `$HOME/envs/rq3-tests/bin` on PATH and ran
+`bash scripts/bootstrap.sh`. It installs the revision pinned in
+`benchmark.lock.json` and invokes `scripts/check_setup.sh`.
+
+## Reference source and snapshots
+
+The inspected Manav commit is
+`d05908538a537c61e7c21e0d5fe820eb5facd55e`. After fetching the repository:
+
+```bash
+mkdir -p artifacts/rq2-reference
+git archive d05908538a537c61e7c21e0d5fe820eb5facd55e \
+  reports/rq2_tau scripts/rq2_tau | tar -x -C artifacts/rq2-reference
+export TAU2_DATA_DIR="$PWD/vendor/tau2-bench/data"
+export LITELLM_LOCAL_MODEL_COST_MAP=True
+export PYTHON_DOTENV_DISABLED=1
+out="$PWD/artifacts/rq2-rebuilt-NEW_RUN"
+mkdir "$out"
+vendor/tau2-bench/.venv/bin/python \
+  artifacts/rq2-reference/scripts/rq2_tau/build_tau_snapshots.py "$out"
+```
+
+Job 66431499 wrote snapshots, tool schemas and policy: 43 tasks with gold
+actions, 142 decision points. Its files are in
+`artifacts/rq2-rebuilt-66431499/` on Sol.
+
+## Chat construction
+
+Job 66431528 used a standard-library-only copy of the chat-construction loop in
+Manav's `make_tau_points.py`, without model imports or generation.
+It required cached openers for every task, then built the customer opener,
+prior assistant tool calls and real tool results, and, for mutating actions,
+the source's details/confirmation exchange with a "yes" response.
+Rows contain id, gold, messages, task_id, k and mutating.
+
+Every saved trace ID and gold reference was checked against these points before
+an exclusive/no-overwrite write of `tau_decision_points.jsonl`.
+Observed: 142 points, all 81 saved traces matched, 37 successful traces.
+
+Once the model environment is installed, the source script also performs the
+same construction. First verify that every snapshot task ID exists in cached
+`tau_openers.json`; otherwise it generates missing openers with a model.
+Use a fresh output directory, then run inside the CPU allocation:
+
+```bash
+.venv-rq3/bin/python artifacts/rq2-reference/scripts/rq2_tau/make_tau_points.py \
+  --snapshots "$out/tau_snapshots.jsonl" \
+  --openers artifacts/rq2-reference/reports/rq2_tau/tau_openers.json \
+  --out "$out/tau_decision_points.jsonl"
+```
+
+## Submitted preparation
+
+Job 66431579 installs `rq3/requirements.txt` in `.venv-rq3`, resolves and records
+an exact Qwen3-14B revision, runs `rq3.from_rq2` with rebuilt points/tools/policy
+and saved traces/scorer, validates snapshots and records pip freeze.
+Intended output: `artifacts/rq3-prepared-66431579/`; outcome pending.
+
+ID/gold matching is not historical byte identity. Model inference, numerical
+scorer parity and compression results remain pending.
