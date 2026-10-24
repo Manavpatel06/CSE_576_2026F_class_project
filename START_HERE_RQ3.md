@@ -12,7 +12,9 @@ See [README.md](README.md) for the supervisor-facing summary. Work is on
 - Preparation 66431579: 37 tokenized snapshots from 23 tasks validated.
 - GPU smoke 66438744: **RQ3_GPU_SMOKE_PASSED**, one snapshot, five conditions.
   CUDA execution and all eight model shards loaded on an A100-SXM4-80GB.
-  Final scheduler accounting has not yet been supplied.
+  Final scheduler accounting confirmed COMPLETED 0:0.
+- Full-control job **66440685** submitted; outcome not yet checked. Manual work
+  is paused while the submitted job can continue.
 
 Rebuilt inputs: `artifacts/rq2-rebuilt-66431499/`.
 Prepared inputs: `artifacts/rq3-prepared-66431579/`.
@@ -21,7 +23,7 @@ Generated files remain on Sol, outside Git.
 
 ## Inspect the smoke result
 
-Check final scheduler accounting and the saved scores:
+Final smoke accounting is confirmed. Numeric score inspection remains available:
 
 ```bash
 sacct -j 66438744 --format=JobID,State,ExitCode,Elapsed
@@ -44,13 +46,17 @@ conditions, not historical scorer parity or a general compression finding.
 
 ## Full deletion-control run
 
-After the latest commit is pushed from Windows, update the clean Sol clone:
+Job **66440685 is already submitted**. Resume by inspecting it rather than
+submitting a duplicate:
 
 ```bash
-git status --short
-git pull --ff-only
-sbatch -A class_cse57669240fall2026 scripts/rq3_controls.sbatch
+cd ~/cse576/rq3-project
+sacct -j 66440685 --format=JobID,State,ExitCode,Elapsed
+tail -n 60 rq3-controls-66440685.log
 ```
+
+If still pending, the log may not exist. If completed successfully, inspect
+`artifacts/rq3-controls-66440685/results.jsonl` and its `report/` directory.
 
 The job requests one A100 for up to three hours and uses the already-cached model
 offline. It evaluates all 37 snapshots with half/quarter token budgets, beginning
@@ -60,7 +66,8 @@ The five seeds are deletion replicates, not five independent model trials.
 
 It validates result coverage and candidate distributions, then creates a CSV
 and two plots under `artifacts/rq3-controls-JOBID/report/`.
-Success marker: `RQ3_CONTROLS_PASSED`. This job has not yet been submitted.
+Expected success marker: `RQ3_CONTROLS_PASSED`. No completion or results are
+claimed until its status/output is inspected.
 
 Separate-model summaries and genuine TokenSkip are not included in this control
 run. Summary generation, review and comparison remain later steps. Historical

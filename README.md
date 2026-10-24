@@ -9,8 +9,10 @@ decision? Branch: `punarva/rq3-trace-compression`.
 are complete; airline inputs have been rebuilt on Sol. Preparation job
 **66431579 completed successfully**: 37 tokenized snapshots from 23 tasks
 validated. GPU smoke job **66438744 passed**: one snapshot evaluated in five
-conditions on an A100 80GB. The full 37-snapshot control run is prepared but not
-submitted; no full-run compression findings are available yet.
+conditions on an A100 80GB and completed with exit 0:0. The full 37-snapshot
+control job **66440685 is submitted; its outcome has not been checked**.
+Manual work is paused while that job can continue. No full-run compression
+findings are available yet.
 
 ### Completed and evidenced
 
@@ -22,7 +24,8 @@ submitted; no full-run compression findings are available yet.
 | Rebuild snapshots, tools and policy | Job `66431499`: 43 tasks with gold actions, 142 decision points |
 | Construct chat points from cached customer messages | Job `66431528`: 142 points; all 81 saved traces matched by ID and gold tool; 37 successful traces |
 | Prepare model environment and tokenizer inputs | Job `66431579`: `RQ3_INPUTS_READY`; 37 snapshots from 23 tasks validated; no inference |
-| GPU execution smoke test | Job `66438744`: `RQ3_GPU_SMOKE_PASSED`; one snapshot, five conditions; A100-SXM4-80GB; final scheduler accounting pending |
+| GPU execution smoke test | Job `66438744`: `RQ3_GPU_SMOKE_PASSED`; one snapshot, five conditions; A100-SXM4-80GB; `COMPLETED 0:0` |
+| Full deletion controls | Job `66440685` submitted; outcome pending; 1,184 condition rows expected across 37 snapshots |
 
 These counts are transcribed from Punarva's Sol terminal outputs. See the
 [job record](reports/rq3-sol-progress.json) for evidence limits. Generated inputs
@@ -59,8 +62,9 @@ implementation/checkpoint. The smoke run verifies execution; broader method comp
 - Preparation is complete. Environment: Torch 2.14.1, Transformers 4.51.3,
   Accelerate 1.15.0. CUDA 13.0 executed successfully with driver 615.71.09 on
   an A100-SXM4-80GB in the smoke job.
-- Next: inspect saved smoke metrics and final accounting, run [the full deletion
-  controls](scripts/rq3_controls.sbatch), then summaries and graphs. Five deletion
+- Paused checkpoint: [the full deletion controls](scripts/rq3_controls.sbatch)
+  are submitted as job `66440685`. Next session: inspect status, result coverage
+  and generated graphs before reporting findings; summaries remain later work. Five deletion
   seeds are not independent model trials. Historical scorer agreement remains
   unverified; original baseline scores were not supplied.
 

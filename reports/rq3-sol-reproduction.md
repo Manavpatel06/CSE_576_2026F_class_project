@@ -66,6 +66,8 @@ and saved traces/scorer, validates snapshots and records pip freeze.
 Confirmed output: `artifacts/rq3-prepared-66431579/`. Job completed 0:0 with `RQ3_INPUTS_READY`: 37 snapshots from 23 tasks validated; zero inference calls.
 
 ID/gold matching is not historical byte identity. GPU smoke job 66438744 subsequently passed for one snapshot and five conditions
-on an A100 80GB. The smoke pass marker was inspected; final scheduler accounting
-and numeric result rows were not supplied. Historical scorer parity and full
-compression comparisons remain pending.
+on an A100 80GB; final scheduler accounting confirmed COMPLETED 0:0. Numeric
+result rows have not been supplied. Full-control job 66440685 was submitted
+without a dependency after Slurm rejected the old job dependency reference.
+Full-control outcome, historical scorer parity and summary comparisons remain
+pending. Manual work is paused.

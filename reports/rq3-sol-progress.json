@@ -64,13 +64,22 @@
     {
       "id": "66438744",
       "gpu": "NVIDIA A100-SXM4-80GB",
-      "exit_code": null,
+      "exit_code": "0:0",
       "purpose": "One-point GPU smoke",
       "condition_rows": 5,
       "snapshots": 1,
       "marker": "RQ3_GPU_SMOKE_PASSED",
       "numeric_results_inspected": false,
-      "state": "PASS_MARKER_OBSERVED_FINAL_ACCOUNTING_PENDING"
+      "state": "COMPLETED"
+    },
+    {
+      "results_inspected": false,
+      "state": "SUBMITTED_OUTCOME_PENDING",
+      "expected_snapshots": 37,
+      "exit_code": null,
+      "expected_condition_rows": 1184,
+      "purpose": "Full 37-snapshot deletion controls and reporting",
+      "id": "66440685"
     }
   ],
   "local_offline_tests_passed": 27,
@@ -91,7 +100,8 @@
     "cuda_build": "13.0",
     "driver": "615.71.09"
   },
-  "gpu_smoke_status": "Pass marker and five-condition coverage observed; final scheduler accounting pending",
+  "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "One-point execution smoke; numeric result rows not yet inspected; not full-population findings",
-  "full_deletion_controls_status": "Script prepared; not submitted"
+  "full_deletion_controls_status": "Job 66440685 submitted; outcome not yet inspected",
+  "work_checkpoint": "Manual work paused at user request. Existing submitted job can continue. Resume with status/result inspection; do not submit a duplicate."
 }

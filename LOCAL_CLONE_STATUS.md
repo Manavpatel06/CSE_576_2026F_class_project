@@ -27,5 +27,8 @@ numerical scorer parity remain unverified. Prem's separate export
 is not a prerequisite for this Manav-based route.
 
 GPU smoke job 66438744 printed RQ3_GPU_SMOKE_PASSED: one snapshot and five
-conditions. CUDA execution passed on an A100-SXM4-80GB. Final scheduler accounting
-has not been supplied. Full controls and summary comparisons remain pending.
+conditions. CUDA execution passed on an A100-SXM4-80GB; final scheduler
+accounting confirmed COMPLETED 0:0. Full-control job 66440685 was submitted
+without a dependency after the scheduler rejected the old dependency reference.
+Its outcome has not been checked. Manual work is paused; summary comparisons
+remain pending.

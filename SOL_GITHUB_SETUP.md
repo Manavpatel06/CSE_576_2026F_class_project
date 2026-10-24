@@ -2,7 +2,7 @@
 
 There are two separate connections: your laptop signs in to Sol using ASURITE
 and Duo; Sol signs in to GitHub using a key registered to your GitHub account.
-Current state: the RQ3 branch was pushed and cloned on Sol; GitHub SSH authenticated as Pun29. CPU checks, benchmark setup and input rebuilding succeeded. Preparation job 66431579 completed with exit 0:0: 37 snapshots from 23 tasks validated, no inference. GPU smoke job 66438744 printed the pass marker for one snapshot and five conditions on an A100 80GB; final accounting pending. See [README.md](README.md) for current status. The numbered connection steps below document initial setup and do not need to be repeated.
+Current state: the RQ3 branch was pushed and cloned on Sol; GitHub SSH authenticated as Pun29. CPU checks, benchmark setup and input rebuilding succeeded. Preparation job 66431579 completed with exit 0:0: 37 snapshots from 23 tasks validated, no inference. GPU smoke job 66438744 printed the pass marker for one snapshot and five conditions on an A100 80GB; COMPLETED 0:0. Full-control job 66440685 is submitted, outcome pending; manual work is paused. See [README.md](README.md) for current status. The numbered connection steps below document initial setup and do not need to be repeated.
 
 ## 1. Sign in to Sol from Windows
 
