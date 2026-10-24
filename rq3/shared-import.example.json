@@ -1,0 +1,27 @@
+{
+  "schema": "rq3.shared-import.v1",
+  "source_repository": "REPLACE_WITH_ACTUAL_FORK_URL",
+  "source_branch": "rq4-helper-vs-reasoning",
+  "source_commit": "REPLACE_WITH_ACTUAL_40_HEX_COMMIT",
+  "model": "Qwen/Qwen3-14B",
+  "resolved_revision": "REPLACE_WITH_ACTUAL_40_HEX_MODEL_REVISION",
+  "tokenizer_fingerprint": "REPLACE_WITH_ACTUAL_64_HEX_TOKENIZER_FINGERPRINT",
+  "domain": "airline",
+  "expected_tool_count": 14,
+  "score_scope": "REPLACE_WITH_ACTUAL_TEAM_TOOL_NAME_SERIALIZATION_AND_CONDITIONING",
+  "trace_preprocessing": {
+    "tool_names_stripped": true,
+    "arguments_stripped": true,
+    "procedure": "REPLACE_WITH_EXACT_UPSTREAM_PREPROCESSING_PROCEDURE"
+  },
+  "field_map": {
+    "snapshot_id": "REPLACE_WITH_ACTUAL_FIELD_PATH",
+    "task_id": "REPLACE_WITH_ACTUAL_FIELD_PATH",
+    "prefix_ids": "REPLACE_WITH_ACTUAL_FIELD_PATH",
+    "trace_ids": "REPLACE_WITH_ACTUAL_FIELD_PATH",
+    "suffix_ids": "REPLACE_WITH_ACTUAL_FIELD_PATH",
+    "candidate_tools": "REPLACE_WITH_ACTUAL_FIELD_PATH",
+    "candidate_token_ids": "REPLACE_WITH_ACTUAL_FIELD_PATH",
+    "gold_tool": "REPLACE_WITH_ACTUAL_FIELD_PATH"
+  }
+}

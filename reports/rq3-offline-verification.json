@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checked_at": "2026-10-24T00:51:44.279547+00:00",
+  "tests_passed": 27,
+  "command": "python -m unittest discover -s tests -p test_rq3*.py -v",
+  "model_calls": 0,
+  "benchmark_experiments": 0,
+  "local_branch": "punarva/rq3-trace-compression",
+  "main_base": "997a98c",
+  "manav_source_commit": "d05908538a537c61e7c21e0d5fe820eb5facd55e",
+  "actual_traces_audited": 81,
+  "selected_ok_traces": 37,
+  "full_model_inputs_assembled": 0,
+  "missing_inputs": [
+    "tau_decision_points.jsonl",
+    "tau_tools.json",
+    "tau_policy.md"
+  ],
+  "live_gpu_parity_verified": false
+}

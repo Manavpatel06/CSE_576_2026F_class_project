@@ -1,0 +1,153 @@
+# Connect laptop, GitHub and Sol
+
+There are two separate connections: your laptop signs in to Sol using ASURITE
+and Duo; Sol signs in to GitHub using a key registered to your GitHub account.
+The current local code is on branch `punarva/rq3-trace-compression` in the working
+copy below. GitHub CLI reported its current local login invalid; refresh it in
+your terminal if needed. No Sol login or remote push has been completed here.
+
+## 1. Sign in to Sol from Windows
+
+Connect the ASU VPN, then open PowerShell and replace `YOUR_ASURITE`:
+
+```powershell
+ssh YOUR_ASURITE@sol.asu.edu
+```
+
+Enter your password in the terminal and complete Duo on your device. Then run:
+
+```bash
+hostname
+whoami
+myaccounts
+```
+
+Use the class account actually listed for you. The team used
+`class_cse57669240fall2026`; do not assume membership until `myaccounts` confirms
+it. Login shells are for file/Git management and job submission. Run test jobs,
+installation and model workloads in scheduler allocations.
+
+## 2. Publish the prepared branch from your laptop
+
+In a separate **local Windows PowerShell**, use the working copy containing the
+new RQ3 code, not the unchanged OneDrive clone:
+
+```powershell
+Set-Location 'C:\Users\Admin\Documents\Codex\2026-10-20\new-chat\work\team-local-clone'
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git
+git status --short
+git push -u origin punarva/rq3-trace-compression
+```
+
+Complete the GitHub device/browser sign-in as Pun29. The local commit is prepared
+by this task. If push is denied, retain the branch and share the exact error so
+repository permissions or the intended fork can be resolved.
+
+## 3. Give Sol access to GitHub
+
+In the **Sol terminal**, first inspect existing public-key filenames:
+
+```bash
+ls -l ~/.ssh/*.pub
+```
+
+If a working GitHub key already exists, reuse it. Otherwise create a specifically
+named key (if this name already exists, reuse it rather than replacing it):
+
+```bash
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -f ~/.ssh/github_sol_rq3 -C 'Pun29 Sol RQ3'
+cat ~/.ssh/github_sol_rq3.pub
+```
+
+Choose a passphrase at the interactive prompt. Copy the complete single public
+key line printed by the `.pub` command. In GitHub, open
+https://github.com/settings/keys -> New SSH key, title it `Sol RQ3`, select
+Authentication Key, and add that public key. Key registration is an action you
+complete in your account; no account access was changed by this task.
+
+Test on Sol:
+
+```bash
+ssh -i ~/.ssh/github_sol_rq3 -o IdentitiesOnly=yes -T git@github.com
+```
+
+For the first host-identity prompt, compare the fingerprint with GitHub's
+published fingerprint before accepting. The success message identifies Pun29
+and says authentication succeeded but shell access is unavailable. GitHub's test
+returns exit status 1 even on successful authentication.
+
+## 4. Clone the branch on Sol after the laptop push succeeds
+
+From Sol, choose a new folder (clone will stop if it is already populated):
+
+```bash
+mkdir -p ~/cse576
+git -c core.sshCommand="ssh -i $HOME/.ssh/github_sol_rq3 -o IdentitiesOnly=yes" clone \
+  --branch punarva/rq3-trace-compression \
+  git@github.com:VenkyMishra/CSE_576_2026F_class_project.git \
+  ~/cse576/rq3-project
+cd ~/cse576/rq3-project
+git config core.sshCommand "ssh -i $HOME/.ssh/github_sol_rq3 -o IdentitiesOnly=yes"
+git branch --show-current
+```
+
+This sets the SSH key only for this clone, preserving other SSH configurations.
+
+## 5. Run the 27 offline tests on Sol CPUs
+
+These checks need only NumPy and Matplotlib; they do not need a GPU, the shared
+snapshot inputs, PyTorch, Transformers, a user simulator, or model weights.
+The setup/test scripts use the team's `mamba/latest` module and request CPU jobs
+on `public` / `class`. Supply your confirmed class account at submission time.
+
+```bash
+cd ~/cse576/rq3-project
+sbatch -A YOUR_CONFIRMED_CLASS_ACCOUNT scripts/rq3_test_env.sbatch
+squeue -u "$USER"
+```
+
+After that job completes successfully, read its `rq3-test-env-JOBID.log` and
+confirm `RQ3_TEST_ENV_READY`. Then submit:
+
+```bash
+sbatch -A YOUR_CONFIRMED_CLASS_ACCOUNT scripts/rq3_tests.sbatch
+squeue -u "$USER"
+```
+
+Read `rq3-tests-JOBID.log`. Success shows `Ran 27 tests`, `OK`, and
+`RQ3_OFFLINE_TESTS_PASSED`. A log tail can be read with:
+
+```bash
+tail -n 60 rq3-tests-JOBID.log
+```
+
+These scripts were statically reviewed, but local Bash could not start in this
+Windows session. Shell syntax and actual scheduler/module execution still need
+to be verified on Sol. If your allocation uses different
+partitions or QoS, override the directives using the values approved for you.
+
+## 6. Then run the real RQ3 experiment
+
+Get these exports from Manav's same RQ2 run:
+
+- `tau_decision_points.jsonl`
+- `tau_tools.json`
+- `tau_policy.md`
+
+His tracked traces/scorer are on `origin/Manav`; the three generated exports are
+absent from the clone. Follow `LOCAL_CLONE_STATUS.md` and `rq3/from_rq2.py` for
+input preparation. Allocate an A100 GPU for Qwen3-14B inference; CPU unit-test
+success is separate from a successful GPU experiment.
+
+## Official references checked
+
+- ASU connectivity/VPN: https://docs.rc.asu.edu/connecting/
+- Sol SSH: https://docs.rc.asu.edu/terminal-clients/
+- ASU GitHub SSH: https://asurc.atlassian.net/wiki/spaces/RC/pages/1905688588
+- Accounts/QoS: https://docs.rc.asu.edu/partitions-and-qos/
+- Resource requests: https://docs.rc.asu.edu/requesting-resources/
+- GitHub key registration: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+- GitHub SSH test: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection

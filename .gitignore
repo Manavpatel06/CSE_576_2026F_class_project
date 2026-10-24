@@ -7,3 +7,10 @@ vendor/
 __pycache__/
 *.pyc
 reports/*.log
+.venv-rq3/
+artifacts/
+rq3-results/
+.pytest_cache/
+
+.test-matplotlib/
+rq3-*.log
