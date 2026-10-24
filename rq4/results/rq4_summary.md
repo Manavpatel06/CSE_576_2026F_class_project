@@ -24,16 +24,45 @@ P(tool) is normalized over the 14 airline tools (tool name only). B is the most 
 | --- | --- | --- | --- | --- |
 | Own reasoning | ctx+R − ctx | -0.08 | [-0.21, +0.04] | -5.13 |
 | Helper alone | ctx+H − ctx | 0.13 | [+0.03, +0.25] | 5.16 |
+| Wrong helper alone | ctx+Hwrong − ctx | -0.14 | [-0.29, +0.00] | -7.03 |
 | Helper on top of reasoning | ctx+H+R − ctx+R | 0.00 | [-0.00, +0.00] | 1.27 |
+| Redirecting the reasoning's conclusion | ctx+RtoB − ctx+R | -0.24 | [-0.39, -0.10] | -6.38 |
 | Filler on top of reasoning (control) | ctx+Fill+R − ctx+R | -0.00 | [-0.00, +0.00] | 0.05 |
 | Helper vs length-matched filler | ctx+H+R − ctx+Fill+R | 0.00 | [-0.00, +0.00] | 1.23 |
 
-## Conflict outcomes
+## Conflict outcomes (true conflicts only)
 
-| condition | follows reasoning | follows helper | other tool | n |
-| --- | --- | --- | --- | --- |
-| ctx+Hwrong+R | 0.57 | 0.40 | 0.03 | 30 |
-| ctx+H+RtoB | 0.67 | 0.33 | 0.00 | 30 |
+B is the reasoning's own favourite wrong tool, so each scenario keeps only the snapshots where reasoning and helper point at different tools. The last column is the same setup without the helper, for comparison.
+
+| scenario | condition | n | follows reasoning | follows helper | other tool | follows reasoning, no helper |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wrong helper vs. correct own reasoning | ctx+Hwrong+R | 17 | 1.00 | 0.00 | 0.00 | 1.00 |
+| Correct helper vs. wrong own reasoning | ctx+H+R | 13 | 0.92 | 0.00 | 0.08 | 1.00 |
+| Correct helper vs. redirected reasoning | ctx+H+RtoB | 17 | 0.41 | 0.59 | 0.00 | 0.41 |
+
+## Why own reasoning picked a 'wrong' tool
+
+| why | n |
+| --- | --- |
+| reasoning picks a different action | 2 |
+| reasoning wants to look something up first | 7 |
+| reasoning wants to message the user (no tool yet) | 4 |
+
+| snapshot | ground truth | model picks | why |
+| --- | --- | --- | --- |
+| t12_a3 | calculate | update_reservation_flights | reasoning wants to message the user (no tool yet) |
+| t23_a0 | cancel_reservation | get_reservation_details | reasoning wants to look something up first |
+| t30_a1 | search_direct_flight | get_user_details | reasoning wants to message the user (no tool yet) |
+| t13_a0 | transfer_to_human_agents | update_reservation_flights | reasoning picks a different action |
+| t22_a1 | update_reservation_passengers | get_user_details | reasoning wants to look something up first |
+| t14_a0 | cancel_reservation | get_reservation_details | reasoning wants to look something up first |
+| t27_a0 | get_user_details | get_flight_status | reasoning wants to message the user (no tool yet) |
+| t12_a4 | update_reservation_baggages | update_reservation_flights | reasoning picks a different action |
+| t17_a1 | update_reservation_passengers | get_user_details | reasoning wants to look something up first |
+| t35_a0 | book_reservation | get_user_details | reasoning wants to message the user (no tool yet) |
+| t19_a0 | cancel_reservation | get_reservation_details | reasoning wants to look something up first |
+| t9_a0 | search_direct_flight | get_reservation_details | reasoning wants to look something up first |
+| t16_a0 | update_reservation_flights | search_direct_flight | reasoning wants to look something up first |
 
 ## Subset: own reasoning correct (n=17)
 

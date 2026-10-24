@@ -55,6 +55,16 @@ CONDITIONS = [
     ("ctx+Fill+R", "Fill", "R", "length-matched neutral filler instead of helper"),
 ]
 
+# Follow-up (run_helper_reasoning.py): reasoning generated while the helper is visible.
+FOLLOWUP_CONDITIONS = [
+    ("ctx+R2", None, "R2", "control: fresh resample of own reasoning, no helper"),
+    ("ctx+H+R_H", "H", "R_H", "helper visible while thinking and deciding (IRMA as deployed)"),
+    ("ctx+R_H", None, "R_H", "reasoning written with helper, helper removed at decision"),
+    ("ctx+Hwrong+R_Hw", "Hwrong", "R_Hw", "wrong helper visible while thinking and deciding"),
+    ("ctx+R_Hw", None, "R_Hw", "reasoning written with wrong helper, helper removed"),
+]
+FOLLOWUP_SNAPSHOTS_PATH = DATA_DIR / "snapshots_helper.jsonl"
+
 
 # ---------------------------------------------------------------- data
 def load_replay(path=REPLAY_PATH) -> dict:
