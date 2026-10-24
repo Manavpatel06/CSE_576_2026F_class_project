@@ -8,9 +8,9 @@ decision? Branch: `punarva/rq3-trace-compression`.
 **Status — October 23, 2026 (Arizona):** initial implementation and CPU validation
 are complete; airline inputs have been rebuilt on Sol. Preparation job
 **66431579 completed successfully**: 37 tokenized snapshots from 23 tasks
-validated, with zero model inference calls. A one-point GPU smoke script is
-prepared but has not been submitted.
-**No RQ3 GPU compression results are available yet.**
+validated. GPU smoke job **66438744 passed**: one snapshot evaluated in five
+conditions on an A100 80GB. The full 37-snapshot control run is prepared but not
+submitted; no full-run compression findings are available yet.
 
 ### Completed and evidenced
 
@@ -22,6 +22,7 @@ prepared but has not been submitted.
 | Rebuild snapshots, tools and policy | Job `66431499`: 43 tasks with gold actions, 142 decision points |
 | Construct chat points from cached customer messages | Job `66431528`: 142 points; all 81 saved traces matched by ID and gold tool; 37 successful traces |
 | Prepare model environment and tokenizer inputs | Job `66431579`: `RQ3_INPUTS_READY`; 37 snapshots from 23 tasks validated; no inference |
+| GPU execution smoke test | Job `66438744`: `RQ3_GPU_SMOKE_PASSED`; one snapshot, five conditions; A100-SXM4-80GB; final scheduler accounting pending |
 
 These counts are transcribed from Punarva's Sol terminal outputs. See the
 [job record](reports/rq3-sol-progress.json) for evidence limits. Generated inputs
@@ -40,7 +41,7 @@ Scoring preserves the source's tool-name-plus-closing-quote candidate sequences
 over 14 airline tools. Metrics include gold-tool probability, top-tool agreement
 and distribution changes. Acceptable-tool probability needs reviewed labels.
 Tool arguments are not evaluated. TokenSkip remains pending a compatible genuine
-implementation/checkpoint. Implemented methods have not yet produced GPU results.
+implementation/checkpoint. The smoke run verifies execution; broader method comparisons remain pending.
 
 ### Provenance and remaining validation
 
@@ -56,9 +57,12 @@ implementation/checkpoint. Implemented methods have not yet produced GPU results
   argument mentions remain. His historical model revision is unrecorded in the
   inspected outputs. Numerical scorer parity remains pending.
 - Preparation is complete. Environment: Torch 2.14.1, Transformers 4.51.3,
-  Accelerate 1.15.0; CUDA 13 packages installed, GPU compatibility unchecked.
-- Next: run [the one-point GPU smoke test](scripts/rq3_gpu_smoke.sbatch), check
-  scorer agreement, then full compression comparisons and graphs.
+  Accelerate 1.15.0. CUDA 13.0 executed successfully with driver 615.71.09 on
+  an A100-SXM4-80GB in the smoke job.
+- Next: inspect saved smoke metrics and final accounting, run [the full deletion
+  controls](scripts/rq3_controls.sbatch), then summaries and graphs. Five deletion
+  seeds are not independent model trials. Historical scorer agreement remains
+  unverified; original baseline scores were not supplied.
 
 ### Navigation
 

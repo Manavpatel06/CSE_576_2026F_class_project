@@ -65,5 +65,7 @@ an exact Qwen3-14B revision, runs `rq3.from_rq2` with rebuilt points/tools/polic
 and saved traces/scorer, validates snapshots and records pip freeze.
 Confirmed output: `artifacts/rq3-prepared-66431579/`. Job completed 0:0 with `RQ3_INPUTS_READY`: 37 snapshots from 23 tasks validated; zero inference calls.
 
-ID/gold matching is not historical byte identity. Model inference, numerical
-scorer parity and compression results remain pending.
+ID/gold matching is not historical byte identity. GPU smoke job 66438744 subsequently passed for one snapshot and five conditions
+on an A100 80GB. The smoke pass marker was inspected; final scheduler accounting
+and numeric result rows were not supplied. Historical scorer parity and full
+compression comparisons remain pending.

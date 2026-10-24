@@ -25,3 +25,7 @@ Preparation job `66431579` completed with exit 0:0: 37 tokenized snapshots
 from 23 tasks validated, no model inference. Historical model revision and
 numerical scorer parity remain unverified. Prem's separate export
 is not a prerequisite for this Manav-based route.
+
+GPU smoke job 66438744 printed RQ3_GPU_SMOKE_PASSED: one snapshot and five
+conditions. CUDA execution passed on an A100-SXM4-80GB. Final scheduler accounting
+has not been supplied. Full controls and summary comparisons remain pending.

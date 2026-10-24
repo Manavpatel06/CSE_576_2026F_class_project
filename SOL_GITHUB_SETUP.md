@@ -2,7 +2,7 @@
 
 There are two separate connections: your laptop signs in to Sol using ASURITE
 and Duo; Sol signs in to GitHub using a key registered to your GitHub account.
-Current state: the RQ3 branch was pushed and cloned on Sol; GitHub SSH authenticated as Pun29. CPU checks, benchmark setup and input rebuilding succeeded. Preparation job 66431579 completed with exit 0:0: 37 snapshots from 23 tasks validated, no inference. See [README.md](README.md) for current status. The numbered connection steps below document initial setup and do not need to be repeated.
+Current state: the RQ3 branch was pushed and cloned on Sol; GitHub SSH authenticated as Pun29. CPU checks, benchmark setup and input rebuilding succeeded. Preparation job 66431579 completed with exit 0:0: 37 snapshots from 23 tasks validated, no inference. GPU smoke job 66438744 printed the pass marker for one snapshot and five conditions on an A100 80GB; final accounting pending. See [README.md](README.md) for current status. The numbered connection steps below document initial setup and do not need to be repeated.
 
 ## 1. Sign in to Sol from Windows
 
@@ -132,7 +132,7 @@ These generated inputs were rebuilt on Sol rather than obtained as original expo
 - `tau_tools.json`
 - `tau_policy.md`
 
-His traces/scorer are on `origin/Manav`; the generated exports are absent from that branch. Jobs 66431499 and 66431528 rebuilt them under `artifacts/rq2-rebuilt-66431499/`: 142 points, all 81 trace IDs/gold tools matched, 37 successful traces. Historical byte parity remains unverified. Preparation job 66431579 succeeded. Follow [START_HERE_RQ3.md](START_HERE_RQ3.md) for the one-point GPU smoke job. See [reproduction notes](reports/rq3-sol-reproduction.md).
+His traces/scorer are on `origin/Manav`; the generated exports are absent from that branch. Jobs 66431499 and 66431528 rebuilt them under `artifacts/rq2-rebuilt-66431499/`: 142 points, all 81 trace IDs/gold tools matched, 37 successful traces. Historical byte parity remains unverified. Preparation job 66431579 succeeded. Follow [START_HERE_RQ3.md](START_HERE_RQ3.md) for smoke inspection and the full deletion-control job. See [reproduction notes](reports/rq3-sol-reproduction.md).
 
 ## Official references checked
 

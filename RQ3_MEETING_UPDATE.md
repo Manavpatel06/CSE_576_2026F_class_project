@@ -12,9 +12,11 @@ traces form the initial RQ3 analysis population.
 
 Model-environment and tokenizer preparation job `66431579` completed successfully:
 37 tokenized snapshots from 23 tasks validated, with zero model inference calls.
-I do not have RQ3 GPU compression results yet. A one-point GPU smoke script is
-prepared; next I will check that run and scorer agreement, then run comparisons
-and generate graphs.
+GPU smoke job 66438744 passed on an A100 80GB: one snapshot evaluated across
+original/no-trace and three half-length deletion conditions. The final scheduler
+exit code and saved numeric metrics still need inspection. Next is the full
+37-snapshot deletion-control comparison, then summaries and graphs. The smoke
+run establishes execution; it does not establish a general compression result.
 
 Rebuilt inputs are not verified against Manav's original files, and his
 historical model revision is unknown. TokenSkip remains pending. The

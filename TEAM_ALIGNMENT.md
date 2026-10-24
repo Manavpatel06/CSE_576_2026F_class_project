@@ -14,7 +14,8 @@ Execution status: [README.md](README.md).
 | Comparison | Half/quarter budgets; beginning/end truncation, seeded deletion, summaries and controls |
 | Metrics | Gold-tool probability and distribution changes; acceptable-tool probability requires reviewed labels |
 | Validation | 27 local tests; Sol CPU checks, rebuilding and tokenizer preparation succeeded (37 snapshots, 23 tasks) |
-| Remaining | GPU smoke/scorer checks, compression results, graphs and genuine compatible TokenSkip |
+| GPU smoke | Job 66438744 printed the pass marker for one snapshot and five conditions; final accounting pending |
+| Remaining | Historical scorer checks, full compression results, summaries, graphs and genuine compatible TokenSkip |
 
 Prem's adapter and Ishita's full-task simulations are separate sources and
 are not prerequisites for this initial Manav-based analysis. Do not pool
