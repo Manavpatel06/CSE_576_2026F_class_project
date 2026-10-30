@@ -31,8 +31,8 @@ def first_tool(s):
         if m.get("role") == "assistant":
             tc = m.get("tool_calls")
             if tc:
-                return tc[0]["function"]["name"] if isinstance(tc[0], dict) \
-                       else tc[0].function.name
+                return tc[0]["name"] if isinstance(tc[0], dict) \
+               else tc[0]["name"]
     return None
 
 acceptable = {}
