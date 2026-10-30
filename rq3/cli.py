@@ -37,9 +37,9 @@ def load_labels(path, known):
     return labels
 
 
-def evaluate(rows, backend, ratios, seeds, length_controls, labels=None, external=None):
+def evaluate(rows, backend, ratios, seeds, length_controls, labels=None, external=None, population=None):
     labels, external = labels or {}, external or {}
-    population = digest([s["snapshot_id"] for s in rows])
+    population = population or digest([s["snapshot_id"] for s in rows])
     for s in rows:
         if backend.metadata["model"] != s["model"] or backend.metadata["tokenizer_fingerprint"] != s["tokenizer_fingerprint"]:
             raise ValueError("Model/tokenizer differs from snapshot; collect and score with the same model")

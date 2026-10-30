@@ -1,0 +1,8 @@
+{
+  "checked_at_local_date": "2026-10-30",
+  "command": "python -m unittest discover -s tests -p test_rq3*.py -v",
+  "tests_passed": 36,
+  "cache_alignment_tests": 4,
+  "checkpoint_tests": 5,
+  "new_gpu_cache_pilot_executed": false
+}

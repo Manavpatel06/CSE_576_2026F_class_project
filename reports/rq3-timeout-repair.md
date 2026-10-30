@@ -1,0 +1,43 @@
+# RQ3 full-run timeout: evidence and repair
+
+## What the supplied Sol output establishes
+
+- Job 66440685 state: TIMEOUT. Its batch step was CANCELLED with 0:15.
+  The scheduler error says the three-hour time limit was reached.
+- The top-level exit field 0:0 does not make this a completed run.
+- The model and CUDA loaded. No completion marker or final result/report was
+  shown. Interrupted staging data may exist, but it has not been inspected.
+- Separately, all four rebuilt file MD5s match Manav's originals, and the model
+  revision matches 40c069824f4251a91eefaf281ebe4c544efd3e18.
+
+## Code change
+
+The original HF scorer executes a full prompt forward for every tool candidate.
+The cached backend in rq3/cached_hf.py instead prefills the prompt once and
+deep-copies its KV cache per candidate continuation, following the procedure
+in Manav's inspected source. Candidate tokens and normalization stay unchanged.
+
+The new rq3.checkpoint runner publishes complete per-snapshot files with fsync
+and atomic rename. A global kernel-backed lock prevents concurrent writers and
+releases if the process is killed. An interrupted partial snapshot is not a
+completed checkpoint. Resume validates the manifest and every existing part;
+corrupted parts or changed configuration cause a visible failure.
+A complete combined result is produced only after every snapshot validates.
+All parts retain the same complete-population identifier for task-balanced
+reporting; results from different scorer versions are not mixed.
+
+## Verification before GPU results can be claimed
+
+36 offline tests pass: 27 existing checks plus four cache alignment/isolation/
+context tests and five checkpoint recovery/integrity/locking/parity-gate tests.
+
+The new GPU script defaults to a one-point pilot. It compares cached and
+full-forward normalized candidate probabilities on four actual intervention
+prompts, with max probability error <= 1e-4 and identical top candidate required.
+Normalized-logp error and timings are also saved. Failure aborts before completed
+scoring checkpoints. This tolerance is a probability tolerance, not a promise
+that normalized log-probabilities agree to 1e-4. Historical RQ2 numerical parity
+remains separate because Transformers versions differ (5.20.2 vs 4.51.3).
+
+The cached pilot has not been submitted or measured yet. No claim is made about
+its GPU speed, runtime completion or the eventual compression findings.

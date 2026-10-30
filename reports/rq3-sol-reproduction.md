@@ -83,3 +83,14 @@ His reported Transformers version is 5.20.2, versus our 4.51.3. Numerical scorer
 agreement is not established. This supersedes earlier notes about originals or
 the historical revision being unavailable. Full-job 66440685 outcome remains
 uninspected. See the current root README and original-input audit report.
+
+## Latest verified status: October 30 Sol output
+
+All four actual rebuilt input MD5s match Manav originals, and our saved model
+revision matches 40c069824f4251a91eefaf281ebe4c544efd3e18. Job 66440685
+TIMEOUT at its three-hour limit; no completed full-run report is confirmed.
+A cached scorer and resumable per-snapshot runner are implemented; 36 offline
+tests pass. A new GPU cache/full-forward equivalence pilot is pending.
+Historical numerical parity remains unverified because Transformers versions
+differ. This supersedes earlier pending-hash, unknown-revision and submitted-job
+notes above. See the root README for current commands and evidence.

@@ -5,78 +5,82 @@
 **Question:** How much reasoning can be removed while preserving the next-tool
 decision? Branch: `punarva/rq3-trace-compression`.
 
-**Status — October 30, 2026 (Arizona):** initial implementation and CPU validation
-are complete; airline inputs have been rebuilt on Sol. Preparation job
-**66431579 completed successfully**: 37 tokenized snapshots from 23 tasks
-validated. GPU smoke job **66438744 passed**: one snapshot evaluated in five
-conditions on an A100 80GB and completed with exit 0:0. The full 37-snapshot
-control job **66440685 is submitted; its outcome has not been checked**.
-Manual work is paused while that job can continue. No full-run compression
-findings are available yet.
+**Status — October 30, 2026 (Arizona):** all four rebuilt input-file MD5s and
+the exact Qwen3-14B revision match Manav's originals. The GPU smoke test passed.
+Full deletion-control job **66440685 timed out after its three-hour allocation**;
+it is not a completed experiment, despite the top-level accounting exit field
+showing 0:0. A cached scorer and resumable per-snapshot runner are now implemented;
+their **GPU equivalence/performance pilot is pending**. No full-run findings or
+graphs are claimed.
 
 ### Completed and evidenced
 
 | Work | Evidence |
 | --- | --- |
-| Publish implementation | Commit `933a00b` pushed to this branch; cloned successfully on Sol |
-| Software checks | 27 local tests passed; Sol test job `66430727` completed with exit `0:0` |
-| Verify pinned benchmark | Job `66431416`: `RQ3_BENCHMARK_READY`; 45 data files verified; airline has 50 base tasks and 14 tools |
-| Rebuild snapshots, tools and policy | Job `66431499`: 43 tasks with gold actions, 142 decision points |
-| Construct chat points from cached customer messages | Job `66431528`: 142 points; all 81 saved traces matched by ID and gold tool; 37 successful traces |
-| Prepare model environment and tokenizer inputs | Job `66431579`: `RQ3_INPUTS_READY`; 37 snapshots from 23 tasks validated; no inference |
-| GPU execution smoke test | Job `66438744`: `RQ3_GPU_SMOKE_PASSED`; one snapshot, five conditions; A100-SXM4-80GB; `COMPLETED 0:0` |
-| Full deletion controls | Job `66440685` submitted; outcome pending; 1,184 condition rows expected across 37 snapshots |
+| Initial implementation and documentation | Pushed RQ3 branch; updates through `23db7e9` confirmed present on Sol |
+| Software checks | Initial 27 local checks; **36 local checks now pass**, including cache alignment/isolation and checkpoint recovery |
+| Verify pinned benchmark | Job `66431416`: 45 data files verified; 50 airline tasks, 14 tools |
+| Rebuild snapshot and chat inputs | Jobs `66431499`, `66431528`: 43 tasks with gold actions, 142 points; 81 saved traces matched |
+| Prepare model/tokenizer inputs | Job `66431579`: 37 selected snapshots from 23 tasks validated |
+| GPU smoke | Job `66438744`: `COMPLETED 0:0`; one snapshot, five conditions on an A100 80GB |
+| Verify original-input equivalence | All four actual Sol rebuilt file hashes match published originals; saved model revision also matches |
+| Full deletion controls | Job `66440685`: `TIMEOUT`; no completed full-run report confirmed |
+| Timeout repair | Cached prompt prefill, durable per-snapshot checkpoints, resume guards and a GPU parity gate implemented; new GPU run not submitted |
 
-These counts are transcribed from Punarva's Sol terminal outputs. See the
-[job record](reports/rq3-sol-progress.json) for evidence limits. Generated inputs
-and raw logs remain on Sol; this branch tracks code, instructions and status.
+Sol outcomes and hash/revision comparisons come from Punarva's supplied terminal
+outputs. See [the job record](reports/rq3-sol-progress.json),
+[original-input audit](reports/rq3-rq2-original-input-audit.json) and
+[repair notes](reports/rq3-timeout-repair.md). Generated inputs, logs and model
+results remain on Sol.
 
 ### Implemented comparison
 
-Target model: **Qwen/Qwen3-14B**, following the team's updated setup. The initial
-analysis selects Manav's 37 successful saved traces. It compares half- and
-quarter-length trace-token budgets using beginning truncation, end truncation,
-five seeded random deletions, and separately generated summaries. Original and
-empty-trace controls, natural-length and filler-padded conditions, and controls
-matched to summaries' actual lengths are implemented.
+Target model: **Qwen/Qwen3-14B**. The initial population is Manav's 37 successful
+saved traces across 23 tasks, selected from 81 uncertain-point traces. This is
+not a representative estimate of full-benchmark reliability.
 
-Scoring preserves the source's tool-name-plus-closing-quote candidate sequences
-over 14 airline tools. Metrics include gold-tool probability, top-tool agreement
-and distribution changes. Acceptable-tool probability needs reviewed labels.
-Tool arguments are not evaluated. TokenSkip remains pending a compatible genuine
-implementation/checkpoint. The smoke run verifies execution; broader method comparisons remain pending.
+Half- and quarter-length trace-token budgets compare beginning truncation,
+end truncation, five seeded random deletions and separately generated summaries.
+Original/no-trace baselines, natural-length versus filler-padded conditions, and
+controls matched to summaries' actual lengths are supported. The submitted full
+control job included deletion controls only; summaries have not been evaluated.
+TokenSkip requires a compatible genuine implementation/checkpoint.
 
-### Provenance and remaining validation
+Scoring preserves the 14 tool-name-plus-closing-quote candidate sequences.
+Metrics include gold-tool probability, top-tool preservation and KL divergence.
+Acceptable-tool probability needs reviewed labels; argument correctness is outside
+scope. Five deletion seeds are replicates, not independent model trials.
 
-- Benchmark: `sierra-research/tau2-bench` at
-  `4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699` (package 1.0.1).
-- Initial RQ2 source: `d05908538a537c61e7c21e0d5fe820eb5facd55e`.
-  Manav's original-input release is `3e821dc2417cccf44c87958a9aaf69fb2ccb13c8`.
-- **All six published MD5 checksums pass locally.** Reconstructing chat points
-  from his original snapshots and cached openers equals his parsed original
-  points: 142 points, 81 saved traces, 37 successful traces across 23 tasks.
-  Our actual rebuilt Sol files still need comparison. See
-  [the original-input audit](reports/rq3-rq2-original-input-audit.json).
-- His exact Qwen3-14B revision is `40c069824f4251a91eefaf281ebe4c544efd3e18` (bf16).
-  His reported Transformers version is **5.20.2**, versus our **4.51.3**.
-  Our saved revision and numerical scorer agreement remain unchecked.
-- His sanitizer removes tool names and space/hyphen variants; identifiers and
-  argument mentions remain. Parsed JSON equivalence is not prompt-token parity.
-- Our smoke environment: Torch 2.14.1+cu130, Transformers 4.51.3, Accelerate
-  1.15.0; CUDA execution passed on an A100-SXM4-80GB with driver 615.71.09.
-- Full-control job `66440685` is submitted, outcome not yet inspected. Next:
-  compare actual Sol file hashes/model revision and inspect results/graphs.
-  Five deletion seeds are not independent model trials. Summaries and TokenSkip
-  remain later work. No new GPU run was submitted during this audit.
+### Provenance and validation limits
 
-### Navigation
+- Benchmark commit: `4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699` (package 1.0.1).
+- Initial RQ2 code: `d05908538a537c61e7c21e0d5fe820eb5facd55e`.
+  Original-input publication: `3e821dc2417cccf44c87958a9aaf69fb2ccb13c8`.
+- Exact model revision, now verified against our saved Sol revision:
+  `40c069824f4251a91eefaf281ebe4c544efd3e18`.
+- All six published original checksums passed locally. Actual rebuilt Sol
+  snapshots, decision points, tools and policy match the four original MD5s.
+- Manav reports Transformers **5.20.2**; our run used **4.51.3**.
+  His sanitizer removes tool names/variants while preserving argument mentions.
+  File/revision identity does not establish historical numeric scorer parity.
+- Smoke runtime: Torch 2.14.1+cu130, CUDA 13.0, driver 615.71.09, A100-SXM4-80GB.
+- The replacement scorer prefills once per prompt and deep-copies the KV cache
+  for each candidate. Its GPU gate compares four actual intervention prompts
+  against the existing full-forward scorer (maximum normalized probability
+  error <= 1e-4 plus identical top candidate). It records log-probability
+  differences and timings too. This gate has not run on a GPU yet and does not
+  claim agreement with Manav's historical software environment.
 
-- [Current step and commands](START_HERE_RQ3.md)
-- [Methods, scoring and experiment instructions](rq3/README.md)
-- [Sol and GitHub setup](SOL_GITHUB_SETUP.md)
+### Next step
+
+Push this update, pull it on Sol, and submit the default **cached pilot** in
+`scripts/rq3_cached_controls.sbatch`. It must pass GPU equivalence before another
+full run. Resume instructions are in [START_HERE_RQ3.md](START_HERE_RQ3.md).
+
+- [Detailed methods](rq3/README.md)
 - [Meeting update](RQ3_MEETING_UPDATE.md)
+- [Sol/GitHub setup](SOL_GITHUB_SETUP.md)
 - [Pinned benchmark setup](SETUP.md)
 
-Progress and the README must be committed and pushed before meetings so
-Venkatesh can review them. Keep submitted jobs, implemented methods and completed
-experiments clearly distinguished.
+Keep progress and README updates committed and pushed for Venkatesh. Distinguish
+implemented methods, submitted jobs, passed checks and experimental findings.

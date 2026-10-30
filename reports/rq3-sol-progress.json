@@ -74,17 +74,21 @@
     },
     {
       "results_inspected": false,
-      "state": "SUBMITTED_OUTCOME_PENDING",
+      "state": "TIMEOUT",
       "expected_snapshots": 37,
-      "exit_code": null,
+      "exit_code": "0:0",
       "expected_condition_rows": 1184,
       "purpose": "Full 37-snapshot deletion controls and reporting",
-      "id": "66440685"
+      "id": "66440685",
+      "batch_state": "CANCELLED",
+      "batch_exit_code": "0:15",
+      "time_limit": "03:00:00",
+      "completion_marker_observed": false
     }
   ],
-  "local_offline_tests_passed": 27,
+  "local_offline_tests_passed": 36,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
-  "reconstructed_context_historical_byte_parity_verified": false,
+  "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
   "gpu_scorer_parity_verified": false,
   "rq3_gpu_compression_results_available": true,
@@ -93,21 +97,24 @@
   "observed_environment": {
     "gpu_compatibility_verified": true,
     "transformers": "4.51.3",
-    "model_revision_value_inspected": false,
+    "model_revision_value_inspected": true,
     "accelerate": "1.15.0",
     "model_revision_file": "artifacts/rq3-prepared-66431579/model-revision.txt",
     "torch": "2.14.1+cu130",
     "cuda_build": "13.0",
-    "driver": "615.71.09"
+    "driver": "615.71.09",
+    "resolved_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
   },
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "One-point execution smoke; numeric result rows not yet inspected; not full-population findings",
-  "full_deletion_controls_status": "Job 66440685 submitted; outcome not yet inspected",
-  "work_checkpoint": "Manual work paused at user request. Existing submitted job can continue. Resume with status/result inspection; do not submit a duplicate.",
+  "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
+  "work_checkpoint": "Cached scorer and per-snapshot resume implemented; GPU equivalence/performance pilot pending. No new GPU job submitted.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
   "source_transformers": "5.20.2",
   "our_transformers": "4.51.3",
-  "our_model_revision_matches_source": null
+  "our_model_revision_matches_source": true,
+  "cached_repair_status": "36 offline tests passed; GPU pilot not yet submitted",
+  "reconstructed_input_identity_evidence": "Four rebuilt Sol MD5s supplied by user match the published original points, snapshots, tools and policy."
 }
