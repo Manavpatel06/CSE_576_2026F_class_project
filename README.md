@@ -5,7 +5,7 @@
 **Question:** How much reasoning can be removed while preserving the next-tool
 decision? Branch: `punarva/rq3-trace-compression`.
 
-**Status — October 23, 2026 (Arizona):** initial implementation and CPU validation
+**Status — October 30, 2026 (Arizona):** initial implementation and CPU validation
 are complete; airline inputs have been rebuilt on Sol. Preparation job
 **66431579 completed successfully**: 37 tokenized snapshots from 23 tasks
 validated. GPU smoke job **66438744 passed**: one snapshot evaluated in five
@@ -50,23 +50,24 @@ implementation/checkpoint. The smoke run verifies execution; broader method comp
 
 - Benchmark: `sierra-research/tau2-bench` at
   `4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699` (package 1.0.1).
-- RQ2 reference: Manav's branch at
-  `d05908538a537c61e7c21e0d5fe820eb5facd55e`.
-- His branch lacks the generated points/tools/policy. We rebuilt them using the
-  pinned benchmark, his snapshot script, cached openers and message-construction
-  logic. These are **reconstructed inputs**; matching IDs and gold tools does
-  not establish byte-for-byte parity with his historical inputs.
+- Initial RQ2 source: `d05908538a537c61e7c21e0d5fe820eb5facd55e`.
+  Manav's original-input release is `3e821dc2417cccf44c87958a9aaf69fb2ccb13c8`.
+- **All six published MD5 checksums pass locally.** Reconstructing chat points
+  from his original snapshots and cached openers equals his parsed original
+  points: 142 points, 81 saved traces, 37 successful traces across 23 tasks.
+  Our actual rebuilt Sol files still need comparison. See
+  [the original-input audit](reports/rq3-rq2-original-input-audit.json).
+- His exact Qwen3-14B revision is `40c069824f4251a91eefaf281ebe4c544efd3e18` (bf16).
+  His reported Transformers version is **5.20.2**, versus our **4.51.3**.
+  Our saved revision and numerical scorer agreement remain unchecked.
 - His sanitizer removes tool names and space/hyphen variants; identifiers and
-  argument mentions remain. His historical model revision is unrecorded in the
-  inspected outputs. Numerical scorer parity remains pending.
-- Preparation is complete. Environment: Torch 2.14.1, Transformers 4.51.3,
-  Accelerate 1.15.0. CUDA 13.0 executed successfully with driver 615.71.09 on
-  an A100-SXM4-80GB in the smoke job.
-- Paused checkpoint: [the full deletion controls](scripts/rq3_controls.sbatch)
-  are submitted as job `66440685`. Next session: inspect status, result coverage
-  and generated graphs before reporting findings; summaries remain later work. Five deletion
-  seeds are not independent model trials. Historical scorer agreement remains
-  unverified; original baseline scores were not supplied.
+  argument mentions remain. Parsed JSON equivalence is not prompt-token parity.
+- Our smoke environment: Torch 2.14.1+cu130, Transformers 4.51.3, Accelerate
+  1.15.0; CUDA execution passed on an A100-SXM4-80GB with driver 615.71.09.
+- Full-control job `66440685` is submitted, outcome not yet inspected. Next:
+  compare actual Sol file hashes/model revision and inspect results/graphs.
+  Five deletion seeds are not independent model trials. Summaries and TokenSkip
+  remain later work. No new GPU run was submitted during this audit.
 
 ### Navigation
 

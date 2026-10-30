@@ -1,0 +1,67 @@
+{
+  "source_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
+  "original_checksums": [
+    {
+      "path": "reports/rq2_tau/inputs/tau_decision_points.jsonl",
+      "expected_md5": "07a6759cde06f19913ade6272a3fffdd",
+      "actual_md5": "07a6759cde06f19913ade6272a3fffdd",
+      "passed": true,
+      "sha256": "a702c8f2f11aab1979764bd3b21ce2544f93bdffe8557b38e46771efab2dff8c"
+    },
+    {
+      "path": "reports/rq2_tau/inputs/tau_snapshots.jsonl",
+      "expected_md5": "c5963e66e118e37ce3ee79f64cdbcca7",
+      "actual_md5": "c5963e66e118e37ce3ee79f64cdbcca7",
+      "passed": true,
+      "sha256": "d38ae22eb2aa2bab3447b7df6b3c735bca33bd61dd1178ead770a027be4ed474"
+    },
+    {
+      "path": "reports/rq2_tau/inputs/tau_tools.json",
+      "expected_md5": "182090f1464ad03242b85c171bd7dcb6",
+      "actual_md5": "182090f1464ad03242b85c171bd7dcb6",
+      "passed": true,
+      "sha256": "a2dc84448e1f86acc259ec6975eba23a79eb172d66eb89b97a3840d6547d9db7"
+    },
+    {
+      "path": "reports/rq2_tau/inputs/tau_policy.md",
+      "expected_md5": "32e190a6aa833dae5a3b1da02de78e23",
+      "actual_md5": "32e190a6aa833dae5a3b1da02de78e23",
+      "passed": true,
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4"
+    },
+    {
+      "path": "reports/rq2_tau/tau_traces.jsonl",
+      "expected_md5": "a4b60f365fc4c9e619b9a14bbaed0302",
+      "actual_md5": "a4b60f365fc4c9e619b9a14bbaed0302",
+      "passed": true,
+      "sha256": "39eabfcfdd0932259b8b029db6c0acb2713507c69c8f8891f3b869f13cf19927"
+    },
+    {
+      "path": "reports/rq2_tau/tau_openers.json",
+      "expected_md5": "900646022f0d7407d874f3deb5fcb7ac",
+      "actual_md5": "900646022f0d7407d874f3deb5fcb7ac",
+      "passed": true,
+      "sha256": "75f3a492675b70e5cc3611cd180ee8c9e2f85eb294f2d5b790566b7efe9daf17"
+    }
+  ],
+  "original_decision_points": 142,
+  "tasks": 43,
+  "original_saved_traces": 81,
+  "successful_traces": 37,
+  "selected_tasks": 23,
+  "reconstructing_chat_points_from_original_snapshots_and_cached_openers_matches_parsed_original": true,
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "source_environment": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.2",
+    "precision": "bf16"
+  },
+  "our_prepared_environment": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3"
+  },
+  "our_sol_rebuilt_file_comparison": "pending; files not present locally",
+  "our_model_revision_comparison": "pending; Sol revision file value not yet supplied",
+  "checked_at_local_date": "2026-10-30",
+  "scope_note": "Original Git blobs verified locally. Reconstructing from original snapshots is not a comparison against actual Sol rebuilt outputs or a numerical GPU parity check."
+}

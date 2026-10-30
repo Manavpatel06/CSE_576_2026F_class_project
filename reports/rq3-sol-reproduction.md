@@ -71,3 +71,15 @@ result rows have not been supplied. Full-control job 66440685 was submitted
 without a dependency after Slurm rejected the old job dependency reference.
 Full-control outcome, historical scorer parity and summary comparisons remain
 pending. Manual work is paused.
+
+## October 30: original-input provenance update
+
+Manav published original inputs at `3e821dc2417cccf44c87958a9aaf69fb2ccb13c8`. All six
+published checksums verify locally. Reconstructing from his original snapshots
+and cached openers matches his parsed original points. Our actual Sol rebuilt
+files still need checksum comparison. The exact source model revision is
+`40c069824f4251a91eefaf281ebe4c544efd3e18`; our saved revision remains unchecked.
+His reported Transformers version is 5.20.2, versus our 4.51.3. Numerical scorer
+agreement is not established. This supersedes earlier notes about originals or
+the historical revision being unavailable. Full-job 66440685 outcome remains
+uninspected. See the current root README and original-input audit report.

@@ -71,5 +71,18 @@ claimed until its status/output is inspected.
 
 Separate-model summaries and genuine TokenSkip are not included in this control
 run. Summary generation, review and comparison remain later steps. Historical
-RQ2 model revision and baseline parity remain unresolved. Keep progress and
+RQ2 revision is now published as `40c069824f4251a91eefaf281ebe4c544efd3e18`; our revision comparison and baseline parity remain unresolved. Keep progress and
 results pushed with an accurate README for Venkatesh.
+
+## Check actual Sol hashes next
+
+Manav originals and all six published checksums have been audited locally.
+Compare the actual rebuilt files and saved model revision before claiming an exact match:
+
+```bash
+md5sum artifacts/rq2-rebuilt-66431499/tau_decision_points.jsonl artifacts/rq2-rebuilt-66431499/tau_snapshots.jsonl artifacts/rq2-rebuilt-66431499/tau_tools.json artifacts/rq2-rebuilt-66431499/tau_policy.md
+cat artifacts/rq3-prepared-66431579/model-revision.txt
+```
+
+Expected hashes are in [the input audit](reports/rq3-rq2-original-input-audit.json).
+Transformers versions differ (Manav 5.20.2; ours 4.51.3); numerical parity remains pending.

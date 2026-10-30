@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-10-23",
+  "as_of_local_date": "2026-10-30",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -85,7 +85,7 @@
   "local_offline_tests_passed": 27,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": false,
-  "historical_rq2_model_revision": null,
+  "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
   "gpu_scorer_parity_verified": false,
   "rq3_gpu_compression_results_available": true,
   "tokenskip_status": "Pending compatible genuine implementation/checkpoint",
@@ -103,5 +103,11 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "One-point execution smoke; numeric result rows not yet inspected; not full-population findings",
   "full_deletion_controls_status": "Job 66440685 submitted; outcome not yet inspected",
-  "work_checkpoint": "Manual work paused at user request. Existing submitted job can continue. Resume with status/result inspection; do not submit a duplicate."
+  "work_checkpoint": "Manual work paused at user request. Existing submitted job can continue. Resume with status/result inspection; do not submit a duplicate.",
+  "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
+  "original_input_checksums_verified": 6,
+  "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
+  "source_transformers": "5.20.2",
+  "our_transformers": "4.51.3",
+  "our_model_revision_matches_source": null
 }
