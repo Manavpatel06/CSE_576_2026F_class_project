@@ -1,0 +1,7 @@
+{
+  "checked_at_local_date": "2026-10-30",
+  "tests_passed": 39,
+  "tolerance_changed": false,
+  "default_bf16_factory_changed": false,
+  "new_fp32_diagnostic_executed": false
+}

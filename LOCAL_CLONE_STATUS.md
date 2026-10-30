@@ -55,3 +55,14 @@ tests pass. A new GPU cache/full-forward equivalence pilot is pending.
 Historical numerical parity remains unverified because Transformers versions
 differ. This supersedes earlier pending-hash, unknown-revision and submitted-job
 notes above. See the root README for current commands and evidence.
+
+## Latest: cached pilot gate rejected (October 30)
+
+Job 67032161 stopped at the unchanged probability gate: no-trace error
+0.0175529 > 1e-4; the other three cases passed. All top tools agreed.
+No complete pilot results or point checkpoints were accepted. Final scheduler
+accounting has not been supplied. 39 offline tests now pass. An explicit
+FP32/math-attention diagnostic is prepared, not submitted; it keeps the same
+model revision and tolerance but is not historical BF16 parity. Full controls
+remain blocked. This supersedes earlier pending-pilot statements. See the root
+README and START_HERE_RQ3.md for current status.

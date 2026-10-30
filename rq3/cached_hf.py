@@ -62,8 +62,8 @@ class CachedHFBackend(HFBackend):
             raise ValueError("Expected a single-token filler")
         trace = snapshot["trace_ids"]
         cases = [
-            ("original", trace, "natural"),
             ("no_trace", [], "natural"),
+            ("original", trace, "natural"),
             ("half_beginning", compress(trace, "truncate", .5), "natural"),
             ("half_end_padded", compress(trace, "truncate_end", .5), "padded"),
         ]
@@ -71,10 +71,12 @@ class CachedHFBackend(HFBackend):
         for name, ids, control in cases:
             prompt = replay_ids(snapshot, ids, control, filler[0])
             start = time.perf_counter()
-            full = normalize(HFBackend.score_tokens(self, prompt, snapshot["candidate_token_ids"]))
+            full_scores = HFBackend.score_tokens(self, prompt, snapshot["candidate_token_ids"])
+            full = normalize(full_scores)
             full_seconds = time.perf_counter() - start
             start = time.perf_counter()
-            cached = normalize(self.score_tokens(prompt, snapshot["candidate_token_ids"]))
+            cached_scores = self.score_tokens(prompt, snapshot["candidate_token_ids"])
+            cached = normalize(cached_scores)
             cached_seconds = time.perf_counter() - start
             max_prob_error = max(abs(math.exp(a) - math.exp(b)) for a, b in zip(full, cached))
             max_logp_error = max(abs(a - b) for a, b in zip(full, cached))
@@ -83,6 +85,9 @@ class CachedHFBackend(HFBackend):
             comparisons.append(dict(condition=name, max_probability_error=max_prob_error,
                                     max_normalized_logp_error=max_logp_error,
                                     top_tool_matches=top_matches, passed=passed,
+                                    prompt_tokens=len(prompt), full_scores=full_scores, cached_scores=cached_scores,
+                                    full_normalized_logp=full, cached_normalized_logp=cached,
+                                    candidate_tools=snapshot["candidate_tools"],
                                     full_forward_seconds=full_seconds, cached_seconds=cached_seconds))
             print(f"Cache parity {name}: probability error={max_prob_error:.6g}; top match={top_matches}; passed={passed}",
                   flush=True)
@@ -94,3 +99,25 @@ class CachedHFBackend(HFBackend):
 
 def create_backend(model, revision):
     return CachedHFBackend(model, revision)
+
+
+def create_fp32_backend(model, revision):
+    """Opt-in diagnostic: same weights/revision, FP32 arithmetic, no TF32 speedup.
+
+    This does not replace the existing BF16 backend or establish historical
+    BF16 parity. The unchanged GPU gate must pass before results are accepted.
+    """
+    import torch
+    torch.set_float32_matmul_precision("highest")
+    cuda = torch.backends.cuda
+    cuda.enable_flash_sdp(False)
+    cuda.enable_mem_efficient_sdp(False)
+    cuda.enable_cudnn_sdp(False)
+    cuda.enable_math_sdp(True)
+    backend = CachedHFBackend(model, revision, device_map={"": 0}, torch_dtype=torch.float32)
+    backend.metadata.update(scorer_id="rq3_hf_cached_fp32_diagnostic_v1",
+                            precision_purpose="FP32/math-SDPA diagnostic, not historical BF16 parity",
+                            sdpa_policy="math_only", device_policy="single_GPU_no_offload",
+                            float32_matmul_precision=torch.get_float32_matmul_precision())
+    print("Diagnostic model dtype:", backend.metadata["model_dtype"], flush=True)
+    return backend

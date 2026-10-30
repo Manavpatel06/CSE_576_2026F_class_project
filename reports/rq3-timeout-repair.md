@@ -41,3 +41,14 @@ remains separate because Transformers versions differ (5.20.2 vs 4.51.3).
 
 The cached pilot has not been submitted or measured yet. No claim is made about
 its GPU speed, runtime completion or the eventual compression findings.
+
+## Latest: cached pilot gate rejected (October 30)
+
+Job 67032161 stopped at the unchanged probability gate: no-trace error
+0.0175529 > 1e-4; the other three cases passed. All top tools agreed.
+No complete pilot results or point checkpoints were accepted. Final scheduler
+accounting has not been supplied. 39 offline tests now pass. An explicit
+FP32/math-attention diagnostic is prepared, not submitted; it keeps the same
+model revision and tolerance but is not historical BF16 parity. Full controls
+remain blocked. This supersedes earlier pending-pilot statements. See the root
+README and START_HERE_RQ3.md for current status.

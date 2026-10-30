@@ -11,13 +11,13 @@ def tokenizer_fingerprint(tokenizer):
 
 
 class HFBackend:
-    def __init__(self, model="Qwen/Qwen3-14B", revision=None, device_map="auto"):
+    def __init__(self, model="Qwen/Qwen3-14B", revision=None, device_map="auto", torch_dtype="auto"):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch
         self.tokenizer = AutoTokenizer.from_pretrained(model, revision=revision)
         self.model = AutoModelForCausalLM.from_pretrained(
-            model, revision=revision, torch_dtype="auto", device_map=device_map,
+            model, revision=revision, torch_dtype=torch_dtype, device_map=device_map,
         ).eval()
         self.metadata = {
             "model": model, "requested_revision": revision,

@@ -67,5 +67,44 @@ class CachedScoringTests(unittest.TestCase):
         self.assertEqual(calls, [])
 
 
+    def parity_snapshot(self):
+        return {"snapshot_id": "simulated", "prefix_ids": [0, 1],
+                "trace_ids": [2, 3, 0, 1], "suffix_ids": [2],
+                "candidate_token_ids": [[1, 2], [3, 0, 1], [2]],
+                "candidate_tools": ["a", "b", "c"]}
+
+    def test_gpu_parity_gate_passes_equal_distributions_in_all_four_conditions(self):
+        from contextlib import redirect_stdout
+        import io
+        backend, _ = self.backend()
+        backend.encode = lambda text: [0]
+        backend.metadata = {"scorer_id": "SIMULATED"}
+        with redirect_stdout(io.StringIO()):
+            report = backend.verify_full_forward(self.parity_snapshot())
+        self.assertTrue(report["passed"])
+        self.assertEqual(len(report["comparisons"]), 4)
+        self.assertTrue(all(c["max_probability_error"] < 1e-12 for c in report["comparisons"]))
+
+    def test_gpu_parity_gate_rejects_probability_drift_despite_matching_top_tool(self):
+        from contextlib import redirect_stdout
+        import io
+        backend, _ = self.backend()
+        backend.encode = lambda text: [0]
+        backend.metadata = {"scorer_id": "SIMULATED"}
+        original = backend.score_tokens
+        def drift(prompt, candidates):
+            scores = original(prompt, candidates)
+            top = max(range(len(scores)), key=scores.__getitem__)
+            scores[top] += .1
+            return scores
+        backend.score_tokens = drift
+        with redirect_stdout(io.StringIO()):
+            report = backend.verify_full_forward(self.parity_snapshot())
+        self.assertFalse(report["passed"])
+        self.assertTrue(all(c["top_tool_matches"] for c in report["comparisons"]))
+        self.assertTrue(any(c["max_probability_error"] > report["probability_atol"]
+                            for c in report["comparisons"]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,39 @@
+{
+  "observed_at_local_date": "2026-10-30",
+  "job_id": "67032161",
+  "evidence_source": "User-supplied Sol log; final scheduler status not yet supplied",
+  "state": "PARITY_REJECTED_FINAL_ACCOUNTING_PENDING",
+  "exit_code": null,
+  "probability_atol": 0.0001,
+  "passed": false,
+  "comparisons": [
+    {
+      "condition": "original",
+      "max_probability_error": 2.59158e-8,
+      "top_tool_matches": true,
+      "passed": true
+    },
+    {
+      "condition": "no_trace",
+      "max_probability_error": 0.0175529,
+      "top_tool_matches": true,
+      "passed": false
+    },
+    {
+      "condition": "half_beginning",
+      "max_probability_error": 5.62253e-7,
+      "top_tool_matches": true,
+      "passed": true
+    },
+    {
+      "condition": "half_end_padded",
+      "max_probability_error": 1.09724e-7,
+      "top_tool_matches": true,
+      "passed": true
+    }
+  ],
+  "point_checkpoints_published": false,
+  "completed_five_condition_results": false,
+  "root_cause": "Not established. Reduced precision or attention-kernel numerical differences are hypotheses; an implementation issue has not been ruled out.",
+  "next_diagnostic": "Opt-in FP32/math-SDPA pilot, identical model revision and unchanged probability tolerance. Not a full experiment or proof of historical BF16 equivalence."
+}

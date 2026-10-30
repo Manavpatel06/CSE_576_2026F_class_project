@@ -9,23 +9,24 @@ decision? Branch: `punarva/rq3-trace-compression`.
 the exact Qwen3-14B revision match Manav's originals. The GPU smoke test passed.
 Full deletion-control job **66440685 timed out after its three-hour allocation**;
 it is not a completed experiment, despite the top-level accounting exit field
-showing 0:0. A cached scorer and resumable per-snapshot runner are now implemented;
-their **GPU equivalence/performance pilot is pending**. No full-run findings or
-graphs are claimed.
+showing 0:0. The cached pilot **67032161 failed the numerical gate**: no-trace probability
+error 0.0175529 exceeded 1e-4, despite the same top tool. No full cached results
+were accepted. An opt-in FP32/math-attention diagnostic is prepared; its GPU
+outcome is pending. No full-run findings or graphs are claimed.
 
 ### Completed and evidenced
 
 | Work | Evidence |
 | --- | --- |
-| Initial implementation and documentation | Pushed RQ3 branch; updates through `23db7e9` confirmed present on Sol |
-| Software checks | Initial 27 local checks; **36 local checks now pass**, including cache alignment/isolation and checkpoint recovery |
+| Initial implementation and documentation | Pushed RQ3 branch; updates through `be24876` confirmed present on Sol |
+| Software checks | Initial 27 local checks; **39 local checks now pass**, including cache alignment/isolation and checkpoint recovery |
 | Verify pinned benchmark | Job `66431416`: 45 data files verified; 50 airline tasks, 14 tools |
 | Rebuild snapshot and chat inputs | Jobs `66431499`, `66431528`: 43 tasks with gold actions, 142 points; 81 saved traces matched |
 | Prepare model/tokenizer inputs | Job `66431579`: 37 selected snapshots from 23 tasks validated |
 | GPU smoke | Job `66438744`: `COMPLETED 0:0`; one snapshot, five conditions on an A100 80GB |
 | Verify original-input equivalence | All four actual Sol rebuilt file hashes match published originals; saved model revision also matches |
 | Full deletion controls | Job `66440685`: `TIMEOUT`; no completed full-run report confirmed |
-| Timeout repair | Cached prompt prefill, durable per-snapshot checkpoints, resume guards and a GPU parity gate implemented; new GPU run not submitted |
+| Timeout repair | Cached prompt prefill, durable per-snapshot checkpoints, resume guards and a GPU parity gate implemented; BF16 cached pilot rejected; precision diagnostic not submitted |
 
 Sol outcomes and hash/revision comparisons come from Punarva's supplied terminal
 outputs. See [the job record](reports/rq3-sol-progress.json),
@@ -64,18 +65,23 @@ scope. Five deletion seeds are replicates, not independent model trials.
   His sanitizer removes tool names/variants while preserving argument mentions.
   File/revision identity does not establish historical numeric scorer parity.
 - Smoke runtime: Torch 2.14.1+cu130, CUDA 13.0, driver 615.71.09, A100-SXM4-80GB.
-- The replacement scorer prefills once per prompt and deep-copies the KV cache
+- The cached scorer prefills once per prompt and deep-copies the KV cache
   for each candidate. Its GPU gate compares four actual intervention prompts
   against the existing full-forward scorer (maximum normalized probability
   error <= 1e-4 plus identical top candidate). It records log-probability
-  differences and timings too. This gate has not run on a GPU yet and does not
-  claim agreement with Manav's historical software environment.
+  differences and timings too. The BF16 gate rejected the no-trace case. Its tolerance is unchanged; no
+  historical BF16 agreement is claimed. A precision/kernel diagnostic remains
+  to be run.
 
 ### Next step
 
-Push this update, pull it on Sol, and submit the default **cached pilot** in
-`scripts/rq3_cached_controls.sbatch`. It must pass GPU equivalence before another
-full run. Resume instructions are in [START_HERE_RQ3.md](START_HERE_RQ3.md).
+Push/pull this update and submit the one-point **FP32 diagnostic** in
+`scripts/rq3_fp32_pilot.sbatch`. It uses the same revision but explicitly changes
+arithmetic precision and attention policy; it is not another full run or a claim
+of equivalence with historical BF16 scoring. The 1e-4 tolerance is unchanged.
+See [current commands](START_HERE_RQ3.md),
+[observed failure](reports/rq3-cached-parity-failure.json), and
+[diagnostic details](reports/rq3-precision-diagnostic.md).
 
 - [Detailed methods](rq3/README.md)
 - [Meeting update](RQ3_MEETING_UPDATE.md)

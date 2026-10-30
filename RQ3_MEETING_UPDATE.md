@@ -11,10 +11,12 @@
 - Full control job 66440685 reached the three-hour limit and timed out.
   No completed full-run results or compression-effectiveness claim is available.
 - Added cached prompt scoring and resumable per-snapshot checkpoints.
-  **36 offline tests pass.** GPU cache/full-forward equivalence and performance
-  are pending a new one-point pilot.
-- Next: inspect that pilot, then run/resume full deletion controls and review
-  graphs. Historical numerical parity remains unverified: Manav used Transformers
+  **39 offline tests pass.** BF16 cache/full-forward GPU parity was rejected
+  for no-trace (probability error 0.0175529 > 1e-4); the other three cases passed.
+  The guard stopped scoring. An FP32/math-attention diagnostic is prepared, with
+  the same model revision and tolerance; its outcome is pending.
+- Next: resolve the numerical mismatch before submitting full controls or
+  claiming compression findings. Historical numerical parity remains unverified: Manav used Transformers
   5.20.2; our environment uses 4.51.3.
 
 Implementation and evidence are maintained on `punarva/rq3-trace-compression`.
