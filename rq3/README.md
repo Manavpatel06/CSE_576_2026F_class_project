@@ -289,3 +289,15 @@ FP32/math-attention diagnostic is prepared, not submitted; it keeps the same
 model revision and tolerance but is not historical BF16 parity. Full controls
 remain blocked. This supersedes earlier pending-pilot statements. See the root
 README and START_HERE_RQ3.md for current status.
+
+## Latest verified outcome: FP32 pilot passed (October 30)
+
+Job 67037146 COMPLETED 0:0 in 12m18s, with RQ3_FP32_PILOT_PASSED.
+All four FP32/math parity checks pass (maximum probability error 1.67931e-6
+below unchanged 1e-4 tolerance; top tools agree). One snapshot completed five
+conditions in the checkpoint runner, producing a CSV and one graph. Two
+allocation warnings did not prevent successful completion. This is current-stack
+FP32/math validation on the tested prompts, not historical BF16 equivalence or
+a full-population result. Next inspect saved timings and the 37 prompt sizes
+before choosing a full-run setup. This supersedes earlier pending-FP32 notes.
+See the root README and reports/rq3-fp32-pilot-evidence.json.

@@ -1,0 +1,52 @@
+{
+  "job_id": "67037146",
+  "observed_at_local_date": "2026-10-30",
+  "evidence_source": "User-supplied Sol scheduler output and log",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:12:18",
+  "marker": "RQ3_FP32_PILOT_PASSED",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "model_dtype": "torch.float32",
+  "sdpa_policy": "math_only",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "scope": "Same-revision/current-stack cached versus full-forward parity on one snapshot and four intervention prompts; not historical BF16 parity",
+  "probability_atol": 0.0001,
+  "comparisons": [
+    {
+      "condition": "no_trace",
+      "max_probability_error": 0.00000167931,
+      "top_tool_matches": true,
+      "passed": true
+    },
+    {
+      "condition": "original",
+      "max_probability_error": 1.9142e-11,
+      "top_tool_matches": true,
+      "passed": true
+    },
+    {
+      "condition": "half_beginning",
+      "max_probability_error": 3.63491e-10,
+      "top_tool_matches": true,
+      "passed": true
+    },
+    {
+      "condition": "half_end_padded",
+      "max_probability_error": 8.82849e-12,
+      "top_tool_matches": true,
+      "passed": true
+    }
+  ],
+  "scored_snapshot_id": "t1_a0",
+  "completed_snapshots": 1,
+  "condition_rows": 5,
+  "checkpoint_elapsed_seconds": 53.4,
+  "csv_created": true,
+  "graphs_created": 1,
+  "numeric_result_rows_inspected": false,
+  "allocation_warnings_observed": 2,
+  "allocation_warnings_prevented_completion": false,
+  "full_population_results_available": false,
+  "full_run_prompt_size_and_timing_review": "pending"
+}

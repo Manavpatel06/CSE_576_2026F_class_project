@@ -11,14 +11,16 @@ Full deletion-control job **66440685 timed out after its three-hour allocation**
 it is not a completed experiment, despite the top-level accounting exit field
 showing 0:0. The cached pilot **67032161 failed the numerical gate**: no-trace probability
 error 0.0175529 exceeded 1e-4, despite the same top tool. No full cached results
-were accepted. An opt-in FP32/math-attention diagnostic is prepared; its GPU
-outcome is pending. No full-run findings or graphs are claimed.
+were accepted. **FP32/math pilot 67037146 passed** all four parity checks and five-condition
+scoring, with COMPLETED 0:0 in 12m18s. Allocation warnings did not prevent
+completion. A single-snapshot CSV and graph were created; no full-population
+findings are available yet.
 
 ### Completed and evidenced
 
 | Work | Evidence |
 | --- | --- |
-| Initial implementation and documentation | Pushed RQ3 branch; updates through `be24876` confirmed present on Sol |
+| Initial implementation and documentation | Pushed RQ3 branch; updates through `49ebdbf` confirmed by the submitted FP32 diagnostic |
 | Software checks | Initial 27 local checks; **39 local checks now pass**, including cache alignment/isolation and checkpoint recovery |
 | Verify pinned benchmark | Job `66431416`: 45 data files verified; 50 airline tasks, 14 tools |
 | Rebuild snapshot and chat inputs | Jobs `66431499`, `66431528`: 43 tasks with gold actions, 142 points; 81 saved traces matched |
@@ -26,7 +28,8 @@ outcome is pending. No full-run findings or graphs are claimed.
 | GPU smoke | Job `66438744`: `COMPLETED 0:0`; one snapshot, five conditions on an A100 80GB |
 | Verify original-input equivalence | All four actual Sol rebuilt file hashes match published originals; saved model revision also matches |
 | Full deletion controls | Job `66440685`: `TIMEOUT`; no completed full-run report confirmed |
-| Timeout repair | Cached prompt prefill, durable per-snapshot checkpoints, resume guards and a GPU parity gate implemented; BF16 cached pilot rejected; precision diagnostic not submitted |
+| Timeout repair | Cached prompt prefill, durable per-snapshot checkpoints, resume guards and a GPU parity gate implemented; BF16 cached pilot rejected; FP32 pilot passed; full-run planning pending |
+| FP32 numerical pilot | Job `67037146`: all four checks pass; maximum probability error 1.67931e-6 < 1e-4; five rows, one CSV and one graph |
 
 Sol outcomes and hash/revision comparisons come from Punarva's supplied terminal
 outputs. See [the job record](reports/rq3-sol-progress.json),
@@ -70,18 +73,30 @@ scope. Five deletion seeds are replicates, not independent model trials.
   against the existing full-forward scorer (maximum normalized probability
   error <= 1e-4 plus identical top candidate). It records log-probability
   differences and timings too. The BF16 gate rejected the no-trace case. Its tolerance is unchanged; no
-  historical BF16 agreement is claimed. A precision/kernel diagnostic remains
-  to be run.
+  historical BF16 agreement is claimed. FP32/math comparison now passes on the tested four prompts; historical
+  BF16 numerical agreement is still not established.
+
+### Meeting chart
+
+[Scoring-validation chart (PNG)](reports/rq3_precision_parity.png) /
+[Scalable SVG](reports/rq3_precision_parity.svg). Reproducible script:
+`scripts/plot_rq3_precision_parity.py`. All eight observed errors are shown on a
+logarithmic axis with the unchanged tolerance. BF16/default passes 3/4 checks;
+FP32/math passes 4/4. Precision and attention policy changed together. This
+is validation on one snapshot, not a compression-effectiveness result.
 
 ### Next step
 
-Push/pull this update and submit the one-point **FP32 diagnostic** in
-`scripts/rq3_fp32_pilot.sbatch`. It uses the same revision but explicitly changes
-arithmetic precision and attention policy; it is not another full run or a claim
-of equivalence with historical BF16 scoring. The 1e-4 tolerance is unchanged.
+Inspect saved timings, longest prompt sizes and the single-snapshot metrics using
+`scripts/rq3_inspect_pilot.py`. The FP32 pilot encountered allocation pressure,
+so memory behavior across the remaining snapshots is not yet established.
+Choose a full-run setup after this inspection; no new full run is submitted.
 See [current commands](START_HERE_RQ3.md),
-[observed failure](reports/rq3-cached-parity-failure.json), and
-[diagnostic details](reports/rq3-precision-diagnostic.md).
+[passed FP32 evidence](reports/rq3-fp32-pilot-evidence.json), and
+[the earlier BF16 rejection](reports/rq3-cached-parity-failure.json).
+The FP32/math comparison validates its implementation on the tested prompts;
+it does not establish historical BF16 parity or isolate precision from kernel
+policy as the sole cause of the earlier mismatch.
 
 - [Detailed methods](rq3/README.md)
 - [Meeting update](RQ3_MEETING_UPDATE.md)

@@ -95,6 +95,21 @@
       "max_probability_error": 0.0175529,
       "probability_atol": 0.0001,
       "point_checkpoints_published": false
+    },
+    {
+      "id": "67037146",
+      "purpose": "FP32/math-SDPA numerical pilot",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:12:18",
+      "marker": "RQ3_FP32_PILOT_PASSED",
+      "cache_parity_passed": true,
+      "parity_prompts": 4,
+      "snapshots": 1,
+      "condition_rows": 5,
+      "graphs_created": 1,
+      "allocation_warnings_observed": 2,
+      "numeric_result_rows_inspected": false
     }
   ],
   "local_offline_tests_passed": 39,
@@ -117,16 +132,19 @@
     "resolved_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
   },
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
-  "rq3_gpu_result_scope": "One-point execution smoke; numeric result rows not yet inspected; not full-population findings",
+  "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Full run blocked by cached probability mismatch. Next is FP32 diagnostic; unchanged tolerance, no new full experiment.",
+  "work_checkpoint": "Inspect saved per-prompt timing, original prompt lengths and pilot metrics before choosing full-run numerical/memory setup. Previous allocation warnings were nonfatal.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
   "source_transformers": "5.20.2",
   "our_transformers": "4.51.3",
   "our_model_revision_matches_source": true,
-  "cached_repair_status": "BF16 GPU parity rejected on no_trace; opt-in FP32/math-SDPA diagnostic prepared, not submitted",
+  "cached_repair_status": "FP32 pilot 67037146 passed four parity checks and five-condition scoring. Full-population run not yet submitted.",
   "reconstructed_input_identity_evidence": "Four rebuilt Sol MD5s supplied by user match the published original points, snapshots, tools and policy.",
-  "cached_parity_failure_report": "reports/rq3-cached-parity-failure.json"
+  "cached_parity_failure_report": "reports/rq3-cached-parity-failure.json",
+  "gpu_cached_vs_full_fp32_parity_verified": true,
+  "gpu_scorer_parity_scope": "FP32/math/current-stack: four prompts from one snapshot pass. Historical RQ2/BF16 parity remains unverified.",
+  "fp32_pilot_evidence": "reports/rq3-fp32-pilot-evidence.json"
 }

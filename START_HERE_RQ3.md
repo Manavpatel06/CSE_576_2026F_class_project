@@ -1,46 +1,53 @@
-# Start here: RQ3 precision diagnostic
+# Start here: RQ3 FP32 pilot passed
 
 Current summary: [README.md](README.md).
 
 ## Verified state
 
-- Four actual rebuilt input MD5s and the saved model revision match Manav.
-- Original full-forward smoke 66438744 passed; full run 66440685 timed out.
-- Cached BF16 pilot **67032161 was rejected**: no-trace probability difference
-  0.0175529 exceeds 1e-4. The other three checks passed. No point checkpoint or
-  completed five-condition result was published. Final scheduler status pending.
-- 39 offline tests pass. Default BF16 scoring and the tolerance are unchanged.
-- An opt-in FP32/math-attention diagnostic is prepared, not yet submitted.
+- Four rebuilt input MD5s and saved model revision match Manav originals.
+- Full-forward smoke 66438744 passed; full run 66440685 timed out.
+- BF16 cached pilot 67032161 failed its no-trace probability gate.
+- **FP32/math pilot 67037146 completed 0:0 in 12m18s.** All four checks pass
+  at unchanged 1e-4 tolerance (maximum error 1.67931e-6).
+- One snapshot completed five conditions, produced a CSV and one graph.
+- Allocation warnings occurred but did not prevent completion.
+- 39 offline tests pass. No full-population result or historical BF16 parity
+  is claimed. Precision and attention backend changed together.
 
-## Next step
+## Chart for the meeting
 
-Push the new commit from Windows. In the clean Sol clone:
+[PNG](reports/rq3_precision_parity.png) /
+[SVG](reports/rq3_precision_parity.svg). Reproduce with:
+
+```bash
+.venv-rq3/bin/python scripts/plot_rq3_precision_parity.py
+```
+
+This is a scoring-validation chart, not a compression-effectiveness finding.
+
+## Next: inspect saved performance and prompt lengths
+
+After pushing the latest commit from Windows, in the clean Sol clone:
 
 ```bash
 cd ~/cse576/rq3-project
 git pull --ff-only
-sbatch -A class_cse57669240fall2026 scripts/rq3_fp32_pilot.sbatch
+.venv-rq3/bin/python scripts/rq3_inspect_pilot.py
 ```
 
-This requests an A100 and checks for 80GB memory before loading.
-It uses the same model/revision, FP32 arithmetic, math SDPA and a new output
-directory. Expect higher memory use and possibly slower execution.
-It compares four prompts under the same 1e-4 gate before scoring five
-conditions on one snapshot. It does not submit a full run.
+This reads existing files only. It prints the 37 original prompt sizes, the
+four parity comparisons' saved full/cached timings, precision policy, and the
+five pilot gold-tool probabilities. The allocation warnings make memory fit
+across the larger prompts a concrete concern. Choose the full-run setup after
+this inspection; no new full experiment is submitted.
 
-Inspect `rq3-fp32-JOBID.log`, final scheduler state and
-`artifacts/rq3-fp32-pilot-JOBID/cache-parity.json`.
-A completed passing diagnostic ends with `RQ3_FP32_PILOT_PASSED`.
-Do not change the tolerance or run full controls while this is unresolved.
+## Existing Sol data
 
-## Existing data
-
+- FP32 passing pilot: `artifacts/rq3-fp32-pilot-67037146/`.
 - Prepared inputs: `artifacts/rq3-prepared-66431579/`.
-- Failed cached pilot: `artifacts/rq3-cached-pilot-67032161/`.
+- Failed BF16 cached pilot: `artifacts/rq3-cached-pilot-67032161/`.
 - Timed-out full run: `artifacts/rq3-controls-66440685/`.
-- Original passed smoke: `artifacts/rq3-smoke-66438744/`.
+- Original smoke: `artifacts/rq3-smoke-66438744/`.
 
-Checkpoint/resume infrastructure remains implemented, but the BF16 cached
-backend has not passed GPU distribution equivalence. Historical numeric
-parity, completed full comparisons, summaries and TokenSkip remain pending.
-See [diagnostic details](reports/rq3-precision-diagnostic.md).
+See [pilot evidence](reports/rq3-fp32-pilot-evidence.json). Historical numerical
+parity, full comparisons, summaries and TokenSkip remain pending.

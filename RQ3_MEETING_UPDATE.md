@@ -13,10 +13,11 @@
 - Added cached prompt scoring and resumable per-snapshot checkpoints.
   **39 offline tests pass.** BF16 cache/full-forward GPU parity was rejected
   for no-trace (probability error 0.0175529 > 1e-4); the other three cases passed.
-  The guard stopped scoring. An FP32/math-attention diagnostic is prepared, with
-  the same model revision and tolerance; its outcome is pending.
-- Next: resolve the numerical mismatch before submitting full controls or
-  claiming compression findings. Historical numerical parity remains unverified: Manav used Transformers
+  The guard stopped that BF16 pilot. **FP32/math pilot 67037146 passed** all
+  four comparisons at the same tolerance, then scored five conditions on one
+  snapshot and produced a CSV and graph. It completed 0:0 in 12m18s.
+- Next: inspect saved timing/prompt sizes and choose a full-population run
+  setup; FP32 allocation pressure occurred but did not prevent pilot completion. Historical numerical parity remains unverified: Manav used Transformers
   5.20.2; our environment uses 4.51.3.
 
 Implementation and evidence are maintained on `punarva/rq3-trace-compression`.
