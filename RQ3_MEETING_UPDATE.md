@@ -23,3 +23,10 @@
 Implementation and evidence are maintained on `punarva/rq3-trace-compression`.
 Keep the [README](README.md) and [job record](reports/rq3-sol-progress.json) pushed
 before the meeting. Submitted work is not presented as completed results.
+
+## November 3 priority change
+
+Venkatesh requested replication across more than two model sizes first. Proposed
+RQ3 trio: Qwen3-4B, 8B and 14B. Next is a matched small pilot with model-native
+traces and a common scoring setup, then broader coverage. The 14B validation is
+preliminary; 4B/8B and the completed multi-model comparison remain pending.

@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-10-30",
+  "as_of_local_date": "2026-11-03",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -134,7 +134,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Inspect saved per-prompt timing, original prompt lengths and pilot metrics before choosing full-run numerical/memory setup. Previous allocation warnings were nonfatal.",
+  "work_checkpoint": "Plan matched model-native trace pilots for three sizes. Preserve 14B diagnostic evidence; no new GPU jobs submitted.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -146,5 +146,14 @@
   "cached_parity_failure_report": "reports/rq3-cached-parity-failure.json",
   "gpu_cached_vs_full_fp32_parity_verified": true,
   "gpu_scorer_parity_scope": "FP32/math/current-stack: four prompts from one snapshot pass. Historical RQ2/BF16 parity remains unverified.",
-  "fp32_pilot_evidence": "reports/rq3-fp32-pilot-evidence.json"
+  "fp32_pilot_evidence": "reports/rq3-fp32-pilot-evidence.json",
+  "research_priority": "Replicate RQ3 with at least three model sizes first; Venkatesh instruction",
+  "multi_model_plan": "RQ3_MULTI_MODEL_PLAN.md",
+  "proposed_replication_models": [
+    "Qwen/Qwen3-4B",
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-14B"
+  ],
+  "model_selection_status": "Proposed; per-model revisions and shared scorer alignment pending",
+  "multi_model_experiments_completed": false
 }

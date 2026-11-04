@@ -1,6 +1,13 @@
-# Start here: RQ3 FP32 pilot passed
+# Start here: RQ3 three-model replication priority
 
 Current summary: [README.md](README.md).
+
+**November 3 priority:** replicate across at least three sizes. Proposed Qwen3-4B,
+8B and 14B, with model-native traces on shared frozen contexts. Read
+[RQ3_MULTI_MODEL_PLAN.md](RQ3_MULTI_MODEL_PLAN.md). Align the shared scorer and
+run a small matched pilot across sizes before another large 14B-only job.
+4B/8B generation, model-specific snapshot preparation and the multi-model driver
+are not yet completed. No new model experiment was submitted.
 
 ## Verified state
 
@@ -25,7 +32,7 @@ Current summary: [README.md](README.md).
 
 This is a scoring-validation chart, not a compression-effectiveness finding.
 
-## Next: inspect saved performance and prompt lengths
+## Supporting preparation: inspect existing 14B timings and prompt lengths
 
 After pushing the latest commit from Windows, in the clean Sol clone:
 

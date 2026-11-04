@@ -70,3 +70,11 @@ FP32/math validation on the tested prompts, not historical BF16 equivalence or
 a full-population result. Next inspect saved timings and the 37 prompt sizes
 before choosing a full-run setup. This supersedes earlier pending-FP32 notes.
 See the root README and reports/rq3-fp32-pilot-evidence.json.
+
+## November 3 first priority
+
+Venkatesh's new instruction is replication using at least three different-sized
+models. Proposed RQ3 plan: original Qwen3-4B/8B/14B with each model's own traces
+on shared frozen contexts, using the agreed numerical/scoring policy. The
+shared-setting proposal is not yet treated as confirmed production parity.
+See RQ3_MULTI_MODEL_PLAN.md. 4B/8B runs have not started.

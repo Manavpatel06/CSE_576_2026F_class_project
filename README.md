@@ -2,6 +2,13 @@
 
 ## Punarva's RQ3: trace compression
 
+**First priority - November 3:** following Venkatesh's direction, replicate RQ3
+across **at least three different-sized models** before another large 14B-only
+run. Proposed: Qwen3-4B, Qwen3-8B and Qwen3-14B, using each model's own reasoning
+on the same frozen decision contexts. The shared BF16 scorer/settings still
+need alignment; 4B/8B have not been run. See
+[RQ3_MULTI_MODEL_PLAN.md](RQ3_MULTI_MODEL_PLAN.md).
+
 **Question:** How much reasoning can be removed while preserving the next-tool
 decision? Branch: `punarva/rq3-trace-compression`.
 
@@ -87,16 +94,12 @@ is validation on one snapshot, not a compression-effectiveness result.
 
 ### Next step
 
-Inspect saved timings, longest prompt sizes and the single-snapshot metrics using
-`scripts/rq3_inspect_pilot.py`. The FP32 pilot encountered allocation pressure,
-so memory behavior across the remaining snapshots is not yet established.
-Choose a full-run setup after this inspection; no new full run is submitted.
-See [current commands](START_HERE_RQ3.md),
-[passed FP32 evidence](reports/rq3-fp32-pilot-evidence.json), and
-[the earlier BF16 rejection](reports/rq3-cached-parity-failure.json).
-The FP32/math comparison validates its implementation on the tested prompts;
-it does not establish historical BF16 parity or isolate precision from kernel
-policy as the sole cause of the earlier mismatch.
+Prioritize a matched three-model pilot with the agreed team scorer and each
+model's own traces. Standardize software/precision and pin per-model revisions
+before treating results as comparable. Existing 14B pilot timing/prompt-size
+inspection remains useful preparation, not a reason to postpone the multi-size
+replication. See [the priority plan](RQ3_MULTI_MODEL_PLAN.md) and
+[current checkpoint](START_HERE_RQ3.md). No new GPU jobs were submitted.
 
 - [Detailed methods](rq3/README.md)
 - [Meeting update](RQ3_MEETING_UPDATE.md)
