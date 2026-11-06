@@ -27,6 +27,19 @@ it does not check every RQ3 token deletion condition. The new environment and
 GPU check have not yet run. Expect RQ3_RQ2_REFERENCE_PASSED only if both
 conditions agree within CSV rounding. Keep the existing environment intact.
 
+## Matched greedy traces
+
+Manav confirmed each model generated its own greedy trace (1536 cap) and all
+sizes share customer openers written by 14B. After fetching the latest branch,
+read the full checkpoint hashes with:
+
+```bash
+git show origin/Manav:reports/rq2_tau/multi_model/MODEL_REVISIONS.txt
+```
+
+Use the full hashes, not the prefixes from the message. This does not block the
+already pinned 14B reference check above.
+
 ## Verified state
 
 - Four rebuilt input MD5s and saved model revision match Manav originals.
@@ -36,7 +49,7 @@ conditions agree within CSV rounding. Keep the existing environment intact.
   at unchanged 1e-4 tolerance (maximum error 1.67931e-6).
 - One snapshot completed five conditions, produced a CSV and one graph.
 - Allocation warnings occurred but did not prevent completion.
-- 39 offline tests pass. No full-population result or historical BF16 parity
+- 40 offline tests pass. No full-population result or historical BF16 parity
   is claimed. Precision and attention backend changed together.
 
 ## Chart for the meeting
