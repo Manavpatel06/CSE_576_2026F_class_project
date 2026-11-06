@@ -18,23 +18,35 @@ sampling. Preserve the existing FP32/math pilot as diagnostic evidence.
 
 His reported 14B rescore covers 37 points and 444 conditions: mean absolute
 gold-tool probability differences of 0.45 percentage points overall and
-0.73 points for no trace; worst reported difference 8.7 points, with 3 of
-444 top-tool changes. RQ2 summaries stayed within 0.005. This supports the
+0.73 points for no trace; worst no-trace difference 8.65 points and worst across all conditions
+17.38 points, with 3 of 444 top-tool changes (compare.txt). RQ2 summaries stayed within 0.005. This supports the
 robustness of his RQ2 conclusions, not numerical equivalence or a guarantee
 about RQ3. His gold-tool differences also use a different statistic from
 our earlier maximum difference across candidates.
 
-Before running: fetch Manav and inspect reports/rq2_tau/multi_model/,
-reports/rq2_tau/fullscore/ and scripts/rq2_tau/rq2_unmask_full.py. Check
-whether each size's native traces and pinned revisions are exported and
-whether they used greedy or sampled decoding. The original frozen 14B
-traces are greedy; do not silently mix them with sampled traces. If matched
-exports exist, reuse them; otherwise generate the missing native traces
-from the same frozen contexts under the chosen shared policy.
+### Verified from Manav commit 8731f268d86a39e27b6730bab902139bf041223c
 
-The automated fetch could not authenticate, and the connector returned 404.
-The new files and reported measurements have not yet been independently
-inspected. No RQ3 model jobs were submitted for this update.
+The multi-model README confirms greedy decoding and the 1536-token cap.
+Exports include 26 successful 4B, 36 successful 8B and 37 successful 14B
+model-native traces. Their success-ID intersection is:
+
+    t1_a0 t32_a0 t32_a2 t41_a2 t43_a1 t44_a16 t45_a0 t48_a0 t49_a0
+
+These nine points are a matched **greedy, all-three-success** cohort, not a
+representative sample of the 142 contexts. Use one shared point first for a
+smoke check, then expand to nine. Keep any sampled-trace replication separate.
+The 4B and 8B revisions are not pinned in the inspected download/run scripts
+or multi-model report; obtain their historical snapshot hashes from Manav.
+
+The opt-in RQ3 adapter is `--backend rq3.hf:create_rq2_full_backend`.
+It mirrors the reference input shape (append the entire candidate including
+the closing quote, then ignore the post-candidate logit), uses BF16/SDPA and
+FP32 log-softmax, and requires Transformers 5.20.2 and Torch 2.14.1.
+Use a separate reference environment rather than upgrading the existing
+4.51.3 environment in place. Build each model's snapshots with the same
+reference tokenizer stack and its exact revision. The adapter has an offline
+alignment test; compare actual GPU scores with Manav's output before reuse.
+The batch preparation/run driver remains pending. No RQ3 jobs were submitted.
 
 ## Proposed model set
 
@@ -51,7 +63,7 @@ size comparison, not an agreed team-wide model list. Do not substitute
 Base, Instruct-2507 or Thinking-2507 variants without explicitly changing and
 reporting the design. Pin exact model/tokenizer revisions before execution.
 The existing 14B source revision is 40c069824f4251a91eefaf281ebe4c544efd3e18.
-4B and 8B revisions have not been selected yet.
+The historical 4B and 8B revisions have not been confirmed.
 
 Primary model-family source: https://qwenlm.github.io/blog/qwen3/
 
@@ -109,8 +121,9 @@ tool-name scores. Five deletion seeds are not five independent generation trials
 
 ## Reporting and implementation status
 
-A model/config registry, native-trace generation on frozen points and a
-three-model run driver still need to be implemented/aligned. Existing code
+A pinned model/config registry and a three-model run driver still need to be
+implemented. Existing greedy exports can serve the initial pilot once pinned;
+sampled trace generation is a separate pending step. Existing code
 supports model-specific scoring/import interfaces, but no completed 4B/8B
 adapter or replication result is claimed here.
 

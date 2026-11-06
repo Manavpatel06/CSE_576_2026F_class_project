@@ -95,8 +95,9 @@ is validation on one snapshot, not a compression-effectiveness result.
 ### Next step
 
 **November 5 handoff:** Manav reports four-size RQ2 replication and a 14B
-uncached BF16 rescore. Inspect his released scorer and model-native trace exports
-before starting the matched RQ3 pilots. The complete tool name **plus closing
+uncached BF16 rescore. The fetched exports contain nine points with successful greedy traces at all
+three target sizes. The opt-in full-sequence adapter mirrors Manav's scorer;
+GPU validation and historical 4B/8B revision confirmation remain pending. The complete tool name **plus closing
 quote** is scored. His full-sequence scorer is the proposed common reference;
 the RQ2 robustness result does not establish RQ3 parity. See
 [RQ3_MULTI_MODEL_PLAN.md](RQ3_MULTI_MODEL_PLAN.md).

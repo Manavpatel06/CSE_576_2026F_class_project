@@ -11,13 +11,15 @@ def tokenizer_fingerprint(tokenizer):
 
 
 class HFBackend:
-    def __init__(self, model="Qwen/Qwen3-14B", revision=None, device_map="auto", torch_dtype="auto"):
+    def __init__(self, model="Qwen/Qwen3-14B", revision=None, device_map="auto", torch_dtype="auto", attn_implementation=None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch
         self.tokenizer = AutoTokenizer.from_pretrained(model, revision=revision)
+        attention = {} if attn_implementation is None else {"attn_implementation": attn_implementation}
+        dtype_option = {"torch_dtype": torch_dtype} if attn_implementation is None else {"dtype": torch_dtype}
         self.model = AutoModelForCausalLM.from_pretrained(
-            model, revision=revision, torch_dtype=torch_dtype, device_map=device_map,
+            model, revision=revision, device_map=device_map, **dtype_option, **attention,
         ).eval()
         self.metadata = {
             "model": model, "requested_revision": revision,
@@ -77,3 +79,45 @@ class HFBackend:
                 value = logits.log_softmax(-1).gather(-1, target).sum().item()
             scores.append(value)
         return scores
+
+
+class RQ2FullBackend(HFBackend):
+    """Mirror Manav's full-score input shape and token alignment (8731f26)."""
+
+    def score_tokens(self, prompt_ids, candidate_token_ids):
+        if not prompt_ids or not candidate_token_ids or any(not c for c in candidate_token_ids):
+            raise ValueError("Expected a prompt and nonempty candidate token sequences")
+        torch = self.torch
+        scores = []
+        with torch.no_grad():
+            for candidate in candidate_token_ids:
+                ids = prompt_ids + candidate
+                if len(ids) > self.model.config.max_position_embeddings:
+                    raise ValueError("Scoring context exceeds model limit")
+                inputs = torch.tensor([ids], device=self.model.device)
+                logits = self.model(inputs, use_cache=False,
+                                    logits_to_keep=len(candidate) + 1).logits[0].float()
+                if logits.shape[0] != len(candidate) + 1:
+                    raise RuntimeError("Unexpected full-sequence logits shape")
+                logp = logits.log_softmax(-1)
+                scores.append(sum(logp[j, token].item() for j, token in enumerate(candidate)))
+        return scores
+
+
+def create_rq2_full_backend(model, revision):
+    """Explicit BF16/SDPA reference; verify GPU outputs before using in RQ3."""
+    import re
+    import torch
+    if not revision or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Pin the model/tokenizer to an exact revision")
+    if (importlib.metadata.version("transformers") != "5.20.2"
+            or torch.__version__.split("+", 1)[0] != "2.14.1"):
+        raise ValueError("Use the RQ2 reference stack: Transformers 5.20.2 / Torch 2.14.1")
+    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
+        raise RuntimeError("The RQ2 reference requires a BF16-capable CUDA GPU")
+    backend = RQ2FullBackend(model, revision, device_map={"": 0},
+                             torch_dtype=torch.bfloat16, attn_implementation="sdpa")
+    backend.metadata.update(scorer_id="rq2_full_sequence_8731f26_v1",
+                            model_dtype=str(backend.model.dtype),
+                            attention_implementation=backend.model.config._attn_implementation)
+    return backend

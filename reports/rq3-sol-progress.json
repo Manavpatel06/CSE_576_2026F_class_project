@@ -112,7 +112,7 @@
       "numeric_result_rows_inspected": false
     }
   ],
-  "local_offline_tests_passed": 39,
+  "local_offline_tests_passed": 40,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -134,7 +134,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Plan matched model-native trace pilots for three sizes. Preserve 14B diagnostic evidence; no new GPU jobs submitted.",
+  "work_checkpoint": "Greedy exports audited. Confirm historical 4B/8B revisions, prepare model-specific snapshots and validate full-sequence BF16 adapter on GPU. No new jobs.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -155,5 +155,17 @@
     "Qwen/Qwen3-14B"
   ],
   "model_selection_status": "Proposed; per-model revisions and shared scorer alignment pending",
-  "multi_model_experiments_completed": false
+  "multi_model_experiments_completed": false,
+  "rq2_handoff_commit": "8731f268d86a39e27b6730bab902139bf041223c",
+  "greedy_matched_points": [
+    "t1_a0",
+    "t32_a0",
+    "t32_a2",
+    "t41_a2",
+    "t43_a1",
+    "t44_a16",
+    "t45_a0",
+    "t48_a0",
+    "t49_a0"
+  ]
 }
