@@ -3,6 +3,39 @@
 Updated November 3, 2026 (Arizona), following Venkatesh's instruction to replicate
 each experiment using more than two models of different sizes.
 
+## November 5: RQ2 handoff
+
+Manav reports completed RQ2 runs on Qwen3-4B, 8B, 14B and 32B using the
+same 142 airline decision contexts. These are RQ2 results, not completed RQ3
+replications. RQ3's first target remains 4B/8B/14B; 32B can follow.
+
+His corrected scoring definition is the complete multi-token tool name plus
+the closing quote. The prompt already ends at the opening quote. Sum token
+log probabilities and normalize across the 14 tool candidates. For RQ3,
+use his uncached full-sequence implementation as the proposed reference:
+one forward pass per candidate, BF16 model, FP32 log-softmax, SDPA, no
+sampling. Preserve the existing FP32/math pilot as diagnostic evidence.
+
+His reported 14B rescore covers 37 points and 444 conditions: mean absolute
+gold-tool probability differences of 0.45 percentage points overall and
+0.73 points for no trace; worst reported difference 8.7 points, with 3 of
+444 top-tool changes. RQ2 summaries stayed within 0.005. This supports the
+robustness of his RQ2 conclusions, not numerical equivalence or a guarantee
+about RQ3. His gold-tool differences also use a different statistic from
+our earlier maximum difference across candidates.
+
+Before running: fetch Manav and inspect reports/rq2_tau/multi_model/,
+reports/rq2_tau/fullscore/ and scripts/rq2_tau/rq2_unmask_full.py. Check
+whether each size's native traces and pinned revisions are exported and
+whether they used greedy or sampled decoding. The original frozen 14B
+traces are greedy; do not silently mix them with sampled traces. If matched
+exports exist, reuse them; otherwise generate the missing native traces
+from the same frozen contexts under the chosen shared policy.
+
+The automated fetch could not authenticate, and the connector returned 404.
+The new files and reported measurements have not yet been independently
+inspected. No RQ3 model jobs were submitted for this update.
+
 ## Proposed model set
 
 Use at least three models. Proposed dense checkpoints from one family:

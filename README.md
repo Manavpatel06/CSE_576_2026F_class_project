@@ -94,6 +94,14 @@ is validation on one snapshot, not a compression-effectiveness result.
 
 ### Next step
 
+**November 5 handoff:** Manav reports four-size RQ2 replication and a 14B
+uncached BF16 rescore. Inspect his released scorer and model-native trace exports
+before starting the matched RQ3 pilots. The complete tool name **plus closing
+quote** is scored. His full-sequence scorer is the proposed common reference;
+the RQ2 robustness result does not establish RQ3 parity. See
+[RQ3_MULTI_MODEL_PLAN.md](RQ3_MULTI_MODEL_PLAN.md).
+
+
 Prioritize a matched three-model pilot with the agreed team scorer and each
 model's own traces. Standardize software/precision and pin per-model revisions
 before treating results as comparable. Existing 14B pilot timing/prompt-size
