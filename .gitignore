@@ -14,3 +14,4 @@ rq3-results/
 
 .test-matplotlib/
 rq3-*.log
+.venv-rq3-reference/

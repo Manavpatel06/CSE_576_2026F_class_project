@@ -9,6 +9,24 @@ run a small matched pilot across sizes before another large 14B-only job.
 4B/8B generation, model-specific snapshot preparation and the multi-model driver
 are not yet completed. No new model experiment was submitted.
 
+## Next run: 14B reference check
+
+After publishing this branch and pulling it on Sol, fetch Manav and submit the
+CPU environment job and dependent one-point GPU check:
+
+```bash
+git fetch origin Manav
+setup=$(sbatch --parsable -A class_cse57669240fall2026 scripts/rq3_rq2_reference_env.sbatch)
+sbatch -A class_cse57669240fall2026 --dependency=afterok:"${setup%%;*}" scripts/rq3_rq2_reference.sbatch
+```
+
+The check uses the pinned original model revision and Manav commit. It compares
+gold-tool probability, top tool and prompt token count for the saved no-trace
+and full-trace conditions. It re-tokenizes the complete prompt as RQ2 did;
+it does not check every RQ3 token deletion condition. The new environment and
+GPU check have not yet run. Expect RQ3_RQ2_REFERENCE_PASSED only if both
+conditions agree within CSV rounding. Keep the existing environment intact.
+
 ## Verified state
 
 - Four rebuilt input MD5s and saved model revision match Manav originals.
