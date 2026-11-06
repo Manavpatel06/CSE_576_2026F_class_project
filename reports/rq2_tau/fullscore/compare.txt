@@ -1,0 +1,6 @@
+== fullscore/unmask_14B_cached.csv
+all                          n= 37 none=0.678 filler=0.645 full=0.996 | @25%: back=0.974 rand=0.868 fwd=0.806 | AUCmargin back=7.83 fwd=2.78 | back>fwd 36/37 p=5.53e-10
+== fullscore/unmask_14B_full.csv
+all                          n= 37 none=0.673 filler=0.643 full=0.996 | @25%: back=0.971 rand=0.865 fwd=0.804 | AUCmargin back=7.83 fwd=2.78 | back>fwd 36/37 p=5.53e-10
+no_trace mean |dP| = 0.0073 max = 0.0865
+all rows 444 mean |dP(gold)| = 0.0045 max = 0.1738 argmax flips = 3
