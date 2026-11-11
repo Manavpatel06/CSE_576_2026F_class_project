@@ -2,6 +2,27 @@
 
 ## Punarva's RQ3: trace compression
 
+**Intermediate checkpoint, November 11:** see the
+[RQ3 report section](reports/RQ3_MIDTERM.md) for completed implementation,
+preliminary result tables, the diagnostic figure, individual contributions,
+limitations and proposed milestones. Reference jobs **564824/564825** were
+submitted; their final outputs have not yet been inspected. No completed
+three-model compression comparison is claimed.
+
+To collect the missing evidence on Sol without loading a model or submitting jobs:
+
+```bash
+cd ~/cse576/rq3-project
+$HOME/envs/rq3-tests/bin/python scripts/rq3_collect_checkpoint.py \
+  --output artifacts/rq3-checkpoint-evidence-20261111.json
+```
+
+The command prints scheduler accounting, relevant log tails, saved reference
+checks, and the FP32 pilot summary when available. A missing file or unavailable
+accounting record does not establish whether a job passed or failed. Use a new
+output filename for another collection. Generated evidence stays outside Git;
+inspect it before recording concise findings in the report.
+
 **First priority - November 3:** following Venkatesh's direction, replicate RQ3
 across **at least three different-sized models** before another large 14B-only
 run. Proposed: Qwen3-4B, Qwen3-8B and Qwen3-14B, using each model's own reasoning
@@ -28,7 +49,7 @@ findings are available yet.
 | Work | Evidence |
 | --- | --- |
 | Initial implementation and documentation | Pushed RQ3 branch; updates through `49ebdbf` confirmed by the submitted FP32 diagnostic |
-| Software checks | Initial 27 local checks; **39 local checks now pass**, including cache alignment/isolation and checkpoint recovery |
+| Software checks | Initial 27 local checks; **40 local checks now pass**, including cache alignment/isolation and checkpoint recovery |
 | Verify pinned benchmark | Job `66431416`: 45 data files verified; 50 airline tasks, 14 tools |
 | Rebuild snapshot and chat inputs | Jobs `66431499`, `66431528`: 43 tasks with gold actions, 142 points; 81 saved traces matched |
 | Prepare model/tokenizer inputs | Job `66431579`: 37 selected snapshots from 23 tasks validated |

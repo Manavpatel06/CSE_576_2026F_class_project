@@ -11,7 +11,7 @@
 - Full control job 66440685 reached the three-hour limit and timed out.
   No completed full-run results or compression-effectiveness claim is available.
 - Added cached prompt scoring and resumable per-snapshot checkpoints.
-  **39 offline tests pass.** BF16 cache/full-forward GPU parity was rejected
+  **40 offline tests pass (rechecked November 11).** BF16 cache/full-forward GPU parity was rejected
   for no-trace (probability error 0.0175529 > 1e-4); the other three cases passed.
   The guard stopped that BF16 pilot. **FP32/math pilot 67037146 passed** all
   four comparisons at the same tolerance, then scored five conditions on one

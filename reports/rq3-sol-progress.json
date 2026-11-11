@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-03",
+  "as_of_local_date": "2026-11-11",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -110,6 +110,20 @@
       "graphs_created": 1,
       "allocation_warnings_observed": 2,
       "numeric_result_rows_inspected": false
+    },
+    {
+      "id": "564824",
+      "purpose": "Separate RQ2 reference scorer environment",
+      "state": "SUBMITTED_OUTCOME_UNINSPECTED",
+      "exit_code": null,
+      "evidence_source": "User-supplied sbatch confirmation"
+    },
+    {
+      "id": "564825",
+      "purpose": "14B reference scorer GPU comparison",
+      "state": "SUBMITTED_OUTCOME_UNINSPECTED",
+      "exit_code": null,
+      "evidence_source": "User-supplied sbatch confirmation"
     }
   ],
   "local_offline_tests_passed": 40,
@@ -167,5 +181,7 @@
     "t45_a0",
     "t48_a0",
     "t49_a0"
-  ]
+  ],
+  "local_offline_tests_last_run": "2026-11-11; python -m unittest discover -s tests -v; 40 passed",
+  "midterm_report_section": "reports/RQ3_MIDTERM.md"
 }
