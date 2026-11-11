@@ -109,24 +109,27 @@
       "condition_rows": 5,
       "graphs_created": 1,
       "allocation_warnings_observed": 2,
-      "numeric_result_rows_inspected": false
+      "numeric_result_rows_inspected": true
     },
     {
       "id": "564824",
       "purpose": "Separate RQ2 reference scorer environment",
-      "state": "SUBMITTED_OUTCOME_UNINSPECTED",
-      "exit_code": null,
-      "evidence_source": "User-supplied sbatch confirmation"
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "evidence_source": "User-supplied sbatch confirmation",
+      "elapsed": "00:04:10"
     },
     {
       "id": "564825",
       "purpose": "14B reference scorer GPU comparison",
-      "state": "SUBMITTED_OUTCOME_UNINSPECTED",
-      "exit_code": null,
-      "evidence_source": "User-supplied sbatch confirmation"
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "evidence_source": "User-supplied sbatch confirmation",
+      "elapsed": "00:01:23",
+      "failure": "Missing config commit metadata triggered revision guard before score comparison"
     }
   ],
-  "local_offline_tests_passed": 40,
+  "local_offline_tests_passed": 43,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -182,6 +185,11 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "2026-11-11; python -m unittest discover -s tests -v; 40 passed",
-  "midterm_report_section": "reports/RQ3_MIDTERM.md"
+  "local_offline_tests_last_run": "2026-11-11; python -m unittest discover -s tests; 43 passed",
+  "midterm_report_section": "reports/RQ3_MIDTERM.md",
+  "reference_revision_diagnostic": {
+    "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "config_commit_hash": null,
+    "repair": "Explicit pinned snapshot loading; GPU rerun pending"
+  }
 }

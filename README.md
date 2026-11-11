@@ -5,8 +5,11 @@
 **Intermediate checkpoint, November 11:** see the
 [RQ3 report section](reports/RQ3_MIDTERM.md) for completed implementation,
 preliminary result tables, the diagnostic figure, individual contributions,
-limitations and proposed milestones. Reference jobs **564824/564825** were
-submitted; their final outputs have not yet been inspected. No completed
+limitations and proposed milestones. Reference environment **564824 completed**;
+GPU check **564825 failed before scoring** because config commit metadata was
+absent. The pinned cached config path matches the requested revision. The repair
+loads tokenizer and weights from that explicitly verified snapshot directory;
+GPU reference comparison still requires a rerun. **43 offline tests pass.** No completed
 three-model compression comparison is claimed.
 
 To collect the missing evidence on Sol without loading a model or submitting jobs:

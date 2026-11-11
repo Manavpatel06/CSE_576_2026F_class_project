@@ -52,7 +52,8 @@ not be counted as satisfied by these seeds.
 | Full controls, job 66440685 | Timed out after three hours | No completed population comparison |
 | BF16 cached scoring, job 67032161 | 3/4 checked prompts meet probability tolerance; no-trace fails | Cached and uncached probabilities cannot be assumed equivalent |
 | FP32/math diagnostic, job 67037146 | 4/4 checks pass; five condition rows on one snapshot; completed in 12m18s | Successful diagnostic on a limited input set |
-| Reference environment / GPU jobs 564824 and 564825 | Submission confirmed; final outputs not yet inspected | Pending evidence, not a passed result |
+| Reference environment job 564824 | Completed 0:0 in 4m10s | Reference stack installed |
+| Reference GPU job 564825 | Failed 1:0 before scoring; config commit metadata was absent | Numerical reference comparison remains pending |
 
 For each intervention prompt below, the statistic is the maximum absolute
 difference across the 14 normalized candidate probabilities. The tolerance was
@@ -72,8 +73,29 @@ within each execution setting. The BF16 no-trace gap is approximately 1.76
 percentage points. Precision and attention policy changed together, so this
 diagnostic does not isolate the cause. FP32 success does not establish historical
 RQ2 BF16 parity. Two allocation warnings occurred during the completed FP32 run.
-The underlying compression probability rows remain on Sol and have not been
-inspected here; no best compression method or safe compression ratio is claimed.
+The saved FP32 pilot summary was supplied in terminal output and inspected on
+November 11. Each of these natural-length rows covers only `t1_a0`:
+
+| Condition | P(gold tool) | Original top tool preserved |
+| --- | ---: | --- |
+| Original | 0.9999996093 | Yes |
+| No trace | 0.9202735066 | Yes |
+| First half | 0.9999954187 | Yes |
+| Last half | 0.9999989995 | Yes |
+| Random half (one seed) | 0.9999993482 | Yes |
+
+Half-length retention is actually 0.4988453 after integer rounding. Removing all
+reasoning reduced gold-tool probability by about 7.97 percentage points; tested
+half-trace interventions preserved near-unit probability on this point. This is
+a ceiling-limited FP32 pilot with no reviewed acceptable-tool labels, no
+quarter-length results, and no population-level conclusion. It does not identify
+a best method or a generally safe compression ratio.
+
+The subsequent configuration diagnostic located `config.json` in the exact pinned
+14B cache snapshot, while `AutoConfig._commit_hash` returned None. The repair
+validates the cache namespace and full revision directory, loads tokenizer and
+weights directly from it with local-only access, and rejects conflicting metadata.
+It passes offline checks; a GPU reference rerun remains required.
 
 These preliminary findings establish execution feasibility and a measurement
 issue relevant to RQ3: unchanged top-tool identity can conceal probability shifts.
