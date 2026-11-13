@@ -1,0 +1,69 @@
+[
+  {
+    "task_id": 13,
+    "pass_rate": 1.0,
+    "q0": 0.0,
+    "acceptable": "get_reservation_details",
+    "counts": {
+      "__no_tool__": 20
+    }
+  },
+  {
+    "task_id": 40,
+    "pass_rate": 1.0,
+    "q0": 0.0,
+    "acceptable": "update_reservation_passengers",
+    "counts": {
+      "__no_tool__": 20
+    }
+  },
+  {
+    "task_id": 7,
+    "pass_rate": 0.0,
+    "q0": 0.0,
+    "acceptable": "?",
+    "counts": {
+      "__no_tool__": 18,
+      "get_reservation_details": 2
+    }
+  },
+  {
+    "task_id": 11,
+    "pass_rate": 0.0,
+    "q0": 0.0,
+    "acceptable": "?",
+    "counts": {
+      "__no_tool__": 19,
+      "get_reservation_details": 1
+    }
+  },
+  {
+    "task_id": 0,
+    "pass_rate": 0.5,
+    "q0": 0.0,
+    "acceptable": "get_reservation_details",
+    "counts": {
+      "__no_tool__": 20
+    }
+  },
+  {
+    "task_id": 1,
+    "pass_rate": 0.5,
+    "q0": 0.05,
+    "acceptable": "get_user_details",
+    "counts": {
+      "get_user_details": 1,
+      "__no_tool__": 19
+    }
+  },
+  {
+    "task_id": 45,
+    "pass_rate": 0.5,
+    "q0": 0.05,
+    "acceptable": "get_reservation_details",
+    "counts": {
+      "__no_tool__": 19,
+      "get_reservation_details": 1
+    }
+  }
+]

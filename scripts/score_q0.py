@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
 Estimate q0 at the first decision point of chosen tasks.
-Usage: python scripts/score_q0.py
-Requires: OPENAI_API_BASE and OPENAI_API_KEY set, vLLM running.
+Uses the exact system prompt tau2 uses, built from saved policy + agent instruction.
 """
-import json, os
+import json, os, re
 from collections import Counter, defaultdict
 from openai import OpenAI
 
@@ -14,9 +13,14 @@ MODEL = "Qwen/Qwen3-14B"
 N_SAMPLES = 20
 TASK_IDS = [13, 40, 7, 11, 0, 1, 45]
 
-# Minimal tool schemas — names extracted from saved simulations.
-# Parameter schemas are empty; the model fills arguments from context.
-# We only need the tool names to enable tool-calling mode.
+AGENT_INSTRUCTION = """You are a customer service agent that helps the user according to the <policy> provided below.
+In each turn you can either:
+- Send a message to the user.
+- Make a tool call.
+You cannot do both at the same time.
+
+Try to be helpful and always follow the policy. Always make sure you generate valid JSON only."""
+
 TOOL_NAMES = [
     "book_reservation", "cancel_reservation", "get_cancellation_policy",
     "get_flight_status", "get_reservation_details", "get_user_details",
@@ -39,7 +43,6 @@ TOOLS = [
 d = json.load(open(RESULTS))
 sims = d["simulations"]
 
-# pass rate per task
 runs = defaultdict(list)
 for s in sims:
     r = (s.get("reward_info") or {}).get("reward")
@@ -47,7 +50,6 @@ for s in sims:
 pass_rate = {t: sum(1 for r in rs if r and r >= 0.999) / len(rs)
              for t, rs in runs.items()}
 
-# acceptable first tool: most common first tool in passing runs
 def first_tool_saved(s):
     for m in s["messages"]:
         if m.get("role") == "assistant" and m.get("tool_calls"):
@@ -66,27 +68,24 @@ for tid in TASK_IDS:
 
 print("acceptable first tools:", acceptable)
 
-# get prefix for a task from trial 0
-# include system prompt (policy) as a system message
+def strip_think(text):
+    return re.sub(r"<think>.*?</think>", "", text or "", flags=re.DOTALL).strip()
+
 def get_prefix(tid):
     for s in sims:
         if str(s["task_id"]) == str(tid) and s["trial"] == 0:
-            prefix = []
-            # add policy as system message if present
-            policy = s.get("policy")
-            if policy:
-                prefix.append({"role": "system", "content": policy})
+            policy = s.get("policy", "")
+            system_prompt = (
+                f"<instructions>\n{AGENT_INSTRUCTION}\n</instructions>\n"
+                f"<policy>\n{policy}\n</policy>"
+            )
+            prefix = [{"role": "system", "content": system_prompt}]
             for m in s["messages"]:
                 role = m.get("role")
-                # stop before the first assistant tool call
                 if role == "assistant" and m.get("tool_calls"):
                     break
                 if role in ("user", "assistant"):
-                    content = m.get("content") or ""
-                    # strip <think> blocks from the prefix
-                    import re
-                    content = re.sub(r"<think>.*?</think>", "", content,
-                                     flags=re.DOTALL).strip()
+                    content = strip_think(m.get("content") or "")
                     if content:
                         prefix.append({"role": role, "content": content})
             return prefix
@@ -106,7 +105,6 @@ for tid in TASK_IDS:
     if not prefix:
         print(f"{tid:>6}   no prefix found")
         continue
-
     sampled_tools = []
     for _ in range(N_SAMPLES):
         try:
@@ -115,7 +113,7 @@ for tid in TASK_IDS:
                 messages=prefix,
                 tools=TOOLS,
                 tool_choice="auto",
-                max_tokens=300,
+                max_tokens=500,
                 temperature=1.0,
             )
             msg = resp.choices[0].message
@@ -125,8 +123,8 @@ for tid in TASK_IDS:
             else:
                 sampled_tools.append("__no_tool__")
         except Exception as e:
-            sampled_tools.append(f"__error__:{e}")
-
+            sampled_tools.append(f"__error__")
+            print(f"  error on task {tid}: {e}")
     counts = Counter(sampled_tools)
     acc = acceptable.get(tid, "?")
     q0 = counts.get(acc, 0) / N_SAMPLES if acc != "?" else 0.0
