@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-11",
+  "as_of_local_date": "2026-11-13",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -127,13 +127,23 @@
       "evidence_source": "User-supplied sbatch confirmation",
       "elapsed": "00:01:23",
       "failure": "Missing config commit metadata triggered revision guard before score comparison"
+    },
+    {
+      "id": "1110526",
+      "purpose": "Pinned BF16 full-sequence reference rerun",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:02:08",
+      "marker": "RQ3_RQ2_REFERENCE_PASSED",
+      "scope": "t1_a0 no-trace/full-trace only",
+      "probability_atol": 5.1e-06
     }
   ],
-  "local_offline_tests_passed": 43,
+  "local_offline_tests_passed": 48,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
-  "gpu_scorer_parity_verified": false,
+  "gpu_scorer_parity_verified": true,
   "rq3_gpu_compression_results_available": true,
   "tokenskip_status": "Pending compatible genuine implementation/checkpoint",
   "prepared_input_directory_on_sol": "artifacts/rq3-prepared-66431579",
@@ -151,7 +161,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Greedy exports audited. Confirm historical 4B/8B revisions, prepare model-specific snapshots and validate full-sequence BF16 adapter on GPU. No new jobs.",
+  "work_checkpoint": "Fresh native-trace family pilot and staged Slurm scripts implemented; CPU setup/download must be run on Sol before GPU array",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -162,14 +172,14 @@
   "reconstructed_input_identity_evidence": "Four rebuilt Sol MD5s supplied by user match the published original points, snapshots, tools and policy.",
   "cached_parity_failure_report": "reports/rq3-cached-parity-failure.json",
   "gpu_cached_vs_full_fp32_parity_verified": true,
-  "gpu_scorer_parity_scope": "FP32/math/current-stack: four prompts from one snapshot pass. Historical RQ2/BF16 parity remains unverified.",
+  "gpu_scorer_parity_scope": "Historical BF16 full-sequence against rounded reference CSV: two prompts on t1_a0; not all compression variants or model families",
   "fp32_pilot_evidence": "reports/rq3-fp32-pilot-evidence.json",
-  "research_priority": "Replicate RQ3 with at least three model sizes first; Venkatesh instruction",
-  "multi_model_plan": "RQ3_MULTI_MODEL_PLAN.md",
+  "research_priority": "Newer/larger Qwen plus different family around 14B; user resumed work",
+  "multi_model_plan": "RQ3_FAMILY_PILOT.md",
   "proposed_replication_models": [
-    "Qwen/Qwen3-4B",
-    "Qwen/Qwen3-8B",
-    "Qwen/Qwen3-14B"
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3.6-27B",
+    "microsoft/Phi-4-reasoning"
   ],
   "model_selection_status": "Proposed; per-model revisions and shared scorer alignment pending",
   "multi_model_experiments_completed": false,
@@ -185,11 +195,11 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "2026-11-11; python -m unittest discover -s tests; 43 passed",
+  "local_offline_tests_last_run": "2026-11-13; python -m unittest discover -s tests; 48 passed",
   "midterm_report_section": "reports/RQ3_MIDTERM.md",
   "reference_revision_diagnostic": {
     "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",
     "config_commit_hash": null,
-    "repair": "Explicit pinned snapshot loading; GPU rerun pending"
+    "repair": "Explicit pinned snapshot loading; reference GPU rerun 1110526 passed"
   }
 }

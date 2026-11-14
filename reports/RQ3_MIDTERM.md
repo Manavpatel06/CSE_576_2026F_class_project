@@ -54,6 +54,7 @@ not be counted as satisfied by these seeds.
 | FP32/math diagnostic, job 67037146 | 4/4 checks pass; five condition rows on one snapshot; completed in 12m18s | Successful diagnostic on a limited input set |
 | Reference environment job 564824 | Completed 0:0 in 4m10s | Reference stack installed |
 | Reference GPU job 564825 | Failed 1:0 before scoring; config commit metadata was absent | Numerical reference comparison remains pending |
+| Reference rerun 1110526 | Completed 0:0 in 2m08s; both no-trace/full-trace checks pass | Historical BF16 full-sequence agreement on two prompts, not all interventions |
 
 For each intervention prompt below, the statistic is the maximum absolute
 difference across the 14 normalized candidate probabilities. The tolerance was
@@ -95,7 +96,16 @@ The subsequent configuration diagnostic located `config.json` in the exact pinne
 14B cache snapshot, while `AutoConfig._commit_hash` returned None. The repair
 validates the cache namespace and full revision directory, loads tokenizer and
 weights directly from it with local-only access, and rejects conflicting metadata.
-It passes offline checks; a GPU reference rerun remains required.
+The GPU reference rerun 1110526 passed. No-trace P(gold) was 0.8354799151
+versus the rounded reference 0.83548; full trace was 0.9999996424 versus 1.0.
+Top tool and token counts matched for both, within probability tolerance 5.1e-6.
+The separate historical FP32 pilot above is not pooled with this BF16 check.
+
+On November 13, implementation resumed for a fresh cross-family pilot using
+Qwen3.6-27B, Phi-4-reasoning (14B) and Qwen3-14B. The shared task-payload
+protocol generates native traces per model and logs truncation/exclusions.
+48 offline tests pass; checkpoint downloads, GPU compatibility and the new
+comparative model results remain pending. See RQ3_FAMILY_PILOT.md.
 
 These preliminary findings establish execution feasibility and a measurement
 issue relevant to RQ3: unchanged top-tool identity can conceal probability shifts.

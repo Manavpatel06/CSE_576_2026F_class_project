@@ -1,5 +1,10 @@
 # RQ3 first priority: replication across model sizes
 
+**November 13 superseding execution plan:** Punarva requested newer/larger Qwen
+and another family around 14B. See [RQ3_FAMILY_PILOT.md](RQ3_FAMILY_PILOT.md)
+for Qwen3.6-27B / Phi-4-reasoning / fresh Qwen3-14B. The older same-generation
+4B/8B/14B plan below remains historical context, not the next execution target.
+
 Updated November 3, 2026 (Arizona), following Venkatesh's instruction to replicate
 each experiment using more than two models of different sizes.
 

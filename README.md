@@ -2,14 +2,26 @@
 
 ## Punarva's RQ3: trace compression
 
+**November 13: cross-family replication resumed.** The prepared pilot targets
+Qwen3.6-27B, Phi-4-reasoning (14B), and a fresh Qwen3-14B control on a common
+airline decision context, using each model's own generated trace. This is a new
+prompt protocol, not pooled historical RQ2 replay. **48 offline tests pass.**
+The new model loaders and GPU memory fit have not yet been tested on Sol.
+Start with [the staged pilot instructions](RQ3_FAMILY_PILOT.md); inspect the CPU
+preparation before scheduling the GPU array. No new Sol jobs are confirmed.
+
+Reference rerun **1110526 passed**: COMPLETED 0:0 in 2m08s. No-trace/full-trace
+gold probability, top tool and token counts matched Manav's rounded reference
+on `t1_a0`. This validates those two historical BF16/full-sequence inputs only.
+
 **Intermediate checkpoint, November 11:** see the
 [RQ3 report section](reports/RQ3_MIDTERM.md) for completed implementation,
 preliminary result tables, the diagnostic figure, individual contributions,
 limitations and proposed milestones. Reference environment **564824 completed**;
-GPU check **564825 failed before scoring** because config commit metadata was
+GPU check **564825 initially failed before scoring** because config commit metadata was
 absent. The pinned cached config path matches the requested revision. The repair
 loads tokenizer and weights from that explicitly verified snapshot directory;
-GPU reference comparison still requires a rerun. **43 offline tests pass.** No completed
+GPU reference rerun subsequently passed as recorded above. No completed
 three-model compression comparison is claimed.
 
 To collect the missing evidence on Sol without loading a model or submitting jobs:

@@ -1,7 +1,8 @@
 # RQ3 to-do: larger-model experiments
 
-Status: deferred by Punarva on November 13, 2026 (Arizona). Do not start model
-downloads, preparation jobs, or GPU experiments until Punarva asks to resume.
+Status: resumed by Punarva on November 13, 2026 (Arizona). The cross-family pilot
+driver and staged Slurm scripts are prepared; no new Sol job is confirmed.
+See RQ3_FAMILY_PILOT.md for the execution protocol and first CPU preparation job.
 
 - Extend RQ3 beyond the tested Qwen3-14B model. Punarva requested a newer/larger
   Qwen (possibly Qwen3.6) plus a different model family around 14B.

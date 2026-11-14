@@ -1,5 +1,11 @@
 # Start here: RQ3 three-model replication priority
 
+**November 13 current next step:** use [RQ3_FAMILY_PILOT.md](RQ3_FAMILY_PILOT.md).
+Punarva resumed work targeting newer/larger Qwen3.6-27B and Phi-4-reasoning,
+with a freshly generated Qwen3-14B control. CPU preparation comes first;
+no new GPU submission is confirmed. Older reference-job submission instructions
+below are historical: rerun 1110526 already passed on two reference conditions.
+
 Current summary: [README.md](README.md).
 
 **November 3 priority:** replicate across at least three sizes. Proposed Qwen3-4B,
