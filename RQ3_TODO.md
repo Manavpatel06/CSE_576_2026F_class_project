@@ -3,7 +3,19 @@
 Status: deferred by Punarva on November 13, 2026 (Arizona). Do not start model
 downloads, preparation jobs, or GPU experiments until Punarva asks to resume.
 
-- Extend RQ3 beyond the tested Qwen3-14B model; prioritize Qwen3-32B.
+- Extend RQ3 beyond the tested Qwen3-14B model. Punarva requested a newer/larger
+  Qwen (possibly Qwen3.6) plus a different model family around 14B.
+- Proposed targets after checking official model cards: Qwen/Qwen3.6-27B and
+  microsoft/Phi-4-reasoning (14B). Qwen3-32B remains an alternative for a
+  same-generation size comparison and reuse of Manav's native traces.
+- A Qwen3.6 versus Qwen3 comparison changes generation/architecture as well as
+  size; report it as broader model replication, not an isolated size effect.
+- Before execution, verify pinned revisions, GPU/software compatibility, native
+  reasoning boundaries, tool serialization and teacher-forced scoring for each
+  new model. Generate each new model's own traces; do not reuse Qwen traces as
+  though they were Phi or Qwen3.6 native reasoning.
+- Sources: https://huggingface.co/Qwen/Qwen3.6-27B and
+  https://huggingface.co/microsoft/Phi-4-reasoning . No new model has been run.
 - Fetch Manav's updated references and verify the full historical revision hash
   and native 32B traces. Latest fetch from this assistant failed authentication;
   updated remote contents have not been verified here.
@@ -13,8 +25,8 @@ downloads, preparation jobs, or GPU experiments until Punarva asks to resume.
   full-sequence pilot. Do not assume 32B fits the previous A100 allocation.
 - Start with original/no-trace and half/quarter compression controls, then expand
   coverage only after inspecting pilot results and resource usage.
-- Consider a still larger model or another model family after reviewing available
-  compute and the team's priorities. No additional checkpoint is selected yet.
+- Final checkpoint selection remains proposed until compatibility and available
+  compute are reviewed when Punarva resumes this work.
 - Record job outcomes and update README, results tables, plots and midterm section.
 
 Confirmed starting point: 14B BF16 reference job 1110526 passed the no-trace and
