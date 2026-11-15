@@ -154,7 +154,7 @@
       "elapsed": "00:04:07",
       "snapshots": 1,
       "condition_rows": 16,
-      "numeric_results_inspected": false
+      "numeric_results_inspected": true
     },
     {
       "id": "1438007_1",
@@ -164,7 +164,7 @@
       "elapsed": "00:12:02",
       "snapshots": 1,
       "condition_rows": 16,
-      "numeric_results_inspected": false,
+      "numeric_results_inspected": true,
       "reference_kernel_fallbacks_observed": true
     },
     {
@@ -178,6 +178,25 @@
       "eligible_snapshots": 0,
       "condition_rows": 0,
       "failure": "Repetitive reasoning; no completed closing delimiter within cap"
+    },
+    {
+      "id": "1524478",
+      "purpose": "Phi sampled diagnostic",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:28",
+      "snapshots": 1,
+      "condition_rows": 16,
+      "numeric_results_inspected": true,
+      "hit_generation_cap": false,
+      "generation": {
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "seed": 0,
+        "max_new_tokens": 4096
+      },
+      "matched_greedy_comparison": false
     }
   ],
   "local_offline_tests_passed": 50,
@@ -202,7 +221,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Two Qwen pilots completed; inspect numeric results. Phi-only sampling diagnostic prepared, not submitted; keep separate from greedy runs.",
+  "work_checkpoint": "All three one-point numerical summaries inspected and plotted; inspect Qwen3.6/Phi missing final-action parses before expanding matched-policy replication.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -248,5 +267,7 @@
     "Qwen/Qwen3.6-27B": "8f33b98937c6031bb49e713dee3e8e185aafd26f",
     "microsoft/Phi-4-reasoning": "1de18ec97600877ce63dbf60c73b998da99f0195"
   },
-  "family_transformers": "5.23.0"
+  "family_transformers": "5.23.0",
+  "family_results_report": "reports/RQ3_FAMILY_RESULTS.md",
+  "multi_model_experiment_scope": "Three one-point pilots completed, with different Phi decoding. No full matched-policy population experiment."
 }

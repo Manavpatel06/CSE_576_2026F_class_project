@@ -1,5 +1,15 @@
 # RQ3 intermediate checkpoint: trace compression
 
+November 14 numerical-results addendum: [the three-model table, figure and
+analysis](RQ3_FAMILY_RESULTS.md) is ready for inclusion in the combined report.
+All three models have one-point, 16-condition results, with Phi's sampled
+diagnostic explicitly separate from the greedy Qwen runs. Qwen3-14B random
+quarter deletion preserved the correct top tool in 4/5 seeds; Qwen3.6 preserved
+it in every condition. Phi's compressed traces preserved an incorrect original
+top tool. These are preliminary candidate-scoring findings, not full-task
+reliability or a matched-policy model ranking. The older execution addendum
+below records the preceding stage before the successful Phi retry.
+
 November 14 execution addendum: preparation 1437203 completed and pinned all
 three checkpoints. Array tasks 1438007_0 (Qwen3-14B) and 1438007_1 (Qwen3.6-27B)
 completed one-point native-trace experiments with 16 condition rows each, CSVs

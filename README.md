@@ -2,6 +2,16 @@
 
 ## Punarva's RQ3: trace compression
 
+**November 14 numerical results inspected:** all three models now have one-point
+16-condition results; Phi required a separately labeled sampled diagnostic
+(job 1524478 completed 0:0). See [the result table and analysis](reports/RQ3_FAMILY_RESULTS.md)
+and [chart](reports/rq3_family_pilot.png). Random quarter-trace deletion changed
+the Qwen3-14B top tool in 1/5 seeds. Qwen3.6 preserved its correct scored top tool
+in every condition; Phi's compressed traces preserved an incorrect scored tool.
+The latter distinction prevents interpreting decision preservation as correctness.
+Numeric summaries are inspected; Qwen3.6/Phi final-answer parsing still needs
+review. These results are not population-level benchmark accuracy.
+
 **November 14 observed results:** preparation job 1437203 completed. Array
 1438007 completed one native-trace point and 16 scored conditions each for
 Qwen3-14B and Qwen3.6-27B. Phi-4-reasoning loaded but repeated reasoning and hit
