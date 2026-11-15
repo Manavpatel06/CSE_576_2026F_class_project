@@ -1,0 +1,176 @@
+% RQ3 section revised from Punarva's draft.
+% Include inside the existing report, before its bibliography/end{document}.
+% Requires graphicx and url or hyperref in the main document's preamble.
+% Upload rq3_family_pilot.png into the Overleaf project root.
+% This is a section fragment, not a standalone document.
+
+\section{RQ3: How Much Reasoning Can Be Compressed While Preserving the Next Tool Decision?}
+\label{sec:rq3}
+
+\subsection{Progress and Implementation}
+
+RQ3 examines how much of a reasoning trace can be eliminated without changing
+the next tool decision made by an agent. We created a controlled evaluation
+pipeline that keeps the conversation context fixed and changes only the reasoning trace.
+
+The implemented comparisons are the full trace, no trace, keeping the beginning
+or end of the trace, and random token deletion. The compression conditions retain
+approximately 50\% or 25\% of the original trace tokens. Random deletion uses
+five fixed seeds per retention level. The pipeline also includes input validation,
+model and tokenizer provenance checks, checkpointing, and automated CSV and graph
+generation. All 50 offline software tests pass.
+
+The initial preparation reused Manav's RQ2 airline inputs and reasoning traces.
+We reconstructed 142 decision points across 43 tasks and prepared 37 successful-trace
+snapshots from 23 tasks. Checksums confirmed that the reconstructed input files
+matched his published originals. These prepared snapshots are distinct from the
+smaller set on which GPU experiments have been completed.
+
+We then ran fresh one-point pilots with Qwen3-14B, Qwen3.6-27B, and Microsoft
+Phi-4-reasoning, a 14B model from another family. All three models used the same
+frozen airline decision context, but each generated its own reasoning trace.
+The experiments use a shared task-payload format with model-specific chat
+templates, rather than transferring one model's reasoning to another.
+
+\subsection{Dataset and Evaluation}
+
+The experiments use the airline domain of the pinned tau2-bench benchmark,
+which contains 50 base tasks and 14 agent tools. The completed three-model pilot
+evaluates the same decision point, \texttt{t1\_a0}, once per model.
+
+Tool scoring sums the conditional log probabilities of the full tool name and
+closing quote, then normalizes the scores over the 14 candidate tools. Model
+computation uses BF16 and log-softmax uses FP32. Scoring uses uncached
+full-sequence forward passes.
+
+Evaluation measures the probability assigned to the gold tool, preservation of
+the original top-ranked tool, KL divergence from the original distribution, and
+the retained trace-token fraction. These metrics assess tool-name decisions,
+not argument correctness or overall task success. Acceptable-action probability
+remains unavailable because reviewed acceptable-tool labels have not been supplied.
+
+Each successful pilot scored 16 conditions: the original and no-trace baselines,
+plus beginning truncation, end truncation, and five random deletions at each
+compression level. The five deletion seeds are intervention replicates, not
+independent benchmark trials.
+
+\subsection{Intermediate Results}
+
+Table~\ref{tab:rq3-results} reports the normalized probability assigned to the
+gold tool. Random-deletion values are averages over five seeds.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\hline
+Condition & Qwen3-14B & Qwen3.6-27B & Phi-4-reasoning \\
+\hline
+Full trace & 99.985\% & 97.850\% & 2.498\% \\
+No trace & 99.476\% & 99.969\% & 0.279\% \\
+Keep first half & 99.997\% & 94.618\% & 6.218\% \\
+Keep last half & 99.993\% & 96.018\% & 1.656\% \\
+Random half & 97.067\% & 99.212\% & 4.548\% \\
+Keep first quarter & 99.126\% & 98.588\% & 7.839\% \\
+Keep last quarter & 99.139\% & 94.734\% & 3.603\% \\
+Random quarter & 75.895\% & 95.026\% & 5.806\% \\
+\hline
+\end{tabular}%
+}
+\caption{Candidate-normalized $P(\mathrm{gold})$ on one shared airline decision
+point. Random deletion averages five seeds. Qwen traces use greedy decoding;
+Phi uses a separate sampled diagnostic with a larger generation cap. These are
+not population-level accuracy estimates or a matched-decoding model ranking.}
+\label{tab:rq3-results}
+\end{table}
+
+For Qwen3-14B, beginning and end truncation preserved the correct top-ranked tool
+at both 50\% and 25\% retention. Random quarter-length deletion changed the top
+tool in one of five seeds and reduced mean gold-tool probability by approximately
+24.09 percentage points relative to the full trace. However, the no-trace
+baseline was already high, so this point provides limited evidence about cases
+where reasoning is necessary.
+
+Qwen3.6-27B preserved the correct top-ranked tool in every tested condition.
+Its probability response was not monotonic in trace length: removing the entire
+trace increased gold-tool probability by approximately 2.12 percentage points.
+This is a point-specific observation and does not imply that removing reasoning
+generally improves performance.
+
+Phi-4-reasoning assigned low probability to the gold tool, and its original
+top-ranked candidate was incorrect. All compressed-trace conditions preserved
+that incorrect original choice. This illustrates why correctness must be
+considered alongside decision preservation: a compressed trace may preserve a
+decision without preserving a correct action.
+
+Figure~\ref{fig:rq3-pilot} compares gold-tool probability and original-tool
+preservation at the tested retention levels.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{rq3_family_pilot.png}
+\caption{RQ3 pilot on \texttt{t1\_a0}: gold-tool probability (top) and preservation
+of the full-trace top tool (bottom). Phi preserves an incorrect original tool
+under the compressed-trace conditions. Random-deletion points average five
+seeds; individual seed dispersion is not shown. Phi's generation settings differ
+from the Qwen pilots.}
+\label{fig:rq3-pilot}
+\end{figure*}
+
+\subsection{Challenges and Limitations}
+
+The initial larger control run exceeded its three-hour allocation. A cached-scoring
+optimization also produced a maximum candidate-probability discrepancy of
+approximately 1.76 percentage points in a BF16 no-trace check. A separate
+FP32/math-attention diagnostic passed the tested comparisons. Since precision
+and attention policy changed together, this diagnostic did not isolate the cause.
+
+We subsequently validated the BF16 full-sequence scorer against Manav's saved
+reference results. Gold-tool probabilities and top tools matched within the
+specified tolerance, and prompt lengths matched exactly, for the tested full-trace
+and no-trace prompts. This validates those two reference conditions rather than
+all interventions or model families.
+
+Phi's initial greedy generation repeated its reasoning and reached the
+1,536-token cap without completing its reasoning block. A separate diagnostic
+completed using temperature 0.8, top-p 0.95, top-k 50, seed 0, and a 4,096-token
+cap. The Qwen pilots used greedy decoding with a 1,536-token cap. Both decoding
+and budget changed for Phi, so the three completed runs do not use matched
+generation settings.
+
+The final-answer parser did not identify a single valid generated tool name for
+Qwen3.6 or Phi. Their reported results concern candidate scores under a fixed
+tool-name output prefix, not successful freely generated tool calls. The saved
+final answers and scoring interfaces require further inspection.
+
+These results cover only one decision context per model and do not establish a
+generally safe compression ratio or a ranking of model families. Summarization,
+TokenSkip, and attribution-guided compression remain future work.
+
+\subsection{Individual Contribution and Reproducibility}
+
+Punarva implemented the RQ3 compression controls, evaluation pipeline, input
+reconstruction and verification, checkpointing, model-replication driver, numerical
+diagnostics, and result visualization. She also configured GitHub access and
+Slurm execution on ASU Sol and maintained the RQ3 documentation. Manav supplied
+the original RQ2 replay inputs, code, and reasoning traces used during initial preparation.
+
+Code, dependency instructions, provenance records, preliminary result tables,
+and figures are maintained in the project repository on the
+\texttt{punarva/rq3-trace-compression} branch:
+\url{https://github.com/VenkyMishra/CSE_576_2026F_class_project}.
+
+\subsection{Next Steps}
+
+The immediate priority is to inspect the unparsed final answers and verify the
+scoring interfaces for the new models. We will then establish a common generation
+policy and extend the comparison to additional predeclared decision contexts,
+systematically recording incomplete generations and all exclusions.
+
+The following stage will add length-matched filler controls, summarization,
+and a compatible genuine TokenSkip implementation. Expected deliverables include
+reproducible configurations, broader per-model result tables, compression curves,
+and error analysis distinguishing preservation of the original decision from
+preservation of a correct decision. Milestones will account for GPU availability
+and the team's final submission deadline.
