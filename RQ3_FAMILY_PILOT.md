@@ -1,5 +1,45 @@
 # Cross-family RQ3 pilot: resumed November 13
 
+## November 14 actual execution and Phi diagnostic
+
+Preparation 1437203 completed 0:0 in 7m10s using Transformers 5.23.0.
+Array 1438007: Qwen3-14B completed 0:0 in 4m07s; Qwen3.6-27B completed 0:0
+in 12m02s. Both generated a complete trace without hitting the cap and scored
+16 conditions on t1_a0, with summary CSV and graph. Qwen3.6 used correct but
+slower reference kernels according to its log. Numeric rows remain uninspected.
+Phi failed 1:0 in 2m04s: 1536 generated tokens, no closing reasoning delimiter,
+and visibly repeated requests for a reservation ID / discussion of transfer.
+This is an observed decoding failure, not a wrong-tool benchmark score.
+
+The prepared opt-in retry preserves existing outputs and changes only Phi's
+generation settings to sampling (.8/.95/top_k50, seed0) with a 4096-token cap.
+It retains the experimental system prompt and pinned checkpoint. This is not
+a matched greedy replication, nor a causal test isolating temperature from
+budget, nor a guarantee of completion. The generator never fabricates `</think>`.
+If this diagnostic works, agree and rerun a shared generation policy before
+reporting a controlled three-model comparison.
+
+After pushing and pulling the latest code, submit on Sol:
+
+```bash
+sbatch -A class_cse57669240fall2026 scripts/rq3_phi_diagnostic.sbatch \
+  artifacts/rq3-family-prepared-1437203/models.json
+```
+
+No environment reinstall or model download is needed. The new output directory
+is `artifacts/rq3-phi-diagnostic-JOBID`; inspect generation, coverage and logs
+before claiming success. The two completed Qwen pilots must remain intact.
+
+Pinned revisions observed in the preparation log:
+
+| Model | Revision |
+| --- | --- |
+| Qwen3-14B | 40c069824f4251a91eefaf281ebe4c544efd3e18 |
+| Qwen3.6-27B | 8f33b98937c6031bb49e713dee3e8e185aafd26f |
+| Phi-4-reasoning | 1de18ec97600877ce63dbf60c73b998da99f0195 |
+
+The original design and preparation instructions follow as historical context.
+
 Punarva requested a larger/newer Qwen plus a different family around 14B.
 Targets are Qwen3.6-27B, Phi-4-reasoning (14B), and a fresh Qwen3-14B control.
 This tests broader replication; size, training, architecture and chat templates

@@ -1,5 +1,14 @@
 # RQ3 intermediate checkpoint: trace compression
 
+November 14 execution addendum: preparation 1437203 completed and pinned all
+three checkpoints. Array tasks 1438007_0 (Qwen3-14B) and 1438007_1 (Qwen3.6-27B)
+completed one-point native-trace experiments with 16 condition rows each, CSVs
+and graphs. Their numeric summaries have not yet been inspected. Task 1438007_2
+(Phi-4-reasoning) loaded but failed to produce a completed trace within 1536
+tokens; its output shows repeated reasoning. It has no scored conditions.
+A separate sampled Phi diagnostic with a 4096-token cap is prepared, not yet
+submitted. Its changed generation policy must be reported separately.
+
 Owner: Punarva Bettadamane Channabasappa. Evidence reviewed November 11, 2026.
 This section describes RQ3 only; merge it with the team's other RQ sections.
 

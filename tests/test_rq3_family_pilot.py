@@ -1,10 +1,22 @@
 import unittest
 
-from rq3.family_pilot import extract_trace, thinking_prefix, make_snapshot
+from rq3.family_pilot import extract_trace, thinking_prefix, make_snapshot, generation_options
 from test_rq3_rq2_import import CharTokenizer
 
 
 class FamilyPilotTests(unittest.TestCase):
+    def test_sampling_is_opt_in_and_greedy_omits_sampling_arguments(self):
+        self.assertEqual(generation_options(1536), {"do_sample": False, "max_new_tokens": 1536})
+        self.assertEqual(generation_options(4096, .8, .95, 50),
+                         {"do_sample": True, "max_new_tokens": 4096, "temperature": .8,
+                          "top_p": .95, "top_k": 50})
+
+    def test_invalid_sampling_settings_rejected(self):
+        for values in [(0, 0, .95, 20), (100, float("nan"), .95, 20),
+                       (100, -.1, .95, 20), (100, .8, 1.1, 20), (100, .8, .95, -1)]:
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                generation_options(*values)
+
     def test_native_opening_marker_is_not_duplicated(self):
         self.assertEqual(thinking_prefix("assistant\n<think>\n"), "assistant\n<think>\n")
         self.assertEqual(thinking_prefix("assistant\n"), "assistant\n<think>\n")

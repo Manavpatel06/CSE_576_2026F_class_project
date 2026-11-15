@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-13",
+  "as_of_local_date": "2026-11-14",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -137,9 +137,50 @@
       "marker": "RQ3_RQ2_REFERENCE_PASSED",
       "scope": "t1_a0 no-trace/full-trace only",
       "probability_atol": 5.1e-06
+    },
+    {
+      "id": "1437203",
+      "purpose": "Cross-family environment and pinned checkpoint cache",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:07:10",
+      "marker": "RQ3_FAMILY_PREPARED"
+    },
+    {
+      "id": "1438007_0",
+      "purpose": "Fresh Qwen3-14B native-trace pilot",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:07",
+      "snapshots": 1,
+      "condition_rows": 16,
+      "numeric_results_inspected": false
+    },
+    {
+      "id": "1438007_1",
+      "purpose": "Fresh Qwen3.6-27B native-trace pilot",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:12:02",
+      "snapshots": 1,
+      "condition_rows": 16,
+      "numeric_results_inspected": false,
+      "reference_kernel_fallbacks_observed": true
+    },
+    {
+      "id": "1438007_2",
+      "purpose": "Phi-4-reasoning native-trace pilot",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:02:04",
+      "generated_tokens": 1536,
+      "hit_generation_cap": true,
+      "eligible_snapshots": 0,
+      "condition_rows": 0,
+      "failure": "Repetitive reasoning; no completed closing delimiter within cap"
     }
   ],
-  "local_offline_tests_passed": 48,
+  "local_offline_tests_passed": 50,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -161,7 +202,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Fresh native-trace family pilot and staged Slurm scripts implemented; CPU setup/download must be run on Sol before GPU array",
+  "work_checkpoint": "Two Qwen pilots completed; inspect numeric results. Phi-only sampling diagnostic prepared, not submitted; keep separate from greedy runs.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -195,11 +236,17 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "2026-11-13; python -m unittest discover -s tests; 48 passed",
+  "local_offline_tests_last_run": "2026-11-14; python -m unittest discover -s tests; 50 passed",
   "midterm_report_section": "reports/RQ3_MIDTERM.md",
   "reference_revision_diagnostic": {
     "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",
     "config_commit_hash": null,
     "repair": "Explicit pinned snapshot loading; reference GPU rerun 1110526 passed"
-  }
+  },
+  "family_model_revisions": {
+    "Qwen/Qwen3-14B": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "Qwen/Qwen3.6-27B": "8f33b98937c6031bb49e713dee3e8e185aafd26f",
+    "microsoft/Phi-4-reasoning": "1de18ec97600877ce63dbf60c73b998da99f0195"
+  },
+  "family_transformers": "5.23.0"
 }

@@ -1,5 +1,16 @@
 # Punarva: RQ3 meeting update
 
+## November 14 update (supersedes earlier pending pilot status)
+
+- Fresh own-trace pilots completed for Qwen3-14B and Qwen3.6-27B: one common
+  airline context, 16 scored conditions each, with CSVs/graphs on Sol. Numeric
+  summaries must still be inspected; no broad compression conclusion yet.
+- Phi-4-reasoning loaded successfully but its greedy reasoning repeated and
+  hit the 1536-token cap without a complete trace. No Phi compression scores.
+- Separate sampled Phi diagnostic with a larger budget is prepared, not yet
+  submitted. It will not be pooled with the original greedy results.
+- Historical 14B BF16 reference rerun 1110526 passed on two prompts.
+
 - Implemented half/quarter trace budgets, beginning/end truncation, five seeded
   random deletions, original/no-trace baselines and natural/padded conditions.
   Separate-model summary support exists; summaries and TokenSkip are not yet

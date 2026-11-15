@@ -2,6 +2,16 @@
 
 ## Punarva's RQ3: trace compression
 
+**November 14 observed results:** preparation job 1437203 completed. Array
+1438007 completed one native-trace point and 16 scored conditions each for
+Qwen3-14B and Qwen3.6-27B. Phi-4-reasoning loaded but repeated reasoning and hit
+the 1,536-token generation cap without `</think>`; no Phi scores were produced.
+Numeric Qwen result rows still need inspection. A separate Phi sampling diagnostic
+is prepared (`scripts/rq3_phi_diagnostic.sbatch`): temperature .8, top_p .95,
+top_k 50, seed 0, cap 4096. It changes both decoding and budget; do not pool its
+results with the greedy comparison or claim it isolates the cause. No retry job
+is confirmed. Existing model cache and environment are reused.
+
 **November 13: cross-family replication resumed.** The prepared pilot targets
 Qwen3.6-27B, Phi-4-reasoning (14B), and a fresh Qwen3-14B control on a common
 airline decision context, using each model's own generated trace. This is a new

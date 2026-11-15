@@ -5,6 +5,7 @@ Protocol v1 intentionally re-runs 14B; historical RQ2 scores are not pooled here
 import argparse
 import importlib.metadata
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -26,6 +27,16 @@ INSTRUCTION = (
     "Do not execute a tool or continue the conversation."
 )
 PROTOCOL = "rq3_cross_family_fresh_greedy_v1"
+
+
+def generation_options(max_new_tokens, temperature=0.0, top_p=0.95, top_k=20):
+    if (max_new_tokens < 1 or not math.isfinite(temperature) or temperature < 0
+            or not math.isfinite(top_p) or not 0 < top_p <= 1 or top_k < 0):
+        raise ValueError("Invalid generation settings")
+    options = dict(do_sample=temperature > 0, max_new_tokens=max_new_tokens)
+    if temperature > 0:
+        options.update(temperature=temperature, top_p=top_p, top_k=top_k)
+    return options
 
 
 def blob(path):
@@ -137,6 +148,8 @@ def run(args):
     from .hf import RQ2FullBackend, tokenizer_fingerprint, verified_snapshot_directory
     from types import SimpleNamespace
 
+    generation = generation_options(args.max_new_tokens, args.temperature, args.top_p, args.top_k)
+    protocol = PROTOCOL if not generation["do_sample"] else "rq3_cross_family_fresh_sampled_diagnostic_v1"
     lock = json.loads(Path(args.lock).read_text(encoding="utf-8"))
     if lock["protocol"] != PROTOCOL or lock["source_commit"] != SOURCE:
         raise ValueError("Different protocol/source lock")
@@ -174,11 +187,12 @@ def run(args):
     if not hasattr(backend.model.config, "max_position_embeddings"):
         backend.model.config.max_position_embeddings = context_limit
     backend.metadata = dict(model=model_name, resolved_revision=entry["revision"],
-        tokenizer_fingerprint=tokenizer_fingerprint(backend.tokenizer), protocol=PROTOCOL,
+        tokenizer_fingerprint=tokenizer_fingerprint(backend.tokenizer), protocol=protocol,
         versions=entry["versions"], scorer_id="cross_family_full_sequence_v1",
         model_dtype=str(backend.model.dtype), attention_implementation="sdpa",
-        generation=dict(do_sample=False, max_new_tokens=args.max_new_tokens, seed=0),
-        generation_policy="Controlled greedy pilot; differs from vendor sampling defaults",
+        generation=dict(**generation, seed=args.seed),
+        generation_policy=("Sampled diagnostic; do not pool with greedy pilot"
+                           if generation["do_sample"] else "Controlled greedy pilot; differs from vendor sampling defaults"),
         gpu=torch.cuda.get_device_name(0), revision_evidence="explicit_pinned_snapshot_directory",
         driver_source_sha256=digest(Path(__file__).read_bytes().hex()))
     dump(out / "config.json", dict(backend=backend.metadata, point_ids=args.point_ids,
@@ -195,13 +209,12 @@ def run(args):
         inputs = backend.tokenizer(prefix, add_special_tokens=False, return_tensors="pt").to(backend.model.device)
         if inputs["input_ids"].shape[-1] + args.max_new_tokens > context_limit:
             raise ValueError("Generation would exceed context limit; no silent truncation")
-        set_seed(0)
+        set_seed(args.seed)
         pad_id = backend.tokenizer.pad_token_id
         if pad_id is None:
             pad_id = backend.tokenizer.eos_token_id
         with torch.inference_mode():
-            generated = backend.model.generate(**inputs, do_sample=False, max_new_tokens=args.max_new_tokens,
-                pad_token_id=pad_id)
+            generated = backend.model.generate(**inputs, **generation, pad_token_id=pad_id)
         new_ids = generated[0, inputs["input_ids"].shape[-1]:].tolist()
         completion = backend.decode(new_ids)
         item = dict(snapshot_id=point["id"], generated_tokens=len(new_ids),
@@ -210,6 +223,9 @@ def run(args):
             trace, prediction = extract_trace(completion, names)
             row = make_snapshot(point, names, prefix, trace, prediction, backend.tokenizer,
                 {k: backend.metadata[k] for k in ("model", "resolved_revision", "tokenizer_fingerprint")})
+            row["source_provenance"]["protocol"] = protocol
+            row["score_scope"] = protocol + "_tool_name_plus_quote"
+            row["generation_settings"] = dict(**generation, seed=args.seed)
             rows.append(row)
             item.update(eligible=True, generated_tool=prediction, generated_tool_is_gold=prediction == point["gold"])
         except ValueError as exc:
@@ -240,6 +256,10 @@ def main():
     p.add_argument("--output", required=True)
     p.add_argument("--point-ids", nargs="+", default=["t1_a0"])
     p.add_argument("--max-new-tokens", type=int, default=1536)
+    p.add_argument("--temperature", type=float, default=0.0)
+    p.add_argument("--top-p", type=float, default=0.95)
+    p.add_argument("--top-k", type=int, default=20)
+    p.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
     if getattr(args, "max_new_tokens", 1) < 1:
         parser.error("Generation cap must be positive")
