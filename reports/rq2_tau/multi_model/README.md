@@ -34,4 +34,4 @@ the trace; on mostly-fail tasks it is already confident with no trace. Small n f
 
 ## Caveat
 Scoring is the cached version (prefix KV cache, then each multi-token name), bf16, sdpa attention.
-A full-sequence rescore is pending (see Punarva's 1.76-pt cached-vs-full check).
+A full-sequence rescore of the 14B run (see ../fullscore/) changed mean P(gold) by about 0.005 and kept backward > forward at 36/37, so the conclusions hold.
