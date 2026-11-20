@@ -28,7 +28,7 @@ flaky (26–74%), or mostly-fail (≤25%).
 
 ```bash
 vendor/tau2-bench/.venv/bin/python scripts/bucket_tasks.py <save_name>
-
+```
 Output CSV written to `reports/airline_buckets_<save_name>.csv`.
 
 #### 2. Analyze argument consistency
