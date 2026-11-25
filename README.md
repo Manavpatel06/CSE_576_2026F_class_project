@@ -2,6 +2,14 @@
 
 ## Punarva's RQ3: trace compression
 
+**Current corrected results (November 24):** user-v2 array 2364191 completed
+one point and 16 scored conditions each for Qwen3-14B and Qwen3.6-27B. Both kept
+the gold tool top-ranked in every condition. Phi's greedy generation hit 4096
+tokens without a completed trace, so it has no compression scores. See
+[the corrected result table, coverage and limitations](reports/RQ3_USER_V2_RESULTS.md).
+Qwen27's final generated action still needs inspection. These results supersede
+the earlier v1 model-comparison interpretation, not the historical artifacts.
+
 **Latest completion audit:** the supplied Qwen3.6 output contains quoted closing
 markers and restarted reasoning. The old first-marker split makes that pilot's
 trace boundary ambiguous; treat its compression numbers as historical diagnostic

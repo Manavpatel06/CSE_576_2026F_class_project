@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-14",
+  "as_of_local_date": "2026-11-24",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -197,6 +197,33 @@
         "max_new_tokens": 4096
       },
       "matched_greedy_comparison": false
+    },
+    {
+      "id": "2364191_0",
+      "purpose": "user-v2 corrected one-point pilot",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:40",
+      "numeric_results_inspected": true,
+      "condition_rows": 16
+    },
+    {
+      "id": "2364191_1",
+      "purpose": "user-v2 corrected one-point pilot",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:13:55",
+      "numeric_results_inspected": true,
+      "condition_rows": 16
+    },
+    {
+      "id": "2364191_2",
+      "purpose": "user-v2 corrected one-point pilot",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:02:56",
+      "numeric_results_inspected": false,
+      "condition_rows": 0
     }
   ],
   "local_offline_tests_passed": 56,
@@ -221,7 +248,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Sol completion audit confirmed Qwen14 valid, Qwen27 ambiguous (3 closing markers), Phi no JSON action. Native template probe shows Phi drops supplied system policy/instructions. User-v2 prompt and CPU content-preservation preflight prepared; not yet executed on Sol.",
+  "work_checkpoint": "User-v2 template preflight passed all models. Array 2364191: Qwen14/Qwen27 completed 16 conditions each; summaries inspected. Phi greedy hit 4096 cap, missing closing marker, excluded. Qwen27 final action remains unparsed; inspect before expanding.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -273,11 +300,12 @@
   "completion_audit_report": "reports/RQ3_COMPLETION_AUDIT.md",
   "next_pilot_protocol": {
     "name": "rq3_cross_family_user_payload_v2",
-    "status": "prepared_not_submitted",
+    "status": "executed_two_models_scored_phi_incomplete",
     "shared_generation": "greedy; seed 0; cap 4096",
     "point_ids": [
       "t1_a0"
     ],
     "script": "scripts/rq3_user_v2_pilot.sbatch"
-  }
+  },
+  "corrected_results_report": "reports/RQ3_USER_V2_RESULTS.md"
 }
