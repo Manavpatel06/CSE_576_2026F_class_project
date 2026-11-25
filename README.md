@@ -2,6 +2,11 @@
 
 ## Punarva's RQ3: trace compression
 
+**Next prepared experiment:** [five-context user-v2 expansion](reports/RQ3_FIVE_CONTEXT_PLAN.md)
+on five fixed tasks with all three models, unchanged shared greedy/4096 settings.
+The corrected two-Qwen action audit passed; Qwen27's extra prose is flagged.
+The expansion is prepared, not yet submitted. Phi exclusions remain visible.
+
 **Current corrected results (November 24):** user-v2 array 2364191 completed
 one point and 16 scored conditions each for Qwen3-14B and Qwen3.6-27B. Both kept
 the gold tool top-ranked in every condition. Phi's greedy generation hit 4096
