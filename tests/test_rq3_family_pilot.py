@@ -23,7 +23,7 @@ class FamilyPilotTests(unittest.TestCase):
             def apply_chat_template(self, messages, **kwargs):
                 return USER_INSTRUCTION + "Policy XYZ"
         with self.assertRaisesRegex(ValueError, "dropped"):
-            render_task(DropsPayload(), "Policy XYZ", "task data", "user-v2")
+            render_task(DropsPayload(), "Policy XYZ", '{"conversation":["unique frozen context"]}', "user-v2")
 
     def test_quoted_marker_and_restarted_reasoning_rejected(self):
         completion = ('Quoted </think> and {"name":"tool_name"}.'
