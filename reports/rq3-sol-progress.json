@@ -226,7 +226,7 @@
       "condition_rows": 0
     }
   ],
-  "local_offline_tests_passed": 56,
+  "local_offline_tests_passed": 58,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -248,7 +248,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "User-v2 template preflight passed all models. Array 2364191: Qwen14/Qwen27 completed 16 conditions each; summaries inspected. Phi greedy hit 4096 cap, missing closing marker, excluded. Qwen27 final action remains unparsed; inspect before expanding.",
+  "work_checkpoint": "Corrected user-v2 Qwen14/Qwen27 compression summaries inspected. Qwen27 final action is one fenced JSON get_user_details preceded by prose; audit recovery prepared, format flagged, historical metrics unchanged. Phi greedy incomplete at 4096. Next: CPU audit, then predeclared multi-context replication.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -282,7 +282,7 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "python -m unittest discover -s tests; 56 passed after user-v2 content-preservation repair",
+  "local_offline_tests_last_run": "python -m unittest discover -s tests; 58 passed after fenced-action recovery",
   "midterm_report_section": "reports/RQ3_MIDTERM.md",
   "reference_revision_diagnostic": {
     "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",

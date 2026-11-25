@@ -130,8 +130,19 @@ def inspect_completion(completion, names):
     action = action.strip()
     if action.endswith("<|im_end|>"):
         action = action[:-len("<|im_end|>")].rstrip()
-    if action.startswith("```json\n") and action.endswith("```"):
-        action = action[len("```json\n"):-3].strip()
+    output_form = "json_only"
+    blocks = list(re.finditer(r"```json\s*\n(.*?)```", action, re.DOTALL))
+    if blocks:
+        if len(blocks) != 1 or action.count("```") != 2:
+            result["action_status"] = "ambiguous_json_blocks"
+            return result
+        block = blocks[0]
+        outside = action[:block.start()] + action[block.end():]
+        if re.search(r'"name"\s*:', outside):
+            result["action_status"] = "ambiguous_action_candidates"
+            return result
+        output_form = "prose_and_json_block" if outside.strip() else "json_code_block"
+        action = block.group(1).strip()
     try:
         obj = json.loads(action)
     except (ValueError, TypeError):
@@ -141,7 +152,9 @@ def inspect_completion(completion, names):
     if not isinstance(name, str) or name not in names:
         result["action_status"] = "invalid_or_missing_tool_name"
         return result
-    result.update(action_status="valid_tool_json", generated_tool=name)
+    result.update(action_status=("valid_tool_json_with_prose" if output_form == "prose_and_json_block"
+                                 else "valid_tool_json"), generated_tool=name,
+                  output_form=output_form, json_only_compliant=output_form == "json_only")
     return result
 
 

@@ -6,6 +6,20 @@ from test_rq3_rq2_import import CharTokenizer
 
 
 class FamilyPilotTests(unittest.TestCase):
+    def test_prose_with_one_fenced_action_recovered_but_format_flagged(self):
+        audit = inspect_completion('Think.</think>The next step is lookup.\n```json\n'
+                                   '{"name":"lookup","arguments":{"id":"A"}}\n```<|im_end|>', ["lookup"])
+        self.assertEqual(audit["generated_tool"], "lookup")
+        self.assertEqual(audit["action_status"], "valid_tool_json_with_prose")
+        self.assertFalse(audit["json_only_compliant"])
+
+    def test_multiple_fenced_or_outside_candidates_rejected(self):
+        for action in ['```json\n{"name":"lookup"}\n```\n```json\n{"name":"cancel"}\n```',
+                       '{"name":"cancel"}\n```json\n{"name":"lookup"}\n```']:
+            with self.subTest(action=action):
+                self.assertIsNone(inspect_completion('Think.</think>' + action,
+                                                     ["lookup", "cancel"])["generated_tool"])
+
     def test_user_payload_survives_template_that_drops_system(self):
         class DropsSystem:
             def apply_chat_template(self, messages, **kwargs):

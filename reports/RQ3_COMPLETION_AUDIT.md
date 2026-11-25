@@ -1,5 +1,17 @@
 # RQ3 completion audit
 
+## Corrected user-v2 Qwen3.6 output inspection
+
+Direct inspection of array 2364191's Qwen3.6 completion confirms one valid
+reasoning boundary and explanatory prose followed by a single fenced JSON
+action naming `get_user_details` with the supplied user ID. The blank historical
+agreement field reflects strict whole-response JSON parsing, not an absent tool
+choice. The new audit recovers a single fenced JSON object and records
+`valid_tool_json_with_prose` with `json_only_compliant=false`. Multiple code
+blocks or additional name-field candidates outside the block are rejected.
+This audit repair does not change trace tokens, candidate probabilities or old
+artifacts. No GPU rerun is required solely for this formatting diagnosis.
+
 ## Native-template evidence and protocol repair
 
 The supplied native-template probe confirms that Phi replaces our system message

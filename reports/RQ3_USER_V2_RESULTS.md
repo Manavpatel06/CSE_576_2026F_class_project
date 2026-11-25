@@ -48,17 +48,22 @@ points. Changes in confidence do not imply that removing reasoning is generally
 beneficial. This is one ceiling-limited context, t1_a0, per model, not benchmark
 accuracy or evidence of a universally safe compression ratio.
 
-Qwen14's generated-tool agreement is 1 throughout. Qwen27's agreement column
-is blank: its final answer still requires inspection. The strict reasoning
-boundary check passed, but this does not establish compliance with tool-JSON
-output. Candidate ranking is distinct from a freely generated tool call.
+Qwen14's generated-tool agreement is 1 throughout. Qwen27's historical agreement
+column is blank because the strict parser rejected prose followed by a JSON code
+block. Subsequent direct inspection confirms its single fenced JSON names
+`get_user_details`, with argument `user_id=raj_sanchez_7340`. The reasoning
+boundary is valid. This is a recoverable formatting deviation, not a missing
+tool choice. The CPU audit now recovers a single fenced action while flagging
+extra prose; multiple action blocks remain rejected. Historical score files and
+blank agreement fields are preserved, not silently rewritten. Candidate ranking
+is still distinct from executing a valid tool call or validating its arguments.
 No reviewed acceptable-tool labels are available, so acceptable-action q metrics
 remain blank. Arguments and complete-task success were not evaluated. Five
 deletion seeds are intervention replicates, not independent benchmark trials.
 
 ## Next steps
 
-Inspect Qwen27's final action and both completed generations' audit records.
+Run the updated read-only action audit on both completed generations.
 Preserve Phi's exclusion in coverage reporting. Resolve the final-action format
 before expanding to a predeclared set of contexts, and report completion rates
 separately from compression metrics on eligible traces. Summarization, padded
