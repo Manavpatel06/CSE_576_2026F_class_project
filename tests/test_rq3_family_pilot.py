@@ -1,10 +1,30 @@
 import unittest
 
 from rq3.family_pilot import extract_trace, thinking_prefix, make_snapshot, generation_options, inspect_completion
+from rq3.family_pilot import render_task, USER_INSTRUCTION
 from test_rq3_rq2_import import CharTokenizer
 
 
 class FamilyPilotTests(unittest.TestCase):
+    def test_user_payload_survives_template_that_drops_system(self):
+        class DropsSystem:
+            def apply_chat_template(self, messages, **kwargs):
+                return "".join(m["content"] for m in messages if m["role"] == "user") + "assistant<think>\n"
+        prefix, checks = render_task(DropsSystem(), "Policy XYZ", '{"conversation":[]}', "user-v2")
+        self.assertTrue(all(checks.values()))
+        self.assertIn(USER_INSTRUCTION, prefix)
+        self.assertIn("Policy XYZ", prefix)
+        self.assertTrue(prefix.endswith("assistant<think>\n"))
+        with self.assertRaisesRegex(ValueError, "dropped"):
+            render_task(DropsSystem(), "Policy XYZ", '{"conversation":[]}', "legacy-v1")
+
+    def test_missing_payload_is_rejected(self):
+        class DropsPayload:
+            def apply_chat_template(self, messages, **kwargs):
+                return USER_INSTRUCTION + "Policy XYZ"
+        with self.assertRaisesRegex(ValueError, "dropped"):
+            render_task(DropsPayload(), "Policy XYZ", "task data", "user-v2")
+
     def test_quoted_marker_and_restarted_reasoning_rejected(self):
         completion = ('Quoted </think> and {"name":"tool_name"}.'
                       '</think><think>Use lookup.</think>{"name":"lookup"}')

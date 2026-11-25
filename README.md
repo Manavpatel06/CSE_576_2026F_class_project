@@ -11,6 +11,13 @@ strict boundary/action audit rejects ambiguous reasoning blocks and records
 non-JSON actions separately. Read [the audit notes](reports/RQ3_COMPLETION_AUDIT.md)
 before using the earlier model-comparison table. No new GPU results are claimed.
 
+**Native-template finding:** Phi's template drops the supplied system message,
+which carried the policy and output instructions. Its old scores are not a
+valid intended-policy family comparison. An opt-in `user-v2` prompt puts policy
+and instructions in user content for all models and checks their preservation.
+Run the CPU template preflight before the new matched greedy/4096-cap pilot;
+see [the audit and repair notes](reports/RQ3_COMPLETION_AUDIT.md).
+
 **November 14 numerical results inspected:** all three models now have one-point
 16-condition results; Phi required a separately labeled sampled diagnostic
 (job 1524478 completed 0:0). See [the result table and analysis](reports/RQ3_FAMILY_RESULTS.md)

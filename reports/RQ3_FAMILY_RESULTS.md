@@ -8,6 +8,11 @@ prose rather than a tool JSON action. See [completion audit](RQ3_COMPLETION_AUDI
 The table is retained as the historical diagnostic output, not validated
 cross-model evidence.
 
+The subsequent native-template probe also shows Phi drops the supplied system
+message containing our policy/output instructions. Its old score distribution
+must not be interpreted as performance under the intended shared policy. The
+`user-v2` protocol repairs content placement; it requires a new pilot.
+
 Evidence inspected November 14, 2026 (Arizona): Punarva's pasted Sol scheduler
 logs and three summary CSVs. One airline decision point, `t1_a0`, per model.
 These are new native traces with the shared task-payload protocol; historical

@@ -1,5 +1,33 @@
 # RQ3 completion audit
 
+## Native-template evidence and protocol repair
+
+The supplied native-template probe confirms that Phi replaces our system message
+with its own default instructions. The rendered text lacks our supplied task
+instruction. In the actual v1 driver the airline policy was also carried only
+in that system message, so the template route drops it too. Phi's old result
+cannot support an intended-policy model-family comparison. Its clarification
+response is not evidence of poor policy-following under the intended prompt.
+Qwen3.6 already prefills the opening reasoning marker, and `thinking_prefix`
+does not duplicate it. The observed repeated boundaries came from generation.
+
+The opt-in `user-v2` protocol puts the shared policy, output instructions and
+frozen task data in user content for every model while retaining each native
+chat template. Instructions avoid literal reasoning delimiters and placeholder
+tool-name examples. Rendering must preserve all three content blocks or fail.
+The CPU `check-templates` command verifies actual frozen input through the
+pinned tokenizers. Each GPU run saves its rendered prefix and checks. The
+existing registry pins weights/software/input data; the new protocol is named
+separately in run metadata and must not be pooled with v1 outputs.
+
+Prepared next pilot: one shared point per model, greedy decoding, seed 0, cap
+4096 for all three models, unchanged BF16/full-sequence scoring and deletion
+controls. This changes prompt and budget relative to v1 and does not isolate
+their individual effects. No new GPU execution or template preflight success
+is claimed yet. A valid trace without a JSON action remains visible; an
+ambiguous trace is excluded explicitly. Do not increase budgets automatically
+to rescue excluded samples.
+
 Evidence: Punarva supplied the saved t1_a0 completion excerpts from Sol after
 the one-point family pilots. This is an output inspection, not a new GPU run.
 
