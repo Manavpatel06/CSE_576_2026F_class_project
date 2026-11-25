@@ -58,17 +58,51 @@ def thinking_prefix(rendered):
     return rendered + "<think>\n"
 
 
+def inspect_completion(completion, names):
+    """Audit structure without treating quoted examples as generated tool calls."""
+    closes = completion.count("</think>")
+    result = dict(closing_markers=closes, boundary_valid=False,
+                  action_status="unavailable", generated_tool=None)
+    if closes != 1:
+        result["boundary_issue"] = ("missing_closing_marker" if not closes
+                                    else "multiple_reasoning_blocks_or_quoted_markers")
+        return result
+    raw, action = completion.split("</think>", 1)
+    raw = raw.removeprefix("<think>")
+    if "<think>" in raw or "<think>" in action:
+        result["boundary_issue"] = "unexpected_opening_marker"
+        return result
+    result["boundary_valid"] = True
+    action = action.strip()
+    if action.endswith("<|im_end|>"):
+        action = action[:-len("<|im_end|>")].rstrip()
+    if action.startswith("```json\n") and action.endswith("```"):
+        action = action[len("```json\n"):-3].strip()
+    try:
+        obj = json.loads(action)
+    except (ValueError, TypeError):
+        result["action_status"] = "no_single_json_action"
+        return result
+    name = obj.get("name") if isinstance(obj, dict) else None
+    if not isinstance(name, str) or name not in names:
+        result["action_status"] = "invalid_or_missing_tool_name"
+        return result
+    result.update(action_status="valid_tool_json", generated_tool=name)
+    return result
+
+
 def extract_trace(completion, names):
-    if "</think>" not in completion:
+    audit = inspect_completion(completion, names)
+    if not audit["closing_markers"]:
         raise ValueError("No completed reasoning block within generation budget")
+    if not audit["boundary_valid"]:
+        raise ValueError("Ambiguous reasoning boundary: " + audit["boundary_issue"])
     raw, action = completion.split("</think>", 1)
     raw = raw.removeprefix("<think>")
     trace = sanitize(raw, names)
     if not trace:
         raise ValueError("Empty reasoning trace")
-    matches = re.findall(r'"name"\s*:\s*"([^"\n]+)"', action)
-    prediction = matches[0] if len(matches) == 1 and matches[0] in names else None
-    return trace, prediction
+    return trace, audit["generated_tool"]
 
 
 def make_snapshot(point, tools, prefix, trace, prediction, tok, metadata):
@@ -219,6 +253,7 @@ def run(args):
         completion = backend.decode(new_ids)
         item = dict(snapshot_id=point["id"], generated_tokens=len(new_ids),
                     hit_generation_cap=len(new_ids) >= args.max_new_tokens, completion=completion)
+        item["completion_audit"] = inspect_completion(completion, names)
         try:
             trace, prediction = extract_trace(completion, names)
             row = make_snapshot(point, names, prefix, trace, prediction, backend.tokenizer,

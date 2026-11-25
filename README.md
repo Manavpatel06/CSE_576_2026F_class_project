@@ -2,6 +2,15 @@
 
 ## Punarva's RQ3: trace compression
 
+**Latest completion audit:** the supplied Qwen3.6 output contains quoted closing
+markers and restarted reasoning. The old first-marker split makes that pilot's
+trace boundary ambiguous; treat its compression numbers as historical diagnostic
+outputs pending a clean rerun. Its final JSON names `get_user_details`. Phi's
+sampled output instead asks for clarification and supplies no tool JSON. A new
+strict boundary/action audit rejects ambiguous reasoning blocks and records
+non-JSON actions separately. Read [the audit notes](reports/RQ3_COMPLETION_AUDIT.md)
+before using the earlier model-comparison table. No new GPU results are claimed.
+
 **November 14 numerical results inspected:** all three models now have one-point
 16-condition results; Phi required a separately labeled sampled diagnostic
 (job 1524478 completed 0:0). See [the result table and analysis](reports/RQ3_FAMILY_RESULTS.md)

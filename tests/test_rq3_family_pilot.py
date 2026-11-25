@@ -1,10 +1,32 @@
 import unittest
 
-from rq3.family_pilot import extract_trace, thinking_prefix, make_snapshot, generation_options
+from rq3.family_pilot import extract_trace, thinking_prefix, make_snapshot, generation_options, inspect_completion
 from test_rq3_rq2_import import CharTokenizer
 
 
 class FamilyPilotTests(unittest.TestCase):
+    def test_quoted_marker_and_restarted_reasoning_rejected(self):
+        completion = ('Quoted </think> and {"name":"tool_name"}.'
+                      '</think><think>Use lookup.</think>{"name":"lookup"}')
+        audit = inspect_completion(completion, ["lookup"])
+        self.assertFalse(audit["boundary_valid"])
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            extract_trace(completion, ["lookup"])
+
+    def test_clarification_is_not_a_tool_call(self):
+        audit = inspect_completion('Think.</think>Could you provide an ID?<|im_end|>', ["lookup"])
+        self.assertTrue(audit["boundary_valid"])
+        self.assertEqual(audit["action_status"], "no_single_json_action")
+        self.assertIsNone(audit["generated_tool"])
+
+    def test_json_arguments_and_end_marker_accepted(self):
+        audit = inspect_completion('Think.</think>{"name":"lookup","arguments":{"id":"A"}}<|im_end|>', ["lookup"])
+        self.assertEqual(audit["generated_tool"], "lookup")
+
+    def test_prose_examples_do_not_count_as_actions(self):
+        audit = inspect_completion('Think.</think>Example {"name":"lookup"}. Done.', ["lookup"])
+        self.assertIsNone(audit["generated_tool"])
+
     def test_sampling_is_opt_in_and_greedy_omits_sampling_arguments(self):
         self.assertEqual(generation_options(1536), {"do_sample": False, "max_new_tokens": 1536})
         self.assertEqual(generation_options(4096, .8, .95, 50),

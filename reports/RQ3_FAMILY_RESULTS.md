@@ -1,5 +1,13 @@
 # RQ3: three-model pilot results
 
+**Later completion inspection supersedes the Qwen3.6 interpretation below:**
+its output contains multiple reasoning boundaries and quoted instructions. The
+old first-marker trace extraction is ambiguous, so its compression scores require
+a clean rerun before substantive interpretation. Phi produced clarification
+prose rather than a tool JSON action. See [completion audit](RQ3_COMPLETION_AUDIT.md).
+The table is retained as the historical diagnostic output, not validated
+cross-model evidence.
+
 Evidence inspected November 14, 2026 (Arizona): Punarva's pasted Sol scheduler
 logs and three summary CSVs. One airline decision point, `t1_a0`, per model.
 These are new native traces with the shared task-payload protocol; historical

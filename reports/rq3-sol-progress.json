@@ -199,7 +199,7 @@
       "matched_greedy_comparison": false
     }
   ],
-  "local_offline_tests_passed": 50,
+  "local_offline_tests_passed": 54,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -221,7 +221,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "All three one-point numerical summaries inspected and plotted; inspect Qwen3.6/Phi missing final-action parses before expanding matched-policy replication.",
+  "work_checkpoint": "Supplied completion excerpts inspected: Qwen3.6 reasoning boundary ambiguous; clean rerun required. Phi returned clarification prose, not tool JSON. Strict parser and read-only audit prepared; not yet run on Sol.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -255,7 +255,7 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "2026-11-14; python -m unittest discover -s tests; 50 passed",
+  "local_offline_tests_last_run": "python -m unittest discover -s tests; 54 passed after completion audit repair",
   "midterm_report_section": "reports/RQ3_MIDTERM.md",
   "reference_revision_diagnostic": {
     "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -269,5 +269,6 @@
   },
   "family_transformers": "5.23.0",
   "family_results_report": "reports/RQ3_FAMILY_RESULTS.md",
-  "multi_model_experiment_scope": "Three one-point pilots completed, with different Phi decoding. No full matched-policy population experiment."
+  "multi_model_experiment_scope": "Three one-point pilots completed, with different Phi decoding. No full matched-policy population experiment.",
+  "completion_audit_report": "reports/RQ3_COMPLETION_AUDIT.md"
 }
