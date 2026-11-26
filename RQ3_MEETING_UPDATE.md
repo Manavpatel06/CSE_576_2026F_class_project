@@ -2,6 +2,12 @@
 
 ## November 26: corrected five-context results
 
+- Trace inspection on t43_a1: 14B initially recognizes reservation lookup but
+  later treats multiple lookups as infeasible and chooses human transfer.
+  27B chooses a single lookup as the next step. Pinned policy allows sequential
+  tool calls. This suggests a late reasoning error, with no sentence-level
+  causal attribution claimed; scored traces sanitize tool-name mentions.
+
 - Per-point analysis: 14B's baseline error is t43_a1, human transfer instead of
   gold reservation lookup. End retention preserves that mismatch; beginning
   retention fixes it but disrupts other correct points. First-half retention

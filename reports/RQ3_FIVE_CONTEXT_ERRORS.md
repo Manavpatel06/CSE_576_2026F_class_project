@@ -49,6 +49,37 @@ inspected. The same tool-name decision can have different probabilities.
 
 ## Interpretation and next evidence
 
+### t43_a1: raw generation and pinned context inspected
+
+The supplied raw completions were compared against the frozen t43_a1 context
+and pinned policy. The user requested cancellation of a particular ATL-to-JFK
+flight, and a prior user-profile lookup returned six reservation IDs. The policy
+instructs the agent to help locate an unknown reservation using available tools,
+permits one tool call at a time, and limits human transfer to requests outside
+the scope of the agent's actions. A sequence of reservation lookups is compatible
+with a one-call-at-a-time restriction; it does not require simultaneous calls.
+
+The 14B trace initially identifies the available plan: inspect reservation
+details for the returned IDs. It later treats multiple lookups as potentially
+infeasible and returns repeatedly to asking for an ID or transferring. Its final
+JSON selects human transfer with a summary claiming it lacks the capability to
+find the reservation from the flight information. This overlooks the indirect
+lookup route it had already identified. This is a qualitative error diagnosis
+grounded in the supplied context/policy, not a formal acceptable-action annotation.
+
+The 27B trace retains the sequential lookup plan and selects reservation lookup
+for the first returned reservation ID. Its final response includes prose plus
+one JSON code block. The selected tool matches benchmark gold; tool arguments
+and resulting environment effects have not been evaluated by the scorer.
+
+This supports a hypothesis of late escalation reasoning steering the 14B
+decision: full/end-retained scoring favors transfer, whereas no-trace and
+beginning-retained scoring favor reservation lookup. It does not isolate a
+specific causal sentence. Scored traces strip tool-name mentions, whereas the
+inspected raw completions contain them. Exact retained token spans and the
+sanitized trace still need inspection before sentence-level claims. Removing
+75% of the trace can preserve an existing mistake as well as a correct choice.
+
 These observed switches support keeping original-tool preservation and gold
 correctness as separate measures. They do not by themselves identify which
 policy sentence or token caused a switch. Inspect t43_a1's original context and

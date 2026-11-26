@@ -281,7 +281,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Per-point deterministic tool extraction inspected (60 rows): 14B baseline mismatch t43_a1 human transfer vs gold reservation lookup; end retention preserves it; beginning fixes it but disrupts other points. Random seed details/context analysis pending.",
+  "work_checkpoint": "Inspected raw t43_a1 completions plus pinned context/policy: 14B initially finds lookup route, later rejects multiple lookups and escalates; 27B retains sequential lookup. Consistent with preserved late error; exact sanitized retained spans and random-seed rows still pending.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",

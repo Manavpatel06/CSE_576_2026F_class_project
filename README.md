@@ -8,6 +8,11 @@ beginning retention fixes it but changes other correct choices away from gold.
 See [the point-by-point analysis](reports/RQ3_FIVE_CONTEXT_ERRORS.md). This
 explains why preserved choices and gold accuracy must be reported separately.
 
+Raw t43_a1 traces and pinned context/policy were also inspected: 14B first
+recognizes sequential reservation lookup, then reasons toward unnecessary
+escalation; 27B retains the lookup route. This is a qualitative explanation,
+not sentence-level causal localization. Sanitized retained spans remain to check.
+
 **Latest five-context results:** array 2367397 completed all five contexts and
 80 conditions each for Qwen3-14B and Qwen3.6-27B. Phi hit the cap on all five
 and has no compression scores. For 14B, keeping the last quarter preserved all
