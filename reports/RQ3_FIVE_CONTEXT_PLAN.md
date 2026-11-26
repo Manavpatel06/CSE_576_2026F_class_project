@@ -1,6 +1,9 @@
 # RQ3 user-v2: five-context expansion
 
-Status: prepared, not submitted. This follows the inspected corrected one-point
+Status: executed as array 2367397; both Qwen models scored all five contexts,
+Phi had no eligible traces. See [inspected results](RQ3_FIVE_CONTEXT_RESULTS.md).
+The following records the original predeclared design, not an instruction to
+resubmit the completed run. This follows the inspected corrected one-point
 pilot (2364191) and successful CPU action audit. Qwen14 returns plain tool JSON;
 Qwen27 returns one valid JSON code block preceded by prose. Both choose
 `get_user_details`. Phi has no complete reasoning trace at the shared greedy cap.

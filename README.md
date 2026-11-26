@@ -2,6 +2,14 @@
 
 ## Punarva's RQ3: trace compression
 
+**Latest five-context results:** array 2367397 completed all five contexts and
+80 conditions each for Qwen3-14B and Qwen3.6-27B. Phi hit the cap on all five
+and has no compression scores. For 14B, keeping the last quarter preserved all
+original top tools versus 20% for the first quarter; original gold accuracy was
+80%, so preservation includes one incorrect choice. Qwen27 kept the gold tool
+first in every condition. See [results and limitations](reports/RQ3_FIVE_CONTEXT_RESULTS.md)
+and [updated chart](reports/rq3_v2_five.png). No general safe ratio is established.
+
 **Next prepared experiment:** [five-context user-v2 expansion](reports/RQ3_FIVE_CONTEXT_PLAN.md)
 on five fixed tasks with all three models, unchanged shared greedy/4096 settings.
 The corrected two-Qwen action audit passed; Qwen27's extra prose is flagged.

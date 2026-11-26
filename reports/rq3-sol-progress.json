@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-24",
+  "as_of_local_date": "2026-11-26",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -224,6 +224,39 @@
       "elapsed": "00:02:56",
       "numeric_results_inspected": false,
       "condition_rows": 0
+    },
+    {
+      "id": "2367397_0",
+      "purpose": "five-context user-v2 replication",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:18:55",
+      "attempted_snapshots": 5,
+      "eligible_snapshots": 5,
+      "condition_rows": 80,
+      "numeric_results_inspected": true
+    },
+    {
+      "id": "2367397_1",
+      "purpose": "five-context user-v2 replication",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:57:16",
+      "attempted_snapshots": 5,
+      "eligible_snapshots": 5,
+      "condition_rows": 80,
+      "numeric_results_inspected": true
+    },
+    {
+      "id": "2367397_2",
+      "purpose": "five-context user-v2 replication",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:10:33",
+      "attempted_snapshots": 5,
+      "eligible_snapshots": 0,
+      "condition_rows": 0,
+      "numeric_results_inspected": false
     }
   ],
   "local_offline_tests_passed": 58,
@@ -248,7 +281,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Sol CPU audit confirmed Qwen14 valid JSON-only action and Qwen27 single valid fenced JSON with prose; both get_user_details. Five-context user-v2 three-model expansion prepared, not submitted.",
+  "work_checkpoint": "Five-context summaries inspected: Qwen14 and Qwen27 each 5 eligible/80 scored rows; Phi 0 eligible/5 cap failures. Qwen14 end-quarter preserves 5/5 original choices (4/5 gold); first-quarter preserves 1/5. Qwen27 gold top throughout. Collect per-point results before broader conclusions.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -309,7 +342,7 @@
   },
   "corrected_results_report": "reports/RQ3_USER_V2_RESULTS.md",
   "five_context_expansion": {
-    "status": "prepared_not_submitted",
+    "status": "completed_two_models_scored_phi_zero_eligible",
     "point_ids": [
       "t1_a0",
       "t32_a0",
@@ -324,6 +357,8 @@
       "qwen27",
       "phi14"
     ],
-    "shared_generation": "greedy; seed 0; cap 4096"
+    "shared_generation": "greedy; seed 0; cap 4096",
+    "job_array": "2367397",
+    "results_report": "reports/RQ3_FIVE_CONTEXT_RESULTS.md"
   }
 }

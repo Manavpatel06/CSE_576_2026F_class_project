@@ -1,5 +1,27 @@
 # Punarva: RQ3 meeting update
 
+## November 26: corrected five-context results
+
+- Completed the same five airline decision contexts with Qwen3-14B and
+  Qwen3.6-27B, 80 scored conditions each, using model-native traces and matched
+  greedy/4096 generation settings. Phi completed 0/5 traces before the cap;
+  there are no Phi compression scores for this cohort.
+- Fixed a cross-family prompt issue: Phi's native template replaced supplied
+  system content. The corrected protocol puts shared policy/instructions in
+  user content and verifies they survive rendering.
+- Qwen3-14B: retaining the last quarter preserved the original top tool on all
+  five points, versus one of five for the first quarter. Mean P(gold) was
+  77.62% versus 41.51%. Baseline gold-tool accuracy was 80%, so preserving the
+  original decision can also preserve an error.
+- Qwen3.6: gold tool remained top-ranked in every scored condition. Mean
+  P(gold) rose from 88.47% with the full trace to 95.09% without it.
+- Small convenience cohort, five tasks but only two gold tool types. Results
+  are tool-name scores, not argument accuracy or full-task success. Five random
+  deletion seeds per point are intervention replicates, not extra tasks.
+- Next: per-point/seed error analysis, then broader context coverage and
+  summarization/TokenSkip baselines. See reports/RQ3_FIVE_CONTEXT_RESULTS.md
+  and reports/rq3_v2_five.png for the current tables and chart.
+
 ## November 14 update (supersedes earlier pending pilot status)
 
 - Fresh own-trace pilots completed for Qwen3-14B and Qwen3.6-27B: one common
