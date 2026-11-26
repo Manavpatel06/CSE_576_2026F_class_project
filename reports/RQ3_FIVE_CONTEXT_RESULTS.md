@@ -89,6 +89,12 @@ not been run in this cohort.
 
 ## Next evidence
 
+[Per-point deterministic error analysis](RQ3_FIVE_CONTEXT_ERRORS.md) now identifies
+the 14B baseline mismatch on t43_a1 (human transfer versus gold reservation
+lookup). Beginning retention fixes it while disrupting other points; end
+retention preserves it. All five Qwen27 deterministic choices match gold.
+Individual random-seed rows and exact probabilities still need inspection.
+
 Collect per-point and seed-level result JSONL, snapshot metadata and generation
 audits without loading models. Identify the 14B baseline error and which edited
 conditions switch tools, then choose a broader cohort before new GPU execution.

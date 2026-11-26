@@ -2,6 +2,12 @@
 
 ## November 26: corrected five-context results
 
+- Per-point analysis: 14B's baseline error is t43_a1, human transfer instead of
+  gold reservation lookup. End retention preserves that mismatch; beginning
+  retention fixes it but disrupts other correct points. First-half retention
+  has the same 80% gold accuracy as full trace but makes an error on a different
+  point. All five Qwen27 deterministic choices remain gold-matching.
+
 - Completed the same five airline decision contexts with Qwen3-14B and
   Qwen3.6-27B, 80 scored conditions each, using model-native traces and matched
   greedy/4096 generation settings. Phi completed 0/5 traces before the cap;

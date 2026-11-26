@@ -2,6 +2,12 @@
 
 ## Punarva's RQ3: trace compression
 
+**Per-point error analysis:** 14B's t43_a1 full trace selects human transfer
+instead of the gold reservation lookup. End retention preserves this mismatch;
+beginning retention fixes it but changes other correct choices away from gold.
+See [the point-by-point analysis](reports/RQ3_FIVE_CONTEXT_ERRORS.md). This
+explains why preserved choices and gold accuracy must be reported separately.
+
 **Latest five-context results:** array 2367397 completed all five contexts and
 80 conditions each for Qwen3-14B and Qwen3.6-27B. Phi hit the cap on all five
 and has no compression scores. For 14B, keeping the last quarter preserved all

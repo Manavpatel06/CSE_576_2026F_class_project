@@ -281,7 +281,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Five-context summaries inspected: Qwen14 and Qwen27 each 5 eligible/80 scored rows; Phi 0 eligible/5 cap failures. Qwen14 end-quarter preserves 5/5 original choices (4/5 gold); first-quarter preserves 1/5. Qwen27 gold top throughout. Collect per-point results before broader conclusions.",
+  "work_checkpoint": "Per-point deterministic tool extraction inspected (60 rows): 14B baseline mismatch t43_a1 human transfer vs gold reservation lookup; end retention preserves it; beginning fixes it but disrupts other points. Random seed details/context analysis pending.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -359,6 +359,7 @@
     ],
     "shared_generation": "greedy; seed 0; cap 4096",
     "job_array": "2367397",
-    "results_report": "reports/RQ3_FIVE_CONTEXT_RESULTS.md"
+    "results_report": "reports/RQ3_FIVE_CONTEXT_RESULTS.md",
+    "per_point_report": "reports/RQ3_FIVE_CONTEXT_ERRORS.md"
   }
 }
