@@ -103,15 +103,15 @@ This supports a hypothesis of late escalation reasoning steering the 14B
 decision: full/end-retained scoring favors transfer, whereas no-trace and
 beginning-retained scoring favor reservation lookup. It does not isolate a
 specific causal sentence. Scored traces strip tool-name mentions, whereas the
-inspected raw completions contain them. Exact retained token spans and the
-sanitized trace still need inspection before sentence-level claims. Removing
+raw completions contain them. The exact sanitized quarters were subsequently
+inspected as documented above; sentence-level interventions remain unperformed. Removing
 75% of the trace can preserve an existing mistake as well as a correct choice.
 
 These observed switches support keeping original-tool preservation and gold
 correctness as separate measures. They do not by themselves identify which
-policy sentence or token caused a switch. Inspect t43_a1's original context and
-trace before making a causal-content claim or adjudicating human transfer as
-policy-invalid. Gold mismatches here remain benchmark-label comparisons,
+policy sentence or token caused a switch. The t43_a1 context and traces have
+now been inspected, supporting the qualitative diagnosis above without causal
+localization or formal acceptable-action annotation. Gold mismatches remain benchmark-label comparisons,
 not reviewed acceptable-action labels. Inspect t32_a0 and the two cancellation
 switches next, including exact retained tokens and random seed results.
 
