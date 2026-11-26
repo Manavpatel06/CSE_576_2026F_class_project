@@ -49,6 +49,33 @@ inspected. The same tool-name decision can have different probabilities.
 
 ## Interpretation and next evidence
 
+### Exact sanitized quarter spans inspected
+
+Punarva decoded the saved Qwen14 t43_a1 trace IDs with the pinned tokenizer,
+using the experiment's `compress` function at ratio 0.25. Both first and last
+quarters contain exactly 432 tokens. These are the retained token spans, not
+character-based approximations of the raw completion.
+
+The first quarter retains the returned reservation IDs and the route of
+inspecting their details, although it also starts to question efficiency. It
+ends mid-sentence. Its scored top tool is the gold reservation lookup. The last
+quarter begins mid-sentence, repeatedly argues that the agent cannot proceed
+without the reservation ID, and concludes that human transfer is needed. Its
+scored top tool is human transfer, matching the full trace's non-gold choice.
+
+Literal function names in both spans appear as `[TOOL]`. Descriptive phrases
+such as transfer to a human agent remain intact. Therefore the sanitizer removes
+literal tool-name strings, not all semantic action cues or answer-like content.
+The decision difference cannot be explained by different retained-token counts
+in this first-versus-last-quarter comparison. It still does not isolate an
+individual sentence, eliminate all boundary/coherence effects, or establish
+faithfulness of the model's internal computation. No-trace versus trace
+comparisons additionally change total prompt length and suffix position.
+
+This is a concrete case where retaining 25% of a trace preserves the original
+decision but preserves an existing error. A correctness-aware compression
+evaluation must report the gold match alongside original-tool preservation.
+
 ### t43_a1: raw generation and pinned context inspected
 
 The supplied raw completions were compared against the frozen t43_a1 context

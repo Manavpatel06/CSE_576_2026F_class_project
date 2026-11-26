@@ -11,7 +11,10 @@ explains why preserved choices and gold accuracy must be reported separately.
 Raw t43_a1 traces and pinned context/policy were also inspected: 14B first
 recognizes sequential reservation lookup, then reasons toward unnecessary
 escalation; 27B retains the lookup route. This is a qualitative explanation,
-not sentence-level causal localization. Sanitized retained spans remain to check.
+not sentence-level causal localization. Exact sanitized quarters have now been
+checked: 432 tokens each; the beginning retains the lookup route and the end
+retains repeated escalation reasoning. Literal tool names are masked, while
+semantic action cues remain.
 
 **Latest five-context results:** array 2367397 completed all five contexts and
 80 conditions each for Qwen3-14B and Qwen3.6-27B. Phi hit the cap on all five

@@ -2,6 +2,12 @@
 
 ## November 26: corrected five-context results
 
+- Exact t43_a1 sanitized quarters checked: both retain 432 tokens. The beginning
+  retains the reservation-lookup route; the end repeatedly argues for human
+  transfer. Their scored choices differ despite matched retained length and
+  masked literal tool names. Semantic action cues remain; no single-sentence
+  causal attribution is claimed.
+
 - Trace inspection on t43_a1: 14B initially recognizes reservation lookup but
   later treats multiple lookups as infeasible and chooses human transfer.
   27B chooses a single lookup as the next step. Pinned policy allows sequential

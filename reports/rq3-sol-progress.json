@@ -281,7 +281,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Inspected raw t43_a1 completions plus pinned context/policy: 14B initially finds lookup route, later rejects multiple lookups and escalates; 27B retains sequential lookup. Consistent with preserved late error; exact sanitized retained spans and random-seed rows still pending.",
+  "work_checkpoint": "Exact Qwen14 t43_a1 sanitized quarters inspected: 432 tokens each. Beginning retains lookup route and scores gold lookup; end retains repeated escalation and scores human transfer. Literal tool names masked, semantic cues remain. Case analysis complete; random-seed detail and broader compression baselines pending.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -360,6 +360,13 @@
     "shared_generation": "greedy; seed 0; cap 4096",
     "job_array": "2367397",
     "results_report": "reports/RQ3_FIVE_CONTEXT_RESULTS.md",
-    "per_point_report": "reports/RQ3_FIVE_CONTEXT_ERRORS.md"
+    "per_point_report": "reports/RQ3_FIVE_CONTEXT_ERRORS.md",
+    "t43_quarter_span_audit": {
+      "first_tokens": 432,
+      "end_tokens": 432,
+      "literal_tool_names_masked": true,
+      "semantic_action_cues_present": true,
+      "evidence": "User-supplied pinned-tokenizer decode of saved trace IDs using rq3.core.compress"
+    }
   }
 }
