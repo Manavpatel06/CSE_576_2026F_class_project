@@ -272,9 +272,13 @@ BASE_MODEL = "Qwen/Qwen3-14B"
 MODEL_PRESETS = {
     "Qwen/Qwen3-14B": {"tag": "qwen3_14b", "label": "Qwen3-14B",
                        "sampling": QWEN_SAMPLING, "max_think_tokens": 1536},
+    # Revisions pinned to the ones Punarva's RQ3 multi-model pilot used, so RQ3 and RQ4
+    # run on the same checkpoints.
     "Qwen/Qwen3.6-27B": {"tag": "qwen3.6_27b", "label": "Qwen3.6-27B",
+                         "revision": "8f33b98937c6031bb49e713dee3e8e185aafd26f",
                          "sampling": QWEN_SAMPLING, "max_think_tokens": 1536},
     "microsoft/Phi-4-reasoning": {"tag": "phi4_reasoning", "label": "Phi-4-reasoning (14B)",
+                                  "revision": "1de18ec97600877ce63dbf60c73b998da99f0195",
                                   "sampling": {"temperature": 0.8, "top_p": 0.95, "top_k": 50},
                                   "max_think_tokens": 4096},
 }
@@ -308,7 +312,8 @@ def load_model(name: str, dtype: str = "bfloat16"):
     import transformers
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(name)
+    rev = preset(name).get("revision")
+    tok = AutoTokenizer.from_pretrained(name, revision=rev)
     dt = getattr(torch, dtype)
     errors = []
     for cls_name in ("AutoModelForCausalLM", "AutoModelForImageTextToText", "AutoModelForMultimodalLM"):
@@ -317,7 +322,7 @@ def load_model(name: str, dtype: str = "bfloat16"):
             continue
         for dkw in ({"dtype": dt}, {"torch_dtype": dt}):
             try:
-                model = cls.from_pretrained(name, device_map="auto", **dkw)
+                model = cls.from_pretrained(name, revision=rev, device_map="auto", **dkw)
             except TypeError as e:  # older transformers only knows torch_dtype
                 errors.append(f"{cls_name}: {e}")
                 continue
@@ -325,7 +330,8 @@ def load_model(name: str, dtype: str = "bfloat16"):
                 errors.append(f"{cls_name}: {e}")
                 break
             model.eval()
-            print(f"loaded {name} with {cls_name} ({dtype}), transformers {transformers.__version__}")
+            print(f"loaded {name}@{rev or 'default'} with {cls_name} ({dtype}), "
+                  f"transformers {transformers.__version__}, torch {torch.__version__}")
             return tok, model
     raise RuntimeError(f"could not load {name}:\n" + "\n".join(errors))
 

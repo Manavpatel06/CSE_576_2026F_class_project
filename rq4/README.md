@@ -114,8 +114,25 @@ New files:
 - `make_example.py` – worked example of one decision point across models → `results/models/example_<id>.md`
 - `run_rq4_models.sbatch` – own reasoning → scoring → summary → comparison, for one model
 
+- `download_models.py` / `download_models.sbatch` – downloads the pinned checkpoints (CPU job) and checks each chat format
+
+Checkpoints are pinned to the revisions used in the RQ3 multi-model pilot
+(`punarva/rq3-trace-compression`, RQ3_FAMILY_PILOT.md): Qwen3.6-27B
+`8f33b98937c6031bb49e713dee3e8e185aafd26f`, Phi-4-reasoning
+`1de18ec97600877ce63dbf60c73b998da99f0195`. The environment matches that pilot too
+(torch 2.14.1, transformers 5.x).
+
 ```bash
+# once: environment (keeps the October rq4 env untouched)
+module load mamba/latest
+mamba create -y -n rq4m --clone rq4 && source activate rq4m
+pip install "torch==2.14.1" "transformers>=5.23,<6" "accelerate>=1.6,<2"
+
+# once: download + format check (CPU job, ~85 GB into /scratch/$USER/hf_cache)
 mkdir -p rq4/logs
+sbatch rq4/download_models.sbatch          # log must end with ALL FORMATS OK
+
+# one GPU job per model (resubmit the same line if it hits the 2-hour limit)
 sbatch --export=ALL,MODEL=Qwen/Qwen3.6-27B rq4/run_rq4_models.sbatch
 sbatch --export=ALL,MODEL=microsoft/Phi-4-reasoning rq4/run_rq4_models.sbatch
 ```

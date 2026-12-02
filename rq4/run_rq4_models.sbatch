@@ -11,7 +11,7 @@
 #SBATCH -A class_cse57669240fall2026
 #SBATCH -G a100:1
 #SBATCH -c 8
-#SBATCH --mem=64G
+#SBATCH --mem=96G
 #SBATCH -t 0-2
 #SBATCH -o rq4/logs/rq4m.%j.out
 #SBATCH -e rq4/logs/rq4m.%j.err

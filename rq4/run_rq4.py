@@ -171,6 +171,7 @@ def main():
         snap_rel = str(snap_path)
     info = {"model": args.model, "label": preset(args.model)["label"], "snapshots": snap_rel,
             "chat_format": fmt.describe(), "scorer_mode": scorer.mode,
+            "revision": preset(args.model).get("revision"),
             "sampling": preset(args.model)["sampling"], "dtype": args.dtype}
     (out / "run_info.json").write_text(json.dumps(info, indent=2))
     ex_path = out / "rq4_examples.md"

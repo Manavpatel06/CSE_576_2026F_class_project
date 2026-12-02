@@ -14,7 +14,7 @@ import json
 
 from common import (
     CONDITIONS, REPLAY_PATH, SNAPSHOTS_PATH, chat_format, check_template, load_replay, make_helper,
-    tool_names, with_helper,
+    preset, tool_names, with_helper,
 )
 
 
@@ -28,7 +28,7 @@ def main():
 
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(args.model)
+    tok = AutoTokenizer.from_pretrained(args.model, revision=preset(args.model).get("revision"))
     replay = load_replay(REPLAY_PATH)
     snaps = [json.loads(x) for x in open(SNAPSHOTS_PATH) if x.strip()]
     s = next(x for x in snaps if x["id"] == args.snapshot) if args.snapshot else snaps[0]
