@@ -77,13 +77,59 @@ python run_rq4.py --verify
 python analyze.py
 ```
 
+## Other models (Qwen3.6-27B, Phi-4-reasoning)
+
+Mentor's request (Nov): repeat RQ4 on a larger, newer Qwen and on a ~14B model from
+another family. Every model is scored on **the same 30 decision points**: the
+conversations come from `data/snapshots.jsonl` (built once with Qwen3-14B); each
+model writes **its own reasoning** at each point, and B is that model's own favourite
+wrong tool. Helper blocks are identical across models.
+
+| Model | Tool-call format read at | Reasoning sampling | Max reasoning tokens |
+|---|---|---|---|
+| Qwen3-14B (original run) | `<tool_call>\n{"name": "` + name + `"` | T 0.6, top-p 0.95, top-k 20 | 1536 |
+| Qwen3.6-27B | `<tool_call>\n<function=` + name + `>` | T 0.6, top-p 0.95, top-k 20 | 1536 |
+| Phi-4-reasoning (14B) | `<tool_call>\n{"name": "` + name + `"` (template has no tool support, so tools and format go in the prompt text) | T 0.8, top-p 0.95, top-k 50 (model card; greedy loops) | 4096 |
+
+How the code handles different models (`common.py`):
+
+- `ChatFormat` renders small probe conversations with the model's own chat template to
+  find its tool-call syntax, whether it keeps a system message (Phi-4-reasoning's
+  template drops it, so the policy goes into the first user turn), and whether the
+  generation prompt already opens `<think>` (Qwen3.6). For Qwen3-14B the prompts are
+  byte-identical to the original run.
+- `load_model` falls back to the multimodal loaders for Qwen3.6, which ships as an
+  image-text-to-text model; only text is used.
+- `ToolScorer` closes each candidate name with the model's own delimiter, asks for only
+  the logits it needs, and `--scorer auto` checks the cached scorer against full
+  forward passes on the first point (falls back to full passes if they disagree).
+- Both GPU steps write results as they go and skip finished points, so a job that hits
+  the 2-hour limit can simply be resubmitted.
+
+New files:
+
+- `own_reasoning.py` – the model writes its own reasoning at each decision point → `data/snapshots_<tag>.jsonl`
+- `show_prompt.py` – prints the detected format and the exact end of the scored prompt (tokenizer only; run it before the GPU job)
+- `compare_models.py` – tables and a chart across models → `results/models/compare_models.{md,png}`
+- `make_example.py` – worked example of one decision point across models → `results/models/example_<id>.md`
+- `run_rq4_models.sbatch` – own reasoning → scoring → summary → comparison, for one model
+
+```bash
+mkdir -p rq4/logs
+sbatch --export=ALL,MODEL=Qwen/Qwen3.6-27B rq4/run_rq4_models.sbatch
+sbatch --export=ALL,MODEL=microsoft/Phi-4-reasoning rq4/run_rq4_models.sbatch
+```
+
 ## Outputs
 
 - `data/airline_replay.json` – tools, policy sections, tasks with replayed tool outputs
 - `data/snapshots.jsonl` – decision points with context, raw and stripped reasoning (reusable by RQ1–RQ3)
-- `results/rq4_scores.csv`, `results/rq4_dists.jsonl` – per-condition scores and full distributions
+- `data/snapshots_<tag>.jsonl` – the same points with another model's own reasoning
+- `results/rq4_scores.csv`, `results/rq4_dists.jsonl` – per-condition scores and full distributions (Qwen3-14B)
 - `results/rq4_summary.md`, `results/rq4_conditions.png`, `results/rq4_conflict.png` – tables and figures for the report
 - `results/rq4_examples.md` – the exact helper and reasoning blocks for two snapshots
+- `results/<tag>/` – the same files for each other model, plus `run_info.json` (format, scorer mode, settings)
+- `results/models/` – cross-model comparison and worked examples
 
 ## Limitations to state in the report
 
@@ -95,4 +141,7 @@ python analyze.py
   ("last word" effect, arXiv:2605.10799); the two conflict directions are run to
   expose it, not remove it.
 - Tool name only, 14-way normalized; arguments are not scored yet.
-- Small n (default 30 snapshots), one model.
+- Small n (default 30 snapshots).
+- Across models the contexts were built with Qwen3-14B (its opening message), and
+  Phi-4-reasoning uses its own recommended sampling and a longer budget, so
+  cross-model differences mix model and decoding settings.

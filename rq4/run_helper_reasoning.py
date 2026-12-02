@@ -25,17 +25,17 @@ import time
 
 from common import (
     FOLLOWUP_CONDITIONS, FOLLOWUP_SNAPSHOTS_PATH, REPLAY_PATH, RESULTS_DIR, SNAPSHOTS_PATH,
-    ToolScorer, assistant_prefix, count_tokens, generate, kl, load_model, load_replay,
-    make_helper, render, strip_reasoning, tool_names, with_helper,
+    ToolScorer, assistant_prefix, chat_format, clean_think, count_tokens, generate, kl, load_model,
+    load_replay, make_helper, render, strip_reasoning, tool_names, with_helper,
 )
 
 
 def think(model, tok, system, msgs, tools, names, gt_args, max_tokens, seed):
-    prompt = render(tok, system, msgs, tools, thinking=True) + "<think>\n"
+    prompt = render(tok, system, msgs, tools, thinking=True) + chat_format(tok).think_open
     gen = generate(model, tok, prompt, max_tokens, sample=True, seed=seed,
                    stop=["</think>", "<|im_end|>"])
-    raw = gen.split("</think>")[0].replace("<|im_end|>", "").strip()
-    return strip_reasoning(raw, names, gt_args), raw, "</think>" not in gen
+    raw, truncated = clean_think(gen, tok)
+    return strip_reasoning(raw, names, gt_args), raw, truncated
 
 
 def main():
@@ -91,7 +91,8 @@ def main():
             print(f"[gen {i}/{len(snaps)}] {s['id']} A={A} B={B} ({time.time() - t0:.0f}s)")
 
     # 2) score
-    scorer = ToolScorer(model, tok, names)
+    fmt = chat_format(tok)
+    scorer = ToolScorer(model, tok, names, fmt)
     rows = []
     for i, s in enumerate(snaps, 1):
         t0 = time.time()
@@ -101,7 +102,7 @@ def main():
 
         def score(helper, thought):
             base = render(tok, s["system"], with_helper(msgs, helper), replay["tools"], thinking=True)
-            return scorer.score(assistant_prefix(base, thought))
+            return scorer.score(assistant_prefix(base, thought, fmt))
 
         ctx = score(None, "")
         for cname, hkey, rkey, _ in FOLLOWUP_CONDITIONS:

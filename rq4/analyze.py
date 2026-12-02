@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from common import (  # noqa: E402
-    CONDITIONS, FOLLOWUP_CONDITIONS, REPLAY_PATH, RESULTS_DIR, SNAPSHOTS_PATH,
+    CONDITIONS, FOLLOWUP_CONDITIONS, REPLAY_PATH, RESULTS_DIR, SNAPSHOTS_PATH, model_paths, preset,
 )
 
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -228,19 +228,25 @@ def plot_conflict(co, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default=str(RESULTS_DIR))
-    ap.add_argument("--snapshots", default=str(SNAPSHOTS_PATH))
+    ap.add_argument("--model", default=None, help="use this model's results folder and snapshots file")
+    ap.add_argument("--results", default=None)
+    ap.add_argument("--snapshots", default=None)
     ap.add_argument("--replay", default=str(REPLAY_PATH))
     args = ap.parse_args()
-    res = Path(args.results)
+    snap_default, res_default = model_paths(args.model) if args.model else (SNAPSHOTS_PATH, RESULTS_DIR)
+    res = Path(args.results or res_default)
+    args.snapshots = args.snapshots or str(snap_default)
     df = pd.read_csv(res / "rq4_scores.csv")
+    label = preset(args.model)["label"] if args.model else "Qwen3-14B"
+    if (res / "run_info.json").exists():
+        label = json.loads((res / "run_info.json").read_text()).get("label", label)
 
     ct, pt, co = condition_table(df), paired_table(df), conflict_outcomes(df)
     eb = error_breakdown(df, args.snapshots, args.replay)
     snaps = df.snapshot.nunique()
     own = df[df.condition == "ctx+R"].own_reasoning_correct.mean()
     lines = [
-        "# RQ4 results: own reasoning vs. injected helper context",
+        f"# RQ4 results ({label}): own reasoning vs. injected helper context",
         "",
         f"Snapshots: {snaps} (tasks: {df.task_id.nunique()}). "
         f"Own reasoning picks the ground-truth tool at {own:.0%} of snapshots. "
@@ -276,7 +282,8 @@ def main():
         sub = df[df.snapshot.isin(ids)]
         lines += [f"## Subset: {name} (n={len(ids)})", "", fmt(condition_table(sub)), ""]
     (res / "rq4_summary.md").write_text("\n".join(lines))
-    plot_conditions(ct, res / "rq4_conditions.png")
+    plot_conditions(ct, res / "rq4_conditions.png",
+                    title=f"{label}: probability of the correct next tool by condition")
     plot_conflict(co, res / "rq4_conflict.png")
     print(f"Wrote {res / 'rq4_summary.md'}, rq4_conditions.png, rq4_conflict.png")
 

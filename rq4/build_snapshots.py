@@ -19,8 +19,8 @@ import json
 import time
 
 from common import (
-    REPLAY_PATH, SNAPSHOTS_PATH, build_context, check_template, generate, load_model,
-    load_replay, opening_prompt, render, select_points, strip_reasoning, system_prompt,
+    REPLAY_PATH, SNAPSHOTS_PATH, build_context, chat_format, check_template, clean_think, generate,
+    load_model, load_replay, opening_prompt, select_points, strip_reasoning, system_prompt,
     template_opening, tool_names,
 )
 
@@ -58,8 +58,9 @@ def main():
         return
 
     tok, model = load_model(args.model, args.dtype)
+    fmt = chat_format(tok)
     for p in check_template(tok):
-        print("WARNING chat template:", p)
+        print("NOTE chat template:", p)
 
     openings = {}
     with open(args.out, "a") as fout:
@@ -68,9 +69,9 @@ def main():
             task = tasks[tid]
             if tid not in openings:
                 if args.opening == "model":
-                    prompt = render(tok, "You are a helpful assistant.",
-                                    [{"role": "user", "content": opening_prompt(task)}],
-                                    tools=None, thinking=False)
+                    prompt = fmt.render("You are a helpful assistant.",
+                                        [{"role": "user", "content": opening_prompt(task)}],
+                                        tools=None, thinking=False)
                     text = generate(model, tok, prompt, 120, sample=False, seed=args.seed,
                                     stop=["<|im_end|>"]).replace("<|im_end|>", "").strip().strip('"')
                     openings[tid] = text or template_opening(task)
@@ -79,11 +80,10 @@ def main():
             action = task["actions"][k]
             msgs = build_context(task, k, openings[tid])
 
-            prompt = render(tok, system, msgs, replay["tools"], thinking=True) + "<think>\n"
+            prompt = fmt.render(system, msgs, replay["tools"], thinking=True) + fmt.think_open
             gen = generate(model, tok, prompt, args.max_think_tokens, sample=True,
                            seed=args.seed + n, stop=["</think>", "<|im_end|>"])
-            truncated = "</think>" not in gen
-            raw = gen.split("</think>")[0].replace("<|im_end|>", "").strip()
+            raw, truncated = clean_think(gen, tok)
             rec = {
                 "id": f"t{tid}_a{k}",
                 "task_id": tid,

@@ -2,9 +2,16 @@
 
 Decision point: the conversation frozen right before a ground-truth tool call A.
 We prefill the assistant turn with a (possibly edited) <think> block and the
-opening of Qwen3's tool-call syntax, then read P(tool name) for every airline
-tool. Probabilities are normalized over the 14 tools (tool name only, as agreed
-with the mentor).
+opening of the model's own tool-call syntax, then read P(tool name) for every
+airline tool. Probabilities are normalized over the 14 tools (tool name only, as
+agreed with the mentor).
+
+Model-agnostic since the multi-model run: ChatFormat reads each model's chat
+template to find how it writes tool calls (Qwen3: <tool_call>{"name": "...",
+Qwen3.6: <tool_call><function=...>), whether it keeps a system message, and
+whether its generation prompt already opens <think>. Models whose template has no
+tool support (Phi-4-reasoning) get the tool list and Qwen3's JSON tool-call format
+in plain text.
 """
 
 import copy
@@ -255,68 +262,260 @@ def with_helper(messages: list, helper) -> list:
     return msgs
 
 
-# ------------------------------------------------------- model side
+# ------------------------------------------------------- models
+# Sampling for the model's own reasoning. The Qwen models use the settings the team
+# agreed on (Qwen's thinking-mode recommendation). Phi-4-reasoning uses its model
+# card's settings and a longer budget: with greedy decoding or Qwen's settings it
+# tends to loop until the token cap (seen in the RQ3 pilot).
+QWEN_SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20}
+BASE_MODEL = "Qwen/Qwen3-14B"
+MODEL_PRESETS = {
+    "Qwen/Qwen3-14B": {"tag": "qwen3_14b", "label": "Qwen3-14B",
+                       "sampling": QWEN_SAMPLING, "max_think_tokens": 1536},
+    "Qwen/Qwen3.6-27B": {"tag": "qwen3.6_27b", "label": "Qwen3.6-27B",
+                         "sampling": QWEN_SAMPLING, "max_think_tokens": 1536},
+    "microsoft/Phi-4-reasoning": {"tag": "phi4_reasoning", "label": "Phi-4-reasoning (14B)",
+                                  "sampling": {"temperature": 0.8, "top_p": 0.95, "top_k": 50},
+                                  "max_think_tokens": 4096},
+}
+
+
+def preset(model: str) -> dict:
+    """Settings for a model; unknown models get the Qwen settings and a tag from their name."""
+    if model in MODEL_PRESETS:
+        return copy.deepcopy(MODEL_PRESETS[model])
+    short = model.rstrip("/").split("/")[-1]
+    tag = re.sub(r"[^a-z0-9.]+", "_", short.lower()).strip("_")
+    return {"tag": tag, "label": short, "sampling": dict(QWEN_SAMPLING), "max_think_tokens": 1536}
+
+
+def model_paths(model: str):
+    """(snapshots file with this model's own reasoning, results folder).
+
+    Qwen3-14B keeps the original locations; every other model gets its own files, and
+    all of them share the same decision-point contexts from data/snapshots.jsonl.
+    """
+    if model == BASE_MODEL:
+        return SNAPSHOTS_PATH, RESULTS_DIR
+    tag = preset(model)["tag"]
+    return DATA_DIR / f"snapshots_{tag}.jsonl", RESULTS_DIR / tag
+
+
 def load_model(name: str, dtype: str = "bfloat16"):
+    """Load a text model in `dtype`. Qwen3.6 ships as an image-text-to-text model, so the
+    causal-LM loader is tried first and the multimodal loaders after it."""
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    import transformers
+    from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(name)
-    kw = dict(device_map="auto")
-    try:
-        model = AutoModelForCausalLM.from_pretrained(name, dtype=getattr(torch, dtype), **kw)
-    except TypeError:
-        model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=getattr(torch, dtype), **kw)
-    model.eval()
-    return tok, model
+    dt = getattr(torch, dtype)
+    errors = []
+    for cls_name in ("AutoModelForCausalLM", "AutoModelForImageTextToText", "AutoModelForMultimodalLM"):
+        cls = getattr(transformers, cls_name, None)
+        if cls is None:
+            continue
+        for dkw in ({"dtype": dt}, {"torch_dtype": dt}):
+            try:
+                model = cls.from_pretrained(name, device_map="auto", **dkw)
+            except TypeError as e:  # older transformers only knows torch_dtype
+                errors.append(f"{cls_name}: {e}")
+                continue
+            except (ValueError, KeyError) as e:  # this auto class doesn't cover the model
+                errors.append(f"{cls_name}: {e}")
+                break
+            model.eval()
+            print(f"loaded {name} with {cls_name} ({dtype}), transformers {transformers.__version__}")
+            return tok, model
+    raise RuntimeError(f"could not load {name}:\n" + "\n".join(errors))
 
 
-def render(tok, system: str, messages: list, tools: list, thinking: bool = True) -> str:
-    return tok.apply_chat_template(
-        [{"role": "system", "content": system}] + messages,
-        tools=tools,
-        add_generation_prompt=True,
-        tokenize=False,
-        enable_thinking=thinking,
+# ------------------------------------------------------- chat formats
+PROBE_TOOL = "zzprobe_lookup"
+PROBE_DESC = "ZZPROBE tool description."
+PROBE_SYS = "ZZPROBE system text."
+HERMES_OPEN = TOOLCALL_OPEN  # Qwen3 / Hermes JSON tool-call opening
+
+
+def hermes_tools_text(tools: list) -> str:
+    """Tool list + call format in plain text, for templates that can't render tools (Qwen3's wording)."""
+    lines = "\n".join(json.dumps(t) for t in tools)
+    return (
+        "# Tools\n\nYou may call one or more functions to assist with the user query.\n\n"
+        "You are provided with function signatures within <tools></tools> XML tags:\n"
+        f"<tools>\n{lines}\n</tools>\n\n"
+        "For each function call, return a json object with function name and arguments "
+        "within <tool_call></tool_call> XML tags:\n<tool_call>\n"
+        '{"name": <function-name>, "arguments": <args-json-object>}\n</tool_call>'
     )
 
 
+class ChatFormat:
+    """How one model's chat template writes system text, tool calls and thinking.
+
+    Found by rendering small probe conversations with the model's own tokenizer:
+      native_tools  template renders the tool list and assistant tool calls itself
+      call_open     text that opens a tool call, up to the tool name
+                    ('<tool_call>\\n{"name": "' for Qwen3, '<tool_call>\\n<function=' for Qwen3.6)
+      name_close    character right after the tool name ('"' or '>')
+      keeps_system  template keeps a system message (Phi-4-reasoning's drops it)
+      think_open    what to append to the generation prompt to be inside <think>
+                    ('' when the prompt already ends with '<think>\\n', as in Qwen3.6)
+    """
+
+    def __init__(self, tok):
+        self.tok = tok
+        self.native_tools, self.call_open, self.name_close = self._probe_tools()
+        sys_probe = [{"role": "system", "content": PROBE_SYS}, {"role": "user", "content": "hi"}]
+        self.keeps_system = PROBE_SYS in self._apply(sys_probe)
+        gen = self._apply([{"role": "user", "content": "hi"}], gen=True, thinking=True)
+        if gen.endswith("<think>\n"):
+            self.think_open = ""
+        elif gen.endswith("<think>"):
+            self.think_open = "\n"
+        else:
+            self.think_open = "<think>\n"
+
+    def _apply(self, msgs, tools=None, gen=False, thinking=True):
+        kw = {"tokenize": False, "add_generation_prompt": gen, "enable_thinking": thinking}
+        if tools:
+            kw["tools"] = tools
+        return self.tok.apply_chat_template(msgs, **kw)
+
+    def _probe_tools(self):
+        schema = [{"type": "function", "function": {
+            "name": PROBE_TOOL, "description": PROBE_DESC,
+            "parameters": {"type": "object", "properties": {"x": {"type": "string", "description": "x"}},
+                           "required": ["x"]}}}]
+        msgs = [
+            {"role": "user", "content": "hi"},
+            {"role": "assistant", "content": "", "tool_calls": [
+                {"id": "c0", "type": "function", "function": {"name": PROBE_TOOL, "arguments": {"x": "y"}}}]},
+            {"role": "tool", "tool_call_id": "c0", "name": PROBE_TOOL, "content": "ok"},
+            {"role": "user", "content": "thanks"},
+        ]
+        fallback = (False, HERMES_OPEN, '"')
+        try:
+            s = self._apply(msgs, tools=schema)
+        except Exception as e:  # template refuses tools / tool roles
+            print(f"chat template: tool probe failed ({type(e).__name__}: {e}); using plain-text tools")
+            return fallback
+        if PROBE_DESC not in s:
+            return fallback
+        for m in reversed(list(re.finditer(re.escape(PROBE_TOOL), s))):
+            j = s.rfind("<tool_call>", 0, m.start())
+            if j >= 0 and m.start() - j <= 40 and m.end() < len(s):
+                return True, s[j:m.start()], s[m.end()]
+        return fallback
+
+    @staticmethod
+    def _plain(m: dict) -> dict:
+        """Message without tool roles: calls as JSON <tool_call> text, results as a user turn."""
+        if m.get("tool_calls"):
+            calls = "\n".join(
+                "<tool_call>\n" + json.dumps({"name": c["function"]["name"],
+                                              "arguments": c["function"]["arguments"]}) + "\n</tool_call>"
+                for c in m["tool_calls"])
+            text = (m.get("content") or "").strip()
+            return {"role": "assistant", "content": (text + "\n\n" + calls).strip()}
+        if m["role"] == "tool":
+            return {"role": "user", "content": "<tool_response>\n" + (m.get("content") or "") + "\n</tool_response>"}
+        return {"role": m["role"], "content": m.get("content") or ""}
+
+    def render(self, system: str, messages: list, tools=None, thinking: bool = True) -> str:
+        """Prompt up to the start of the assistant turn (generation prompt included)."""
+        msgs = copy.deepcopy(messages)
+        sys_text = system or ""
+        if not self.native_tools:
+            msgs = [self._plain(m) for m in msgs]
+            if tools:
+                sys_text = (sys_text + "\n\n" + hermes_tools_text(tools)).strip()
+        if sys_text:
+            if self.keeps_system:
+                msgs = [{"role": "system", "content": sys_text}] + msgs
+            else:
+                first = next(m for m in msgs if m["role"] == "user")
+                first["content"] = sys_text + "\n\n" + first["content"]
+        return self._apply(msgs, tools=tools if self.native_tools else None, gen=True, thinking=thinking)
+
+    def prefix(self, base: str, think: str) -> str:
+        """Prefill: <think>{think}</think> then the tool-call opening (empty think = non-thinking)."""
+        return base + self.think_open + (think or "").strip() + "\n</think>\n\n" + self.call_open
+
+    def describe(self) -> dict:
+        return {"native_tools": self.native_tools, "call_open": self.call_open,
+                "name_close": self.name_close, "keeps_system": self.keeps_system,
+                "think_open": self.think_open}
+
+
+_FORMATS = {}
+
+
+def chat_format(tok) -> ChatFormat:
+    key = id(tok)
+    if key not in _FORMATS:
+        _FORMATS[key] = ChatFormat(tok)
+    return _FORMATS[key]
+
+
+def render(tok, system: str, messages: list, tools: list, thinking: bool = True) -> str:
+    return chat_format(tok).render(system, messages, tools, thinking)
+
+
 def check_template(tok) -> list:
-    """Warn if the tokenizer's chat template doesn't match the Qwen3 format we prefill."""
-    problems = []
-    msgs = [
-        {"role": "user", "content": "hi"},
-        {"role": "assistant", "content": "", "tool_calls": [
-            {"type": "function", "function": {"name": "get_user_details", "arguments": {"user_id": "x"}}}]},
-    ]
-    s = tok.apply_chat_template(msgs, tokenize=False)
-    if '<tool_call>\n{"name": "get_user_details"' not in s:
-        problems.append("tool-call format differs from '<tool_call>\\n{\"name\": \"...'")
-    g = tok.apply_chat_template([{"role": "user", "content": "hi"}], tokenize=False,
-                                add_generation_prompt=True, enable_thinking=False)
-    if not g.endswith("<think>\n\n</think>\n\n"):
-        problems.append("non-thinking generation prompt is not '<think>\\n\\n</think>\\n\\n'")
-    return problems
+    """Notes on how this model's template differs from Qwen3's (for the log)."""
+    f = chat_format(tok)
+    notes = []
+    if f.call_open != HERMES_OPEN:
+        notes.append(f"tool calls open with {f.call_open!r} and the name ends with {f.name_close!r}")
+    if not f.native_tools:
+        notes.append("template has no tool support: tools and JSON <tool_call> format given in plain text")
+    if not f.keeps_system:
+        notes.append("template drops system messages: policy prepended to the first user turn")
+    if f.think_open != "<think>\n":
+        notes.append(f"generation prompt already opens <think> (appending {f.think_open!r})")
+    return notes
 
 
-def generate(model, tok, prompt: str, max_new_tokens: int, sample: bool, seed: int, stop: list) -> str:
+def generate(model, tok, prompt: str, max_new_tokens: int, sample: bool, seed: int, stop: list,
+             sampling: dict = None) -> str:
     import torch
 
     enc = tok(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
-    stop_ids = [i for i in (tok.convert_tokens_to_ids(s) for s in stop) if isinstance(i, int) and i >= 0]
-    torch.manual_seed(seed)
-    kw = dict(max_new_tokens=max_new_tokens, eos_token_id=stop_ids or None,
-              pad_token_id=tok.pad_token_id if tok.pad_token_id is not None else (stop_ids or [0])[0])
-    if sample:  # Qwen3's recommended thinking-mode sampling
-        kw.update(do_sample=True, temperature=0.6, top_p=0.95, top_k=20)
+    eos = {tok.eos_token_id} if tok.eos_token_id is not None else set()
+    for s in stop:  # stop strings that are single tokens double as EOS ids
+        i = tok.convert_tokens_to_ids(s)
+        if isinstance(i, int) and i >= 0 and tok.convert_ids_to_tokens(i) == s:
+            eos.add(i)
+    eos = sorted(eos)
+    kw = {"max_new_tokens": max_new_tokens, "eos_token_id": eos or None,
+          "pad_token_id": tok.pad_token_id if tok.pad_token_id is not None else (eos or [0])[0]}
+    if sample:
+        kw.update(do_sample=True, **(sampling or QWEN_SAMPLING))
     else:
-        kw.update(do_sample=False)
+        kw.update(do_sample=False, temperature=None, top_p=None, top_k=None)
+    torch.manual_seed(seed)
     with torch.no_grad():
-        out = model.generate(**enc, **kw)
+        try:  # stop_strings catches '</think>' even when it isn't a single token
+            out = model.generate(**enc, **kw, stop_strings=list(stop), tokenizer=tok)
+        except (TypeError, ValueError):
+            out = model.generate(**enc, **kw)
     return tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=False)
 
 
-def assistant_prefix(base: str, think: str) -> str:
-    """Prefill: <think>\n{think}\n</think>\n\n<tool_call>\n{"name": " (empty think == non-thinking mode)."""
+def clean_think(gen: str, tok) -> tuple:
+    """(reasoning text before </think>, truncated?) from a generated continuation."""
+    truncated = "</think>" not in gen
+    raw = gen.split("</think>")[0]
+    for t in {tok.eos_token, "<|im_end|>", "<|endoftext|>", "<|end|>"} - {None}:
+        raw = raw.replace(t, "")
+    return raw.strip(), truncated
+
+
+def assistant_prefix(base: str, think: str, fmt: ChatFormat = None) -> str:
+    """Prefill for scoring. Without fmt: the original Qwen3 format."""
+    if fmt is not None:
+        return fmt.prefix(base, think)
     return base + "<think>\n" + (think or "").strip() + "\n</think>\n\n" + TOOLCALL_OPEN
 
 
@@ -329,55 +528,92 @@ def _common_len(a, b):
 
 
 class ToolScorer:
-    """log P(tool name) at the decision point, normalized over candidate tools."""
+    """log P(tool name) at the decision point, normalized over candidate tools.
 
-    def __init__(self, model, tok, names: list):
-        self.model, self.tok, self.names = model, tok, names
+    A candidate is the prefix + tool name + the character that closes the name in this
+    model's format ('"' for JSON calls, '>' for Qwen3.6's <function=...>). Its score is
+    the sum of the log-probs of the tokens after the part shared by all candidates.
+    mode 'cached' runs the shared prefix once and each candidate's tail from a copy of
+    its cache; mode 'full' runs every candidate from scratch (reference, slower).
+    """
+
+    def __init__(self, model, tok, names: list, fmt: ChatFormat = None, mode: str = "cached"):
+        import inspect
+
+        self.model, self.tok, self.names, self.mode = model, tok, names, mode
+        self.close = fmt.name_close if fmt is not None else '"'
+        # transformers 5.x renames past_key_values -> cache; use whichever this version takes
+        params = inspect.signature(model.forward).parameters
+        self.cache_kw = "cache" if "cache" in params else "past_key_values"
 
     def _cands(self, prefix: str):
         pre = self.tok(prefix, add_special_tokens=False)["input_ids"]
-        fulls = [self.tok(prefix + n + '"', add_special_tokens=False)["input_ids"] for n in self.names]
+        fulls = [self.tok(prefix + n + self.close, add_special_tokens=False)["input_ids"] for n in self.names]
         L = min(_common_len(pre, f) for f in fulls)
         L = max(1, min(L, len(pre)))
         return fulls, L
 
+    def _forward(self, ids, keep=None, **kw):
+        """Forward pass; asks for only the last `keep` logits when the model supports it
+        (a 7k-token prompt times a 250k vocabulary is several GB of logits otherwise)."""
+        if keep:
+            try:
+                return self.model(input_ids=ids, logits_to_keep=keep, **kw), True
+            except TypeError:
+                pass
+        return self.model(input_ids=ids, **kw), False
+
     def score(self, prefix: str) -> dict:
-        """Returns {tool: normalized log-prob}. Shares one forward pass over the prefix."""
+        """Returns {tool: normalized log-prob}."""
+        if self.mode == "full":
+            return self.score_nocache(prefix)
         import torch
 
         fulls, L = self._cands(prefix)
         dev = self.model.device
         with torch.no_grad():
             head = torch.tensor([fulls[0][:L]], device=dev)
-            out = self.model(input_ids=head, use_cache=True)
+            out, _ = self._forward(head, keep=1, use_cache=True)
             first = torch.log_softmax(out.logits[0, -1].float(), -1)
-            cache = out.past_key_values
+            cache = getattr(out, "cache", None)
+            if cache is None:
+                cache = out.past_key_values
             raw = {}
             for name, f in zip(self.names, fulls):
                 tail = f[L:]
                 lp = first[tail[0]].item()
                 if len(tail) > 1:
                     # Copy the prefix cache so each candidate starts from the same state.
-                    # (Cache.crop() semantics differ across transformers versions.)
+                    # (Cache.crop() semantics differ across versions and cache types.)
                     o = self.model(input_ids=torch.tensor([tail[:-1]], device=dev),
-                                   past_key_values=copy.deepcopy(cache), use_cache=True)
+                                   **{self.cache_kw: copy.deepcopy(cache)}, use_cache=True)
                     lps = torch.log_softmax(o.logits[0].float(), -1)
                     lp += sum(lps[j, tail[j + 1]].item() for j in range(len(tail) - 1))
                 raw[name] = lp
         return normalize(raw)
 
     def score_nocache(self, prefix: str) -> dict:
-        """Slow reference implementation (full forward per tool) used by --verify."""
+        """Reference implementation: one full forward pass per tool."""
         import torch
 
         fulls, L = self._cands(prefix)
         raw = {}
         with torch.no_grad():
             for name, f in zip(self.names, fulls):
-                o = self.model(input_ids=torch.tensor([f], device=self.model.device))
+                keep = len(f) - L + 1  # logits at positions L-1 .. end
+                o, _ = self._forward(torch.tensor([f], device=self.model.device), keep=keep)
                 lps = torch.log_softmax(o.logits[0].float(), -1)
-                raw[name] = sum(lps[j - 1, f[j]].item() for j in range(L, len(f)))
+                off = len(f) - lps.shape[0]  # position of row 0 (0 when all logits came back)
+                raw[name] = sum(lps[j - 1 - off, f[j]].item() for j in range(L, len(f)))
         return normalize(raw)
+
+    def verify(self, prefix: str, tol: float = 0.02) -> float:
+        """Max |cached - full| log-prob over tools on one prefix; picks the mode for 'auto'."""
+        mode, self.mode = self.mode, "cached"
+        fast = self.score(prefix)
+        self.mode = mode
+        slow = self.score_nocache(prefix)
+        return max(abs(fast[n] - slow[n]) for n in self.names)
 
 
 def normalize(raw: dict) -> dict:
