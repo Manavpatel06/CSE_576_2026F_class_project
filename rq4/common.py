@@ -17,9 +17,15 @@ in plain text.
 import copy
 import json
 import math
+import os
 import random
 import re
 from pathlib import Path
+
+# transformers >= 5.2x downloads optimized GPU kernels from the Hugging Face Hub at load time
+# (kernels-community/activation, kernels-community/fla). GPU jobs run offline, and the RQ3
+# pilot used the plain PyTorch implementations, so keep those: same numerics as the team.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "rq4/data"

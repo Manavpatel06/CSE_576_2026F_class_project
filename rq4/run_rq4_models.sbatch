@@ -24,6 +24,7 @@ MODEL=${MODEL:?set MODEL, e.g. sbatch --export=ALL,MODEL=Qwen/Qwen3.6-27B rq4/ru
 ENV=${ENV:-rq4m}
 export HF_HOME=${HF_HOME:-/scratch/$USER/hf_cache}
 export HF_HUB_OFFLINE=1          # weights were downloaded beforehand; never hit the network mid-job
+export USE_HUB_KERNELS=NO        # plain PyTorch kernels (no Hub downloads), same as the RQ3 pilot
 export PYTHONUNBUFFERED=1
 
 echo "== $(date) on $(hostname): model=$MODEL env=$ENV"
