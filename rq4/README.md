@@ -1,5 +1,7 @@
 # RQ4: own reasoning vs. injected helper context
 
+**Reviewing the multi-model results? Start with [REVIEW.md](REVIEW.md).**
+
 **Question.** At a decision point in a multi-turn airline task, how much do (a) the
 model's own reasoning trace and (b) an injected IRMA-style helper block steer the
 next tool call, and which one wins when they disagree?

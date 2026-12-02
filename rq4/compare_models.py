@@ -97,10 +97,12 @@ def plot(eff: dict, labels: list, path: Path):
             ax.plot([lo, hi], [y, y], color=COLORS[mi], linewidth=2, solid_capstyle="round")
             ax.plot(m, y, MARKERS[mi], color=COLORS[mi], markersize=8, markeredgecolor=SURFACE,
                     markeredgewidth=2, label=label if ri == 0 else None)
-            ax.text(hi + 0.02, y, "0.00" if abs(m) < 0.005 else f"{m:+.2f}", va="center", color=INK,
-                    fontsize=8.5)
+            ax.text(max(hi, 0) + 0.02, y, "0.00" if abs(m) < 0.005 else f"{m:+.2f}", va="center",
+                    color=INK, fontsize=8.5)  # right of the CI and of the zero line
     ax.set_yticks(range(len(rows)), rows[::-1], color=INK)
-    ax.set_xlim(-1.05, 1.05)
+    ext = max(abs(v) for e in eff.values() for (_, lo, hi) in e.values() for v in (lo, hi))
+    lim = min(1.05, max(0.5, ext + 0.15))
+    ax.set_xlim(-lim, lim)
     ax.set_xlabel("Change in P(ground-truth tool), mean with 95% bootstrap CI", color=INK2)
     ax.set_title("RQ4 key effects by model (same decision points)", color=INK, loc="left", pad=30)
     ax.legend(ncol=k, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), labelcolor=INK,
