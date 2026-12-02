@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen3.6-27B",
+  "label": "Qwen3.6-27B",
+  "snapshots": "rq4/data/snapshots_qwen3.6_27b.jsonl",
+  "chat_format": {
+    "native_tools": true,
+    "call_open": "<tool_call>\n<function=",
+    "name_close": ">",
+    "keeps_system": true,
+    "think_open": ""
+  },
+  "scorer_mode": "full",
+  "revision": "8f33b98937c6031bb49e713dee3e8e185aafd26f",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "dtype": "bfloat16"
+}
