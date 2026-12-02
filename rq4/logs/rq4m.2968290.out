@@ -1,0 +1,6 @@
+== Wed Dec  2 00:27:56 MST 2026 on sg018: model=microsoft/Phi-4-reasoning env=rq4m
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+== 1/4 the model writes its own reasoning at each decision point
+microsoft/Phi-4-reasoning: 30 decision points, 0 done, 30 to write -> /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_phi4_reasoning.jsonl
+sampling {'temperature': 0.8, 'top_p': 0.95, 'top_k': 50}, max 4096 reasoning tokens

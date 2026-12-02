@@ -1,0 +1,6 @@
+== Wed Dec  2 00:27:47 MST 2026 on sg039: model=Qwen/Qwen3.6-27B env=rq4m
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+== 1/4 the model writes its own reasoning at each decision point
+Qwen/Qwen3.6-27B: 30 decision points, 0 done, 30 to write -> /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_qwen3.6_27b.jsonl
+sampling {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20}, max 1536 reasoning tokens
