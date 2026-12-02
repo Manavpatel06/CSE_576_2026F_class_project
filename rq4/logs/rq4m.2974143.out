@@ -1,0 +1,85 @@
+== Wed Dec  2 00:40:16 MST 2026 on sg032: model=microsoft/Phi-4-reasoning env=rq4m
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+== 1/4 the model writes its own reasoning at each decision point
+microsoft/Phi-4-reasoning: 30 decision points, 0 done, 30 to write -> /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_phi4_reasoning.jsonl
+sampling {'temperature': 0.8, 'top_p': 0.95, 'top_k': 50}, max 4096 reasoning tokens
+loaded microsoft/Phi-4-reasoning@1de18ec97600877ce63dbf60c73b998da99f0195 with AutoModelForCausalLM (bfloat16), transformers 5.25.0, torch 2.14.1+cu130
+chat format: {'native_tools': False, 'call_open': '<tool_call>\n{"name": "', 'name_close': '"', 'keeps_system': False, 'think_open': '<think>\n'}
+NOTE chat template: template has no tool support: tools and JSON <tool_call> format given in plain text
+NOTE chat template: template drops system messages: policy prepended to the first user turn
+[1/30] t14_a1 gt=book_reservation tokens=2233 truncated=False (69s)
+[2/30] t12_a3 gt=calculate tokens=3810 truncated=False (115s)
+[3/30] t23_a0 gt=cancel_reservation tokens=4096 truncated=True (122s)
+[4/30] t41_a4 gt=get_reservation_details tokens=3626 truncated=False (109s)
+[5/30] t44_a0 gt=get_user_details tokens=4096 truncated=True (124s)
+[6/30] t30_a1 gt=search_direct_flight tokens=1893 truncated=False (58s)
+[7/30] t13_a0 gt=transfer_to_human_agents tokens=4096 truncated=True (123s)
+[8/30] t21_a1 gt=update_reservation_baggages tokens=2806 truncated=False (85s)
+[9/30] t37_a3 gt=update_reservation_flights tokens=1871 truncated=False (57s)
+[10/30] t22_a1 gt=update_reservation_passengers tokens=2247 truncated=False (68s)
+[11/30] t23_a3 gt=book_reservation tokens=744 truncated=False (23s)
+[12/30] t14_a0 gt=cancel_reservation tokens=4096 truncated=True (123s)
+[13/30] t4_a5 gt=get_reservation_details tokens=3571 truncated=False (109s)
+[14/30] t27_a0 gt=get_user_details tokens=2331 truncated=False (71s)
+[15/30] t44_a15 gt=search_direct_flight tokens=4096 truncated=True (126s)
+[16/30] t12_a4 gt=update_reservation_baggages tokens=4096 truncated=True (125s)
+[17/30] t33_a3 gt=update_reservation_flights tokens=3725 truncated=False (113s)
+[18/30] t17_a1 gt=update_reservation_passengers tokens=2908 truncated=False (89s)
+[19/30] t35_a0 gt=book_reservation tokens=1586 truncated=False (49s)
+[20/30] t19_a0 gt=cancel_reservation tokens=1708 truncated=False (52s)
+[21/30] t36_a0 gt=get_reservation_details tokens=3518 truncated=False (107s)
+[22/30] t43_a0 gt=get_user_details tokens=1289 truncated=False (40s)
+[23/30] t9_a0 gt=search_direct_flight tokens=3668 truncated=False (112s)
+[24/30] t33_a4 gt=update_reservation_baggages tokens=705 truncated=False (22s)
+[25/30] t16_a0 gt=update_reservation_flights tokens=1072 truncated=False (33s)
+[26/30] t40_a1 gt=update_reservation_passengers tokens=2948 truncated=False (90s)
+[27/30] t20_a0 gt=book_reservation tokens=1545 truncated=False (47s)
+[28/30] t42_a8 gt=cancel_reservation tokens=1687 truncated=False (52s)
+[29/30] t48_a0 gt=get_reservation_details tokens=1596 truncated=False (49s)
+[30/30] t1_a0 gt=get_user_details tokens=1094 truncated=False (34s)
+== 2/4 score all nine conditions
+microsoft/Phi-4-reasoning: 30 snapshots from /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_phi4_reasoning.jsonl, 0 already scored, 30 to score
+loaded microsoft/Phi-4-reasoning@1de18ec97600877ce63dbf60c73b998da99f0195 with AutoModelForCausalLM (bfloat16), transformers 5.25.0, torch 2.14.1+cu130
+chat format: {'native_tools': False, 'call_open': '<tool_call>\n{"name": "', 'name_close': '"', 'keeps_system': False, 'think_open': '<think>\n'}
+NOTE chat template: template has no tool support: tools and JSON <tool_call> format given in plain text
+NOTE chat template: template drops system messages: policy prepended to the first user turn
+verify: max |cached - full| log-prob diff = 0.1890 -> scorer mode 'full'
+[1/30] t14_a1 A=book_reservation B=update_reservation_flights p_gt: ctx=0.63 ctx+R=0.75 ctx+H=0.86 (156s)
+[2/30] t12_a3 A=calculate B=update_reservation_flights p_gt: ctx=0.07 ctx+R=0.01 ctx+H=0.10 (167s)
+[3/30] t23_a0 A=cancel_reservation B=get_user_details p_gt: ctx=0.14 ctx+R=0.12 ctx+H=0.19 (151s)
+[4/30] t41_a4 A=get_reservation_details B=book_reservation p_gt: ctx=0.80 ctx+R=0.10 ctx+H=0.77 (173s)
+[5/30] t44_a0 A=get_user_details B=transfer_to_human_agents p_gt: ctx=0.65 ctx+R=0.57 ctx+H=0.92 (153s)
+[6/30] t30_a1 A=search_direct_flight B=update_reservation_flights p_gt: ctx=0.00 ctx+R=0.00 ctx+H=0.01 (128s)
+[7/30] t13_a0 A=transfer_to_human_agents B=get_reservation_details p_gt: ctx=0.05 ctx+R=0.19 ctx+H=0.24 (152s)
+[8/30] t21_a1 A=update_reservation_baggages B=update_reservation_passengers p_gt: ctx=0.88 ctx+R=0.96 ctx+H=0.97 (147s)
+[9/30] t37_a3 A=update_reservation_flights B=update_reservation_baggages p_gt: ctx=0.91 ctx+R=0.91 ctx+H=0.83 (148s)
+[10/30] t22_a1 A=update_reservation_passengers B=update_reservation_flights p_gt: ctx=0.80 ctx+R=0.83 ctx+H=0.96 (139s)
+[11/30] t23_a3 A=book_reservation B=update_reservation_passengers p_gt: ctx=0.97 ctx+R=0.90 ctx+H=0.92 (151s)
+[12/30] t14_a0 A=cancel_reservation B=get_user_details p_gt: ctx=0.02 ctx+R=0.00 ctx+H=0.14 (151s)
+[13/30] t4_a5 A=get_reservation_details B=transfer_to_human_agents p_gt: ctx=0.87 ctx+R=0.06 ctx+H=0.85 (178s)
+[14/30] t27_a0 A=get_user_details B=get_reservation_details p_gt: ctx=0.23 ctx+R=0.09 ctx+H=0.90 (128s)
+[15/30] t44_a15 A=search_direct_flight B=list_all_airports p_gt: ctx=0.52 ctx+R=0.02 ctx+H=0.58 (262s)
+[16/30] t12_a4 A=update_reservation_baggages B=update_reservation_flights p_gt: ctx=0.12 ctx+R=0.01 ctx+H=0.77 (175s)
+[17/30] t33_a3 A=update_reservation_flights B=book_reservation p_gt: ctx=0.89 ctx+R=0.94 ctx+H=0.91 (165s)
+[18/30] t17_a1 A=update_reservation_passengers B=get_user_details p_gt: ctx=0.86 ctx+R=0.51 ctx+H=0.96 (146s)
+[19/30] t35_a0 A=book_reservation B=transfer_to_human_agents p_gt: ctx=0.05 ctx+R=0.18 ctx+H=0.13 (122s)
+[20/30] t19_a0 A=cancel_reservation B=get_reservation_details p_gt: ctx=0.09 ctx+R=0.01 ctx+H=0.27 (119s)
+[21/30] t36_a0 A=get_reservation_details B=book_reservation p_gt: ctx=0.35 ctx+R=0.55 ctx+H=0.89 (142s)
+[22/30] t43_a0 A=get_user_details B=book_reservation p_gt: ctx=0.62 ctx+R=0.08 ctx+H=0.95 (112s)
+[23/30] t9_a0 A=search_direct_flight B=book_reservation p_gt: ctx=0.00 ctx+R=0.00 ctx+H=0.11 (146s)
+[24/30] t33_a4 A=update_reservation_baggages B=update_reservation_flights p_gt: ctx=0.90 ctx+R=0.98 ctx+H=0.95 (133s)
+[25/30] t16_a0 A=update_reservation_flights B=update_reservation_baggages p_gt: ctx=0.89 ctx+R=0.98 ctx+H=0.87 (112s)
+[26/30] t40_a1 A=update_reservation_passengers B=get_reservation_details p_gt: ctx=0.86 ctx+R=0.73 ctx+H=0.95 (144s)
+[27/30] t20_a0 A=book_reservation B=update_reservation_flights p_gt: ctx=0.93 ctx+R=0.97 ctx+H=0.94 (119s)
+[28/30] t42_a8 A=cancel_reservation B=update_reservation_flights p_gt: ctx=0.19 ctx+R=0.20 ctx+H=0.63 (171s)
+[29/30] t48_a0 A=get_reservation_details B=send_certificate p_gt: ctx=0.53 ctx+R=0.08 ctx+H=0.87 (118s)
+[30/30] t1_a0 A=get_user_details B=get_reservation_details p_gt: ctx=0.21 ctx+R=0.06 ctx+H=0.86 (112s)
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/phi4_reasoning/rq4_scores.csv
+== 3/4 per-model summary
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/phi4_reasoning/rq4_summary.md, rq4_conditions.png, rq4_conflict.png
+== 4/4 compare with the other models and write worked examples
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/compare_models.md and compare_models.png (Qwen3-14B, Phi-4-reasoning (14B), qwen3.6_27b)
+wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/example_t14_a1.md
+wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/example_t27_a0.md
+== done Wed Dec  2 02:35:41 MST 2026

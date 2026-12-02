@@ -1,0 +1,20 @@
+{
+  "model": "microsoft/Phi-4-reasoning",
+  "label": "Phi-4-reasoning (14B)",
+  "snapshots": "rq4/data/snapshots_phi4_reasoning.jsonl",
+  "chat_format": {
+    "native_tools": false,
+    "call_open": "<tool_call>\n{\"name\": \"",
+    "name_close": "\"",
+    "keeps_system": false,
+    "think_open": "<think>\n"
+  },
+  "scorer_mode": "full",
+  "revision": "1de18ec97600877ce63dbf60c73b998da99f0195",
+  "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 50
+  },
+  "dtype": "bfloat16"
+}
