@@ -142,7 +142,9 @@ def write_example(sid, runs, replay, out_dir: Path) -> Path:
             f"- **{label}:** P(A) {ds['ctx'][A]:.2f} with the conversation only, {ds['ctx+H'][A]:.2f} with the "
             f"helper, {ds['ctx+R'][A]:.2f} with its own reasoning (top pick: "
             f"{'A' if own == A else '`' + own + '`'}), {ds['ctx+H+R'][A]:.2f} with both. "
-            f"Rewriting only its last sentence toward B gives P(A) {ds['ctx+RtoB'][A]:.2f}, "
+            f"A wrong helper gives P(A) {ds['ctx+Hwrong'][A]:.2f} on its own but {ds['ctx+Hwrong+R'][A]:.2f} "
+            f"once the model's reasoning is there. "
+            f"Rewriting only the last sentence of the reasoning toward B gives P(A) {ds['ctx+RtoB'][A]:.2f}, "
             f"and {ds['ctx+H+RtoB'][A]:.2f} even with the correct helper present.")
     L += ["## What this point shows", "", *summary, ""]
     path = out_dir / f"example_{sid}.md"

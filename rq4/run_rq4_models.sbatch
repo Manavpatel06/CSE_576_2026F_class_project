@@ -44,6 +44,6 @@ python analyze.py --model "$MODEL"
 
 echo "== 4/4 compare with the other models and write worked examples"
 python compare_models.py
-python make_example.py
+python make_example.py --snapshot t14_a1 --snapshot t27_a0   # same two points for every model
 
 echo "== done $(date)"
