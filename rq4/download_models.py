@@ -9,6 +9,7 @@ template problem shows up here instead of in the GPU job.
 """
 
 import argparse
+import sys
 
 from common import chat_format, check_template, preset
 
@@ -43,6 +44,7 @@ def main():
             print("   NOTE:", note)
         print("   FORMAT OK" if not bad else f"   FORMAT CHECK FAILED (got, expected): {bad}")
     print("ALL FORMATS OK" if ok_all else "SOME FORMATS DIFFER: send this log before running the GPU jobs")
+    sys.exit(0 if ok_all else 1)  # non-zero stops GPU jobs submitted with --dependency=afterok
 
 
 if __name__ == "__main__":
