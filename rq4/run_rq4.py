@@ -53,6 +53,8 @@ def main():
                          "snapshot and fall back to full passes if they disagree")
     ap.add_argument("--verify", action="store_true", help="same as --scorer auto (kept for old commands)")
     ap.add_argument("--fresh", action="store_true", help="ignore existing results instead of resuming")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="only the first N snapshots (lets Colab save progress to git in chunks)")
     args = ap.parse_args()
 
     snap_path, res_dir = model_paths(args.model)
@@ -65,6 +67,8 @@ def main():
     snaps = [json.loads(line) for line in open(snap_path) if line.strip()]
     if args.drop_truncated:
         snaps = [s for s in snaps if not s["truncated"]]
+    if args.limit:
+        snaps = snaps[: args.limit]
 
     scores_path, dists_path = out / "rq4_scores.csv", out / "rq4_dists.jsonl"
     done = set()

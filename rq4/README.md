@@ -137,6 +137,17 @@ sbatch --export=ALL,MODEL=Qwen/Qwen3.6-27B rq4/run_rq4_models.sbatch
 sbatch --export=ALL,MODEL=microsoft/Phi-4-reasoning rq4/run_rq4_models.sbatch
 ```
 
+### Alternative: Google Colab (when Sol is unavailable)
+
+`colab_rq4_models.ipynb` runs the same steps on a Colab GPU and keeps everything in git:
+it clones this branch, and commits and pushes results back to it every 15 decision
+points, so a disconnected session resumes from git. Open it in Colab via
+*File → Open notebook → GitHub* (tick *Include private repos*), pick this repo and the
+`rq4-multimodel` branch. It needs a fine-grained GitHub token with *Contents: Read and
+write* on this repo, stored in Colab Secrets as `GITHUB_TOKEN`. Phi-4-reasoning needs a
+40 GB GPU, Qwen3.6-27B an 80 GB one; the notebook runs whatever fits. Colab uses its own
+torch version (transformers in the same 5.x range as Sol).
+
 ## Outputs
 
 - `data/airline_replay.json` – tools, policy sections, tasks with replayed tool outputs
