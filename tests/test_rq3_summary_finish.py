@@ -3,11 +3,25 @@ import unittest
 
 from rq3.cli import evaluate
 from rq3.core import digest
-from rq3.summary_finish import CheckedBackend, METHODS, validate_summary
+from rq3.summary_finish import CheckedBackend, METHODS, validate_summary, render_summary_prompt
 from test_rq3 import CharacterTokenizer, FakeBackend, sample
 
 
 class SummaryFinishTests(unittest.TestCase):
+    def test_template_outer_whitespace_trim_allowed_but_source_loss_rejected(self):
+        class Trim:
+            def apply_chat_template(self, messages, **kwargs):
+                return 'user:' + messages[0]['content'].strip() + '\nassistant:'
+        text = 'Summarize:\n\nunique source body\n '
+        _, check = render_summary_prompt(Trim(), text)
+        self.assertTrue(check['body_preserved'])
+        self.assertTrue(check['outer_whitespace_trimmed'])
+        class DropSource:
+            def apply_chat_template(self, messages, **kwargs):
+                return 'Summarize:\n\nassistant:'
+        with self.assertRaisesRegex(ValueError, 'beyond outer whitespace'):
+            render_summary_prompt(DropSource(), text)
+
     def test_budget_rejection_never_clips_and_names_cannot_be_added(self):
         tok = CharacterTokenizer()
         self.assertEqual(validate_summary("ab", tok, 2, "abcd", ["lookup"]), [97, 98])

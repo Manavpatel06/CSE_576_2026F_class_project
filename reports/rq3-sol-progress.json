@@ -257,9 +257,27 @@
       "eligible_snapshots": 0,
       "condition_rows": 0,
       "numeric_results_inspected": false
+    },
+    {
+      "id": "3155832_0",
+      "purpose": "Summary extension target Qwen14",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:04:53",
+      "failure": "Compressor template dropped instruction/source guard; no summaries reported"
+    },
+    {
+      "id": "3155832_1",
+      "purpose": "Summary extension target Qwen27",
+      "state": "RUNNING_LAST_OBSERVED",
+      "elapsed": "00:13:55",
+      "mechanically_accepted_summaries": 9,
+      "attempted_summaries": 10,
+      "paired_eligible_points": 4,
+      "scoring_completed": false
     }
   ],
-  "local_offline_tests_passed": 61,
+  "local_offline_tests_passed": 62,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -281,7 +299,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "One-day finish requested. Prepared cached cross-model half/quarter summaries on completed five-context Qwen traces, with actual-length controls, per-point checkpoints and fresh/saved baseline gate. Not yet executed on Sol; semantic summary review pending. TokenSkip/new models deferred.",
+  "work_checkpoint": "Summary array 3155832_0 FAILED before summaries: exact compressor content check. 3155832_1 last observed RUNNING, 9/10 mechanically valid summaries (t32_a0 quarter excluded), four paired contexts awaiting score completion. CPU-only template preflight and outer-whitespace guard prepared for task0-only retry; actual cause not yet confirmed.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -315,7 +333,7 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "python -m unittest discover -s tests; 61 passed after summary extension",
+  "local_offline_tests_last_run": "python -m unittest discover -s tests; 62 passed after strict-body template repair",
   "midterm_report_section": "reports/RQ3_MIDTERM.md",
   "reference_revision_diagnostic": {
     "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -370,7 +388,7 @@
     }
   },
   "summary_extension": {
-    "status": "prepared_not_submitted",
+    "status": "running_with_task0_failure_repair_prepared",
     "script": "scripts/rq3_summary_finish.sbatch",
     "module": "rq3.summary_finish",
     "source_run": "artifacts/rq3-v2-five-2367397",
@@ -386,6 +404,7 @@
     "semantic_review": "pending",
     "compressors": "Each target summarized by the other pinned Qwen model",
     "nominal_controls_recomputed": false,
-    "actual_length_controls": true
+    "actual_length_controls": true,
+    "job_array": "3155832"
   }
 }

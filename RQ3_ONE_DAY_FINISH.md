@@ -66,6 +66,34 @@ Logs: `rq3-summary-ARRAYID_0.log` and `_1.log`.
 
 ## Finish after execution
 
+### First array observation and guarded retry
+
+Array 3155832: task 0 failed after loading the Qwen27 compressor at the exact
+instruction-preservation check, before any summaries were reported. Task 1
+generated 9/10 mechanically valid summaries; the t32_a0 quarter failed checks,
+so only four points qualify for paired scoring. Task 1 was still running in
+the latest supplied accounting; its scoring success is not yet confirmed.
+
+The repair permits only outer whitespace trimming of a user message, while
+still requiring its entire non-whitespace body verbatim. This is a possible
+explanation of the original failure, not yet established by the actual native
+tokenizer preflight. All 30 prompts (five points, two ratios, three attempts)
+are checked before loading GPU weights. `--check-only` runs this with tokenizers
+only and records exact preservation versus whitespace trimming. If content
+beyond whitespace is missing, it still fails. Retry only task 0 into a new run
+directory after this preflight succeeds. Do not restart or cancel task 1.
+
+```bash
+HF_HUB_OFFLINE=1 .venv-rq3-family/bin/python -u -m rq3.summary_finish \
+  --check-only --target-key qwen14 \
+  --lock artifacts/rq3-family-prepared-1437203/models.json \
+  --source artifacts/rq3-v2-five-2367397/qwen14 \
+  --output "artifacts/rq3-summary-preflight-$(date +%Y%m%d-%H%M%S)" && \
+sbatch -A class_cse57669240fall2026 --array=0 scripts/rq3_summary_finish.sbatch \
+  artifacts/rq3-family-prepared-1437203/models.json \
+  artifacts/rq3-v2-five-2367397
+```
+
 1. Inspect job accounting, per-model summary coverage, baseline checks and CSVs.
 2. Review accepted summaries against the sanitized sources for changed facts,
    identifiers, polarity, uncertainty or decisions. Especially check t43_a1's

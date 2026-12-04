@@ -9,6 +9,12 @@ run in parallel. No new traces/models/downloads. Summary software is prepared,
 not yet executed; semantic fidelity remains pending review. TokenSkip and
 broader experiments remain incomplete rather than blocking the report.
 
+Summary array 3155832 started: task 0 failed the compressor content guard before
+summarization; task 1 produced 9/10 mechanically valid summaries and was loading
+the scoring model. A CPU preflight and strict-body/outer-whitespace-only guard
+are prepared for a task-0-only retry. No summary scoring completion is yet
+confirmed. Do not restart task 1 or treat budget checks as semantic review.
+
 **Per-point error analysis:** 14B's t43_a1 full trace selects human transfer
 instead of the gold reservation lookup. End retention preserves this mismatch;
 beginning retention fixes it but changes other correct choices away from gold.
