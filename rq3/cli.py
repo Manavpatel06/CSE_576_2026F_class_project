@@ -37,7 +37,7 @@ def load_labels(path, known):
     return labels
 
 
-def evaluate(rows, backend, ratios, seeds, length_controls, labels=None, external=None, population=None):
+def evaluate(rows, backend, ratios, seeds, length_controls, labels=None, external=None, population=None, methods=None):
     labels, external = labels or {}, external or {}
     population = population or digest([s["snapshot_id"] for s in rows])
     for s in rows:
@@ -94,6 +94,8 @@ def evaluate(rows, backend, ratios, seeds, length_controls, labels=None, externa
             raise ValueError("Expected a one-token filler")
         for control in length_controls:
             for method, ratio, seed, ids, provenance in variants:
+                if methods is not None and method not in methods:
+                    continue
                 logp = p0 if method == "original" else score(ids, control, filler[0])
                 m = metrics(tools, p0, logp, labels.get(s["snapshot_id"]))
                 gold_index = tools.index(s["gold_tool"]) if s.get("gold_tool") else None

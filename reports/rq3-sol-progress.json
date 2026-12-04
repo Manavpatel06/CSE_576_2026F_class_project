@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-26",
+  "as_of_local_date": "2026-12-04",
   "timezone": "America/Phoenix",
   "owner": "Punarva Bettadamane Channabasappa",
   "branch": "punarva/rq3-trace-compression",
@@ -259,7 +259,7 @@
       "numeric_results_inspected": false
     }
   ],
-  "local_offline_tests_passed": 58,
+  "local_offline_tests_passed": 61,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -281,7 +281,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Exact Qwen14 t43_a1 sanitized quarters inspected: 432 tokens each. Beginning retains lookup route and scores gold lookup; end retains repeated escalation and scores human transfer. Literal tool names masked, semantic cues remain. Case analysis complete; random-seed detail and broader compression baselines pending.",
+  "work_checkpoint": "One-day finish requested. Prepared cached cross-model half/quarter summaries on completed five-context Qwen traces, with actual-length controls, per-point checkpoints and fresh/saved baseline gate. Not yet executed on Sol; semantic summary review pending. TokenSkip/new models deferred.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -315,7 +315,7 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "python -m unittest discover -s tests; 58 passed after fenced-action recovery",
+  "local_offline_tests_last_run": "python -m unittest discover -s tests; 61 passed after summary extension",
   "midterm_report_section": "reports/RQ3_MIDTERM.md",
   "reference_revision_diagnostic": {
     "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -368,5 +368,24 @@
       "semantic_action_cues_present": true,
       "evidence": "User-supplied pinned-tokenizer decode of saved trace IDs using rq3.core.compress"
     }
+  },
+  "summary_extension": {
+    "status": "prepared_not_submitted",
+    "script": "scripts/rq3_summary_finish.sbatch",
+    "module": "rq3.summary_finish",
+    "source_run": "artifacts/rq3-v2-five-2367397",
+    "models": [
+      "qwen14",
+      "qwen27"
+    ],
+    "ratios": [
+      0.5,
+      0.25
+    ],
+    "max_rows_per_model": 85,
+    "semantic_review": "pending",
+    "compressors": "Each target summarized by the other pinned Qwen model",
+    "nominal_controls_recomputed": false,
+    "actual_length_controls": true
   }
 }

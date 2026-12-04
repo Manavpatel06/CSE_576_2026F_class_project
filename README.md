@@ -2,6 +2,13 @@
 
 ## Punarva's RQ3: trace compression
 
+**Deadline scope:** [one-day finish workflow](RQ3_ONE_DAY_FINISH.md) prepares
+half/quarter separate-model summaries on the existing five-context snapshots,
+with controls matched to actual summary length. Two independent GPU tasks can
+run in parallel. No new traces/models/downloads. Summary software is prepared,
+not yet executed; semantic fidelity remains pending review. TokenSkip and
+broader experiments remain incomplete rather than blocking the report.
+
 **Per-point error analysis:** 14B's t43_a1 full trace selects human transfer
 instead of the gold reservation lookup. End retention preserves this mismatch;
 beginning retention fixes it but changes other correct choices away from gold.

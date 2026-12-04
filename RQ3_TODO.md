@@ -1,5 +1,14 @@
 # RQ3 to-do: larger-model experiments
 
+## Current deadline scope
+
+User has one day. Follow RQ3_ONE_DAY_FINISH.md: reuse the completed five-context
+Qwen14/Qwen27 snapshots, add separate-model summaries with actual-length
+matched controls, review outputs and finish the report. No new model/cohort
+expansion or TokenSkip integration is included in this deadline scope. The
+historical proposed plan below is retained for reference; its initial pending
+status is superseded by the inspected results in reports/RQ3_FIVE_CONTEXT_RESULTS.md.
+
 Status: resumed by Punarva on November 13, 2026 (Arizona). The cross-family pilot
 driver and staged Slurm scripts are prepared; no new Sol job is confirmed.
 See RQ3_FAMILY_PILOT.md for the execution protocol and first CPU preparation job.
