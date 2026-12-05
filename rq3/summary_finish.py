@@ -45,6 +45,15 @@ def render_summary_prompt(tokenizer, instruction):
 def validate_summary(text, target, limit, source, tools):
     if not text.strip() or any(t in text for t in ("<think>", "</think>")):
         raise ValueError("Empty summary or reasoning markup")
+    candidate = text.strip()
+    if candidate.startswith("```json\n") and candidate.endswith("```"):
+        candidate = candidate[len("```json\n"):-3].strip()
+    try:
+        structured = json.loads(candidate)
+    except ValueError:
+        structured = None
+    if isinstance(structured, dict) and "name" in structured:
+        raise ValueError("Action-only JSON is not a reasoning summary")
     ids = target.encode(text, add_special_tokens=False)
     if not 0 < len(ids) <= limit:
         raise ValueError(f"Summary uses {len(ids)} tokens; budget {limit}")

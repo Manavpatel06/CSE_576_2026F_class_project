@@ -267,17 +267,29 @@
       "failure": "Compressor template dropped instruction/source guard; no summaries reported"
     },
     {
+      "id": "3156927_0",
+      "purpose": "Summary extension target Qwen14 retry",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:25:20",
+      "paired_eligible_points": 5,
+      "condition_rows": 85,
+      "baseline_max_error": 0.0,
+      "semantic_review": "t43 half decision shift; other four source comparisons pending"
+    },
+    {
       "id": "3155832_1",
       "purpose": "Summary extension target Qwen27",
-      "state": "RUNNING_LAST_OBSERVED",
-      "elapsed": "00:13:55",
-      "mechanically_accepted_summaries": 9,
-      "attempted_summaries": 10,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:44:52",
       "paired_eligible_points": 4,
-      "scoring_completed": false
+      "condition_rows": 68,
+      "baseline_max_error": 0.0,
+      "semantic_review": "Eight scored outputs action-only JSON; not valid reasoning summaries"
     }
   ],
-  "local_offline_tests_passed": 62,
+  "local_offline_tests_passed": 63,
   "rebuilt_input_directory_on_sol": "artifacts/rq2-rebuilt-66431499",
   "reconstructed_context_historical_byte_parity_verified": true,
   "historical_rq2_model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -299,7 +311,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Summary array 3155832_0 FAILED before summaries: exact compressor content check. 3155832_1 last observed RUNNING, 9/10 mechanically valid summaries (t32_a0 quarter excluded), four paired contexts awaiting score completion. CPU-only template preflight and outer-whitespace guard prepared for task0-only retry; actual cause not yet confirmed.",
+  "work_checkpoint": "Summary scoring completed (85 Qwen14 rows / 68 Qwen27 rows), baseline errors all zero. Review rejects scored Qwen27 action-only outputs as faithful summaries and flags Qwen14 t43_a1 half decision shift plus quarter unsupported human capability. Other four Qwen14 source comparisons pending; no new GPU run planned.",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -333,7 +345,7 @@
     "t48_a0",
     "t49_a0"
   ],
-  "local_offline_tests_last_run": "python -m unittest discover -s tests; 62 passed after strict-body template repair",
+  "local_offline_tests_last_run": "python -m unittest discover -s tests; 63 passed after action-only summary rejection",
   "midterm_report_section": "reports/RQ3_MIDTERM.md",
   "reference_revision_diagnostic": {
     "cached_config_snapshot": "40c069824f4251a91eefaf281ebe4c544efd3e18",
@@ -388,7 +400,7 @@
     }
   },
   "summary_extension": {
-    "status": "running_with_task0_failure_repair_prepared",
+    "status": "scored_with_fidelity_failures_remaining_source_review",
     "script": "scripts/rq3_summary_finish.sbatch",
     "module": "rq3.summary_finish",
     "source_run": "artifacts/rq3-v2-five-2367397",
@@ -401,10 +413,11 @@
       0.25
     ],
     "max_rows_per_model": 85,
-    "semantic_review": "pending",
+    "semantic_review": "Qwen27 scored action-only outputs invalid as reasoning summaries; Qwen14 t43_a1 half decision changed; other four source comparisons pending",
     "compressors": "Each target summarized by the other pinned Qwen model",
     "nominal_controls_recomputed": false,
     "actual_length_controls": true,
-    "job_array": "3155832"
+    "job_array": "3155832",
+    "review_report": "reports/RQ3_SUMMARY_REVIEW.md"
   }
 }

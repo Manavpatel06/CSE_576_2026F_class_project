@@ -8,6 +8,12 @@ from test_rq3 import CharacterTokenizer, FakeBackend, sample
 
 
 class SummaryFinishTests(unittest.TestCase):
+    def test_action_only_placeholder_json_is_not_a_reasoning_summary(self):
+        text = '{"name":"[TOOL]","arguments":{"reservation_id":"ABC"}}'
+        for candidate in [text, '```json\n' + text + '\n```']:
+            with self.subTest(candidate=candidate), self.assertRaisesRegex(ValueError, 'Action-only'):
+                validate_summary(candidate, CharacterTokenizer(), 1000, 'Check [TOOL] ABC', ['lookup'])
+
     def test_template_outer_whitespace_trim_allowed_but_source_loss_rejected(self):
         class Trim:
             def apply_chat_template(self, messages, **kwargs):

@@ -6,6 +6,12 @@ models, package installations or downloads. Genuine TokenSkip, larger cohorts,
 attribution-guided compression and full-trajectory evaluation remain explicitly
 pending. This scope does not represent all proposed RQ3 experiments as complete.
 
+Latest outcome: both scoring jobs completed, with 85 Qwen14 rows and 68 Qwen27
+rows and zero baseline discrepancies. Output review found action-only Qwen27
+outputs and a decision-changing Qwen14 summary. See reports/RQ3_SUMMARY_REVIEW.md
+before using summary scores in a report. Do not rerun GPUs solely to hide these
+negative outcomes; finalize existing results with explicit fidelity limitations.
+
 ## What is already evidenced
 
 Array 2367397: Qwen14 and Qwen27 each completed five traces / 80 conditions;

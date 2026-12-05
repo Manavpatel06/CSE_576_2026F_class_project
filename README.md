@@ -2,18 +2,24 @@
 
 ## Punarva's RQ3: trace compression
 
+**Summary execution and review:** jobs 3156927_0 and 3155832_1 completed 85/68
+rows; fresh baseline probability errors are all zero. Inspection found the
+scored Qwen27 outputs are action JSON, not reasoning summaries, and Qwen14's
+t43_a1 half summary changes the source's final decision. Do not treat their
+high scores as faithful-compression gains. See [summary review](reports/RQ3_SUMMARY_REVIEW.md).
+Eight other Qwen14 prose summaries still need full source comparison. The
+five-context deletion/truncation study remains the main evidenced result.
+
 **Deadline scope:** [one-day finish workflow](RQ3_ONE_DAY_FINISH.md) prepares
 half/quarter separate-model summaries on the existing five-context snapshots,
 with controls matched to actual summary length. Two independent GPU tasks can
-run in parallel. No new traces/models/downloads. Summary software is prepared,
-not yet executed; semantic fidelity remains pending review. TokenSkip and
+run in parallel. No new traces/models/downloads. Summary execution completed;
+fidelity/output-format failures and remaining review are documented above. TokenSkip and
 broader experiments remain incomplete rather than blocking the report.
 
-Summary array 3155832 started: task 0 failed the compressor content guard before
-summarization; task 1 produced 9/10 mechanically valid summaries and was loading
-the scoring model. A CPU preflight and strict-body/outer-whitespace-only guard
-are prepared for a task-0-only retry. No summary scoring completion is yet
-confirmed. Do not restart task 1 or treat budget checks as semantic review.
+Historical summary failure: 3155832_0 failed the exact content guard. CPU
+preflight confirmed outer-whitespace trimming only; retry 3156927_0 and original
+3155832_1 then completed scoring. Mechanical checks did not establish fidelity.
 
 **Per-point error analysis:** 14B's t43_a1 full trace selects human transfer
 instead of the gold reservation lookup. End retention preserves this mismatch;

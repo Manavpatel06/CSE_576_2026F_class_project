@@ -1,5 +1,21 @@
 # Punarva: RQ3 meeting update
 
+## December 4: summary extension and review
+
+- Summary extension finished without regenerating original traces: 85 rows on
+  five Qwen14 points, 68 on four Qwen27 points. Fresh/saved baseline probability
+  differences are exactly zero at every scored point.
+- Qwen27's scored outputs were 20-25-token action JSON objects, not reasoning
+  summaries. Their identical outputs at both upper budgets explain the same
+  1.68% actual retained fraction and identical scores. Report as an output-format
+  failure/action-extraction diagnostic, not faithful reasoning compression.
+- Qwen14's half-budget summaries reached 100% gold-tool accuracy before review,
+  but t43_a1 changed the original immediate escalation to asking first and
+  conditional escalation. This is not a faithful preservation improvement.
+- Eight prose summaries on the other four Qwen14 contexts need source review.
+  Keep nominal five-context truncation/deletion results as the main finding.
+  No new GPU run is needed to document these negative summary findings.
+
 ## November 26: corrected five-context results
 
 - Exact t43_a1 sanitized quarters checked: both retain 432 tokens. The beginning
