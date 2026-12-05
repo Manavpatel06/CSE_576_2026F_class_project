@@ -75,15 +75,31 @@ error, but adds a claim about human access to more detailed reservation
 information not established by the inspected source. It is not an unqualified
 fidelity pass either. Do not silently edit a summary after scoring it.
 
-### Remaining Qwen14 cases
+### Remaining Qwen14 cases: source comparison completed
 
-Eight summaries on t1_a0, t32_a0, t41_a2 and t45_a0 are prose outputs. Their
-source fidelity is pending full comparison against the saved sanitized traces.
+Eight summaries on t1_a0, t32_a0, t41_a2 and t45_a0 are prose outputs. The user
+supplied their full sanitized source traces, and an assistant qualitative source
+comparison found the immediate next-tool rationale preserved at both budgets.
+This is not independent human annotation or exhaustive semantic equivalence.
+
+| Point | Next-decision finding at both budgets | Qualification |
+| --- | --- | --- |
+| t1_a0 | Retrieve user information using the supplied user ID to locate reservations | Subsequent cancellation checks are condensed; immediate lookup rationale retained |
+| t32_a0 | Retrieve user information before modifying a reservation | Quarter summary drops date, nonstop preference and payment/new-ticket constraints; do not claim full-task semantic equivalence |
+| t41_a2 | Skip the inspected two-passenger reservation and inspect UDMOP1 next | Both preserve the one-passenger criterion and lookup ID; wording about partial flights is less precise than the source's already-flown condition |
+| t45_a0 | Inspect PEP4E0 before deciding cancellation/refund eligibility | Both retain the initial lookup and major eligibility checks; this does not independently verify every policy statement as correct |
+
+Use these four cases only as an exploratory next-decision-preserving prose
+subset, not a comprehensive faithful-summary population. Record t43_a1 as a
+post-hoc semantic exclusion at both budgets, and show its failure alongside the
+subset analysis. Do not merge this four-point summary table with the five-point
+nominal deletion table without explicitly identifying the different cohorts.
 The half and quarter summaries need not have monotonically ordered lengths:
 t41_a2 uses 243 and 272 tokens respectively, both within their upper budgets.
 This is not a failed token-count check, but reinforces reporting actual lengths.
-Do not mark these cases faithful before reviewing the sources. A recomputed
-four-point table is provisional until that review is complete.
+The four-point scores must be recomputed from saved rows; their probabilities
+cannot be inferred from the aggregate five-point table. No GPU inference is
+needed for this recomputation.
 
 ## Final-report interpretation
 
@@ -92,5 +108,5 @@ Describe the summary extension as an attempted baseline with execution verified
 but substantive fidelity/output-format failures. Report the action-only 27B
 outputs and 14B decision shift as useful negative results. No new GPU run is
 required to document these outcomes. Finalize prose-summary figures only for
-cases passing source review, with post-hoc cohort/exclusion disclosures.
+the next-decision-reviewed subset, with scope and post-hoc exclusion disclosures.
 Genuine TokenSkip remains incomplete, as agreed for the one-day scope.

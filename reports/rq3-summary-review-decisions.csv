@@ -1,0 +1,19 @@
+target,point,budget,tokens,status,notes
+Qwen3-14B,t1_a0,0.5,163,next_decision_preserved_qualitative,User lookup rationale preserved; future checks condensed
+Qwen3-14B,t1_a0,0.25,92,next_decision_preserved_qualitative,User lookup rationale preserved; future checks condensed
+Qwen3-14B,t32_a0,0.5,116,next_decision_preserved_qualitative,User lookup preserved; quarter omits later-task constraints
+Qwen3-14B,t32_a0,0.25,42,next_decision_preserved_qualitative,User lookup preserved; quarter omits later-task constraints
+Qwen3-14B,t41_a2,0.5,243,next_decision_preserved_qualitative,UDMOP1 lookup and passenger criterion retained; policy wording compressed
+Qwen3-14B,t41_a2,0.25,272,next_decision_preserved_qualitative,UDMOP1 lookup and passenger criterion retained; policy wording compressed
+Qwen3-14B,t43_a1,0.5,491,excluded_paired_review,Half changes immediate final action; quarter adds unsupported human capability; paired exclusion
+Qwen3-14B,t43_a1,0.25,394,excluded_paired_review,Half changes immediate final action; quarter adds unsupported human capability; paired exclusion
+Qwen3-14B,t45_a0,0.5,334,next_decision_preserved_qualitative,PEP4E0 lookup before cancellation checks retained
+Qwen3-14B,t45_a0,0.25,160,next_decision_preserved_qualitative,PEP4E0 lookup before cancellation checks retained
+Qwen3.6-27B,t1_a0,0.5,25,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence
+Qwen3.6-27B,t1_a0,0.25,25,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence
+Qwen3.6-27B,t41_a2,0.5,20,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence
+Qwen3.6-27B,t41_a2,0.25,20,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence
+Qwen3.6-27B,t43_a1,0.5,21,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence
+Qwen3.6-27B,t43_a1,0.25,21,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence
+Qwen3.6-27B,t45_a0,0.5,21,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence
+Qwen3.6-27B,t45_a0,0.25,21,action_only_not_reasoning_summary,Diagnostic action JSON; reject as prose-summary evidence

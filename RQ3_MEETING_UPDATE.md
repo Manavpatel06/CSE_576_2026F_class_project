@@ -12,7 +12,10 @@
 - Qwen14's half-budget summaries reached 100% gold-tool accuracy before review,
   but t43_a1 changed the original immediate escalation to asking first and
   conditional escalation. This is not a faithful preservation improvement.
-- Eight prose summaries on the other four Qwen14 contexts need source review.
+- Eight prose summaries on the other four Qwen14 contexts have passed a
+  qualitative immediate-next-decision source comparison, with omissions of
+  some later-task constraints. Reaggregate the four-point scores on CPU and
+  disclose the post-hoc exclusion; do not claim full semantic equivalence.
   Keep nominal five-context truncation/deletion results as the main finding.
   No new GPU run is needed to document these negative summary findings.
 

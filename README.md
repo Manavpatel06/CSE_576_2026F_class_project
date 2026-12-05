@@ -7,7 +7,10 @@ rows; fresh baseline probability errors are all zero. Inspection found the
 scored Qwen27 outputs are action JSON, not reasoning summaries, and Qwen14's
 t43_a1 half summary changes the source's final decision. Do not treat their
 high scores as faithful-compression gains. See [summary review](reports/RQ3_SUMMARY_REVIEW.md).
-Eight other Qwen14 prose summaries still need full source comparison. The
+Eight other Qwen14 prose summaries have now been compared with source traces:
+immediate lookup decisions and main rationales are preserved, while some later
+constraints are omitted. Treat this as a four-point exploratory next-decision
+subset, not exhaustive semantic equivalence. Saved scores need CPU reaggregation. The
 five-context deletion/truncation study remains the main evidenced result.
 
 **Deadline scope:** [one-day finish workflow](RQ3_ONE_DAY_FINISH.md) prepares
