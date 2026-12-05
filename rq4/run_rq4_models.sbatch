@@ -27,6 +27,7 @@ export HF_HOME=${HF_HOME:-/scratch/$USER/hf_cache}
 export HF_HUB_OFFLINE=1          # weights were downloaded beforehand; never hit the network mid-job
 export USE_HUB_KERNELS=NO        # plain PyTorch kernels (no Hub downloads), same as the RQ3 pilot
 export PYTHONUNBUFFERED=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True  # long GPT-OSS prompts: avoid OOM from fragmentation
 
 echo "== $(date) on $(hostname): model=$MODEL env=$ENV"
 nvidia-smi --query-gpu=name,memory.total --format=csv

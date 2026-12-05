@@ -718,13 +718,25 @@ class ToolScorer:
 
         fulls, L = self._cands(prefix)
         raw = {}
+        cuda = torch.cuda.is_available()
         with torch.no_grad():
             for name, f in zip(self.names, fulls):
                 keep = len(f) - L + 1  # logits at positions L-1 .. end
-                o, _ = self._forward(torch.tensor([f], device=self.model.device), keep=keep)
+                ids = torch.tensor([f], device=self.model.device)
+                try:
+                    o, _ = self._forward(ids, keep=keep)
+                except torch.OutOfMemoryError:
+                    # GPT-OSS's eager attention (sinks; no SDPA) builds several L x L matrices;
+                    # a ~9k-token prompt can fail on fragmentation alone. Free the cache, try once more.
+                    o = None
+                    torch.cuda.empty_cache()
+                    o, _ = self._forward(ids, keep=keep)
                 lps = torch.log_softmax(o.logits[0].float(), -1)
                 off = len(f) - lps.shape[0]  # position of row 0 (0 when all logits came back)
                 raw[name] = sum(lps[j - 1 - off, f[j]].item() for j in range(L, len(f)))
+                del o, lps
+                if cuda:
+                    torch.cuda.empty_cache()  # same numbers; keeps long prompts from fragmenting memory
         return normalize(raw)
 
     def verify(self, prefix: str, tol: float = 0.02) -> float:
