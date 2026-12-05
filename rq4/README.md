@@ -150,6 +150,41 @@ write* on this repo, stored in Colab Secrets as `GITHUB_TOKEN`. Phi-4-reasoning 
 40 GB GPU, Qwen3.6-27B an 80 GB one; the notebook runs whatever fits. Colab uses its own
 torch version (transformers in the same 5.x range as Sol).
 
+## Order test and GPT-OSS-20B (Dec 4 meeting)
+
+**Order test.** In the main conditions the helper is in the user turn, so it always comes before
+the model's reasoning. Venkatesh asked whether "reasoning wins" is just because the reasoning comes
+last. `run_swap.py` moves the same helper block to right after the reasoning, just before the tool
+call (Qwen/Phi: visible text after `</think>`; GPT-OSS: a commentary message after the analysis
+message). Everything else is the main run's: points, R, B, blocks, chat format, scorer mode.
+
+| order-test condition | mirrors | question |
+|---|---|---|
+| `ctx+R+H` | `ctx+H+R` | does the correct helper help more when it comes last? |
+| `ctx+R+Hwrong` | `ctx+Hwrong+R` | does a wrong helper now beat correct reasoning? |
+| `ctx+RtoB+H` | `ctx+H+RtoB` | does the helper win more often against redirected reasoning? |
+| `ctx+R+Fill` | `ctx+Fill+R` | control: does any text in that slot move the decision? |
+
+`analyze_swap.py` writes `results/<model>/rq4_swap_summary.md`, `results/models/swap_order.md` and
+`swap_order.png` (helper effects in both orders, after - before, and true-conflict counts).
+`--rescore-before` (`RESCORE=1` in the sbatch) re-scores the helper-before conditions in the same job;
+use it for Qwen3-14B, whose main run was made in October in another environment.
+
+**GPT-OSS-20B** (`openai/gpt-oss-20b`, a model the whole team shares). Harmony chat format: the
+reasoning is the analysis-channel message, the tool call is a new assistant message addressed to
+`functions.<name>`. The template writes earlier calls as `<|start|>assistant to=functions.NAME<|channel|>`,
+while the Harmony spec has the model write `<|channel|>commentary to=functions.NAME <|constrain|>`, so
+`run_rq4.py` first lets the model open a call on its own (greedy) and scores in the form it writes
+(`call_probe` in `run_info.json`). Sampling: temperature 1, top-p 1 (OpenAI's recommendation);
+reasoning effort medium (template default); MXFP4 weights dequantized to bf16 on the A100.
+
+```bash
+sbatch --export=ALL,MODEL=openai/gpt-oss-20b rq4/download_models.sbatch    # CPU: ~13 GB + format check
+sbatch --export=ALL,MODEL=openai/gpt-oss-20b rq4/run_rq4_models.sbatch     # GPU: main run (resubmit if cut)
+sbatch --export=ALL,RESCORE=1 rq4/run_swap.sbatch                         # GPU: order test, Qwen3-14B
+sbatch --export=ALL,MODEL=Qwen/Qwen3.6-27B rq4/run_swap.sbatch            # order test on another model
+```
+
 ## Outputs
 
 - `data/airline_replay.json` – tools, policy sections, tasks with replayed tool outputs

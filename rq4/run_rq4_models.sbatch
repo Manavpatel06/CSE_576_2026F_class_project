@@ -4,6 +4,7 @@
 #   mkdir -p rq4/logs
 #   sbatch --export=ALL,MODEL=Qwen/Qwen3.6-27B rq4/run_rq4_models.sbatch
 #   sbatch --export=ALL,MODEL=microsoft/Phi-4-reasoning rq4/run_rq4_models.sbatch
+#   sbatch --export=ALL,MODEL=openai/gpt-oss-20b rq4/run_rq4_models.sbatch
 # Both steps resume where they stopped, so if a job hits the time limit just submit it again.
 #SBATCH -J rq4m
 #SBATCH -p public

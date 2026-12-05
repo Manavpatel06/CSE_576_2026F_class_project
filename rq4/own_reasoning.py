@@ -12,6 +12,7 @@ points already written, so a job that hits the time limit can just be resubmitte
 
   python own_reasoning.py --model Qwen/Qwen3.6-27B
   python own_reasoning.py --model microsoft/Phi-4-reasoning
+  python own_reasoning.py --model openai/gpt-oss-20b      # reasoning = its analysis channel
 """
 
 import argparse
@@ -77,8 +78,8 @@ def main():
             t0 = time.time()
             prompt = fmt.render(c["system"], c["messages"], replay["tools"], thinking=True) + fmt.think_open
             gen = generate(model, tok, prompt, max_think, sample=True, seed=args.seed + n,
-                           stop=["</think>"], sampling=sampling)
-            raw, truncated = clean_think(gen, tok)
+                           stop=fmt.think_stops, sampling=sampling)
+            raw, truncated = clean_think(gen, tok, fmt.think_stops)
             rec = {k: c[k] for k in CONTEXT_KEYS}
             rec.update({
                 "model": args.model,

@@ -1,6 +1,7 @@
 #!/bin/bash
-# Download Qwen3.6-27B and Phi-4-reasoning (pinned revisions) and check their chat formats.
-# CPU only. Submit from the repo root:   mkdir -p rq4/logs && sbatch rq4/download_models.sbatch
+# Download model checkpoints and check their chat formats. CPU only. Submit from the repo root:
+#   mkdir -p rq4/logs && sbatch rq4/download_models.sbatch                                   # all models
+#   sbatch --export=ALL,MODEL=openai/gpt-oss-20b rq4/download_models.sbatch                  # one model
 #SBATCH -J rq4dl
 #SBATCH -p public
 #SBATCH -q class
@@ -20,5 +21,5 @@ unset HF_HUB_OFFLINE
 module load mamba/latest
 source activate "${ENV:-rq4m}"
 cd rq4
-python download_models.py
+python download_models.py ${MODEL:+--model "$MODEL"}
 echo "== done $(date)"

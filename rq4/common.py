@@ -78,6 +78,17 @@ FOLLOWUP_CONDITIONS = [
 ]
 FOLLOWUP_SNAPSHOTS_PATH = DATA_DIR / "snapshots_helper.jsonl"
 
+# Order test (run_swap.py, asked for in the Dec 4 meeting). In CONDITIONS the helper sits in
+# the user turn, so it always comes BEFORE the reasoning. Here it is moved to right AFTER the
+# reasoning, just before the tool call; everything else (A, B, R, the blocks) is unchanged.
+# Each row names the CONDITIONS row it mirrors, so the two orders compare point by point.
+SWAP_CONDITIONS = [
+    ("ctx+R+H", "H", "R", "helper after own reasoning", "ctx+H+R"),
+    ("ctx+R+Hwrong", "Hwrong", "R", "conflict, helper last: wrong helper after own reasoning", "ctx+Hwrong+R"),
+    ("ctx+RtoB+H", "H", "RtoB", "conflict, helper last: helper after reasoning redirected to B", "ctx+H+RtoB"),
+    ("ctx+R+Fill", "Fill", "R", "length-matched filler after own reasoning (control)", "ctx+Fill+R"),
+]
+
 
 # ---------------------------------------------------------------- data
 def load_replay(path=REPLAY_PATH) -> dict:
@@ -287,6 +298,14 @@ MODEL_PRESETS = {
                                   "revision": "1de18ec97600877ce63dbf60c73b998da99f0195",
                                   "sampling": {"temperature": 0.8, "top_p": 0.95, "top_k": 50},
                                   "max_think_tokens": 4096},
+    # Team-wide common model (Dec 4 meeting). Harmony chat format; OpenAI's recommended
+    # sampling (temperature 1, top-p 1, no top-k) and the template's default reasoning effort
+    # (medium). No revision pinned yet: run_info.json records the commit that was used.
+    # The MXFP4 weights are dequantized to bf16 at load time (A100 has no MXFP4 kernels).
+    "openai/gpt-oss-20b": {"tag": "gpt_oss_20b", "label": "GPT-OSS-20B",
+                           "sampling": {"temperature": 1.0, "top_p": 1.0, "top_k": 0},
+                           "max_think_tokens": 2048, "mxfp4_dequantize": True,
+                           "download_ignore": ["original/*", "metal/*"]},
 }
 
 
@@ -321,25 +340,39 @@ def load_model(name: str, dtype: str = "bfloat16"):
     rev = preset(name).get("revision")
     tok = AutoTokenizer.from_pretrained(name, revision=rev)
     dt = getattr(torch, dtype)
+    extra = {}
+    if preset(name).get("mxfp4_dequantize"):
+        try:  # GPT-OSS: MXFP4 kernels need Hopper + Hub kernels; dequantize to bf16 instead
+            from transformers import Mxfp4Config
+            extra["quantization_config"] = Mxfp4Config(dequantize=True)
+        except ImportError:
+            print("NOTE: transformers has no Mxfp4Config; loading GPT-OSS with its default quantization")
     errors = []
-    for cls_name in ("AutoModelForCausalLM", "AutoModelForImageTextToText", "AutoModelForMultimodalLM"):
-        cls = getattr(transformers, cls_name, None)
-        if cls is None:
-            continue
-        for dkw in ({"dtype": dt}, {"torch_dtype": dt}):
-            try:
-                model = cls.from_pretrained(name, revision=rev, device_map="auto", **dkw)
-            except TypeError as e:  # older transformers only knows torch_dtype
-                errors.append(f"{cls_name}: {e}")
+    for qkw in ([extra, {}] if extra else [{}]):  # if the dequantize option is refused, load as shipped
+        for cls_name in ("AutoModelForCausalLM", "AutoModelForImageTextToText", "AutoModelForMultimodalLM"):
+            cls = getattr(transformers, cls_name, None)
+            if cls is None:
                 continue
-            except (ValueError, KeyError) as e:  # this auto class doesn't cover the model
-                errors.append(f"{cls_name}: {e}")
-                break
-            model.eval()
-            print(f"loaded {name}@{rev or 'default'} with {cls_name} ({dtype}), "
-                  f"transformers {transformers.__version__}, torch {torch.__version__}")
-            return tok, model
+            for dkw in ({"dtype": dt}, {"torch_dtype": dt}):
+                try:
+                    model = cls.from_pretrained(name, revision=rev, device_map="auto", **dkw, **qkw)
+                except TypeError as e:  # older transformers only knows torch_dtype
+                    errors.append(f"{cls_name}{' +dequantize' if qkw else ''}: {e}")
+                    continue
+                except (ValueError, KeyError) as e:  # this auto class doesn't cover the model
+                    errors.append(f"{cls_name}{' +dequantize' if qkw else ''}: {e}")
+                    break
+                model.eval()
+                print(f"loaded {name}@{rev or 'default'} with {cls_name} ({dtype}"
+                      f"{', MXFP4 dequantized' if qkw else ''}), commit {resolved_revision(model)}, "
+                      f"transformers {transformers.__version__}, torch {torch.__version__}")
+                return tok, model
     raise RuntimeError(f"could not load {name}:\n" + "\n".join(errors))
+
+
+def resolved_revision(model):
+    """Hub commit the weights came from (recorded in run_info.json when no revision is pinned)."""
+    return getattr(getattr(model, "config", None), "_commit_hash", None)
 
 
 # ------------------------------------------------------- chat formats
@@ -362,31 +395,52 @@ def hermes_tools_text(tools: list) -> str:
     )
 
 
+HARMONY_THINK_OPEN = "<|channel|>analysis<|message|>"
+HARMONY_THINK_CLOSE = "<|end|><|start|>assistant"
+HARMONY_STOPS = ["<|end|>", "<|call|>", "<|return|>"]
+
+
 class ChatFormat:
     """How one model's chat template writes system text, tool calls and thinking.
 
     Found by rendering small probe conversations with the model's own tokenizer:
       native_tools  template renders the tool list and assistant tool calls itself
       call_open     text that opens a tool call, up to the tool name
-                    ('<tool_call>\\n{"name": "' for Qwen3, '<tool_call>\\n<function=' for Qwen3.6)
-      name_close    character right after the tool name ('"' or '>')
+                    ('<tool_call>\\n{"name": "' for Qwen3, '<tool_call>\\n<function=' for Qwen3.6,
+                    ' to=functions.' for GPT-OSS's Harmony template)
+      name_close    text right after the tool name ('"', '>', or a Harmony token)
       keeps_system  template keeps a system message (Phi-4-reasoning's drops it)
-      think_open    what to append to the generation prompt to be inside <think>
-                    ('' when the prompt already ends with '<think>\\n', as in Qwen3.6)
+      think_open    what to append to the generation prompt to be inside the reasoning
+                    ('' when the prompt already ends with '<think>\\n', as in Qwen3.6;
+                    the analysis-channel header for Harmony)
+      think_close   text between the reasoning and the tool call ('\\n</think>\\n\\n', or
+                    '<|end|><|start|>assistant': Harmony puts the call in a new message)
+      think_stops   strings that end the reasoning when the model writes it
+      harmony       GPT-OSS's Harmony format
+    For Harmony the template writes earlier calls as '<|start|>assistant to=functions.NAME', but the
+    model may write '<|channel|>commentary to=functions.NAME <|constrain|>' itself; probe_call_form()
+    checks on the GPU and switches to the model's own form (call_source = 'model').
     """
 
     def __init__(self, tok):
         self.tok = tok
+        gen = self._apply([{"role": "user", "content": "hi"}], gen=True, thinking=True)
+        self.harmony = gen.rstrip().endswith("<|start|>assistant")
         self.native_tools, self.call_open, self.name_close = self._probe_tools()
+        self.call_source = "template"
         sys_probe = [{"role": "system", "content": PROBE_SYS}, {"role": "user", "content": "hi"}]
         self.keeps_system = PROBE_SYS in self._apply(sys_probe)
-        gen = self._apply([{"role": "user", "content": "hi"}], gen=True, thinking=True)
+        if self.harmony:
+            self.think_open, self.think_close = HARMONY_THINK_OPEN, HARMONY_THINK_CLOSE
+            self.think_stops = list(HARMONY_STOPS)
+            return
         if gen.endswith("<think>\n"):
             self.think_open = ""
         elif gen.endswith("<think>"):
             self.think_open = "\n"
         else:
             self.think_open = "<think>\n"
+        self.think_close, self.think_stops = "\n</think>\n\n", ["</think>"]
 
     def _apply(self, msgs, tools=None, gen=False, thinking=True):
         kw = {"tokenize": False, "add_generation_prompt": gen, "enable_thinking": thinking}
@@ -414,6 +468,13 @@ class ChatFormat:
             return fallback
         if PROBE_DESC not in s:
             return fallback
+        m = re.search(r"to=functions\." + re.escape(PROBE_TOOL), s)
+        if self.harmony and m:  # '<|start|>assistant to=functions.NAME<|channel|>commentary json<|message|>'
+            j = s.rfind("<|start|>assistant", 0, m.start())
+            name_at = m.end() - len(PROBE_TOOL)
+            head = s[j + len("<|start|>assistant"):name_at] if j >= 0 else " to=functions."
+            tail = re.match(r"\s*<\|[a-z_]+\|>", s[m.end():])
+            return True, head, tail.group(0) if tail else s[m.end()]
         for m in reversed(list(re.finditer(re.escape(PROBE_TOOL), s))):
             j = s.rfind("<tool_call>", 0, m.start())
             if j >= 0 and m.start() - j <= 40 and m.end() < len(s):
@@ -450,14 +511,30 @@ class ChatFormat:
                 first["content"] = sys_text + "\n\n" + first["content"]
         return self._apply(msgs, tools=tools if self.native_tools else None, gen=True, thinking=thinking)
 
-    def prefix(self, base: str, think: str) -> str:
-        """Prefill: <think>{think}</think> then the tool-call opening (empty think = non-thinking)."""
-        return base + self.think_open + (think or "").strip() + "\n</think>\n\n" + self.call_open
+    def thought(self, base: str, think: str) -> str:
+        """Prompt + the (possibly empty) reasoning, up to where the tool call starts."""
+        return base + self.think_open + (think or "").strip() + self.think_close
+
+    def prefix(self, base: str, think: str, after: str = None) -> str:
+        """Prefill: reasoning, then (order test only) the helper block `after` it, then the
+        tool-call opening. Empty think = no reasoning. Without `after` the prefill is the same
+        as in every earlier run."""
+        s = self.thought(base, think)
+        if after:  # visible assistant text between the reasoning and the call
+            if self.harmony:
+                s += "<|channel|>commentary<|message|>" + after.strip() + "<|end|><|start|>assistant"
+            else:
+                s += after.strip() + "\n\n"
+        return s + self.call_open
+
+    def set_call(self, call_open: str, name_close: str, source: str):
+        self.call_open, self.name_close, self.call_source = call_open, name_close, source
 
     def describe(self) -> dict:
         return {"native_tools": self.native_tools, "call_open": self.call_open,
                 "name_close": self.name_close, "keeps_system": self.keeps_system,
-                "think_open": self.think_open}
+                "think_open": self.think_open, "think_close": self.think_close,
+                "harmony": self.harmony, "call_source": self.call_source}
 
 
 _FORMATS = {}
@@ -478,6 +555,13 @@ def check_template(tok) -> list:
     """Notes on how this model's template differs from Qwen3's (for the log)."""
     f = chat_format(tok)
     notes = []
+    if f.harmony:
+        notes.append("Harmony format (GPT-OSS): reasoning = analysis message, tool call = new assistant "
+                     f"message opened by {f.call_open!r}, name closed by {f.name_close!r} "
+                     f"(form from the {f.call_source}; run_rq4.py checks it against what the model writes)")
+        if not f.native_tools:
+            notes.append("template has no tool support: tools and JSON <tool_call> format given in plain text")
+        return notes
     if f.call_open != HERMES_OPEN:
         notes.append(f"tool calls open with {f.call_open!r} and the name ends with {f.name_close!r}")
     if not f.native_tools:
@@ -515,13 +599,37 @@ def generate(model, tok, prompt: str, max_new_tokens: int, sample: bool, seed: i
     return tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=False)
 
 
-def clean_think(gen: str, tok) -> tuple:
-    """(reasoning text before </think>, truncated?) from a generated continuation."""
-    truncated = "</think>" not in gen
-    raw = gen.split("</think>")[0]
+def clean_think(gen: str, tok, stops=("</think>",)) -> tuple:
+    """(reasoning text before the first stop string, truncated?) from a generated continuation.
+    stops = ChatFormat.think_stops ('</think>', or Harmony's '<|end|>' ...)."""
+    cut = [gen.find(s) for s in stops if s in gen]
+    truncated = not cut
+    raw = gen[:min(cut)] if cut else gen
     for t in {tok.eos_token, "<|im_end|>", "<|endoftext|>", "<|end|>"} - {None}:
         raw = raw.replace(t, "")
     return raw.strip(), truncated
+
+
+def probe_call_form(model, tok, fmt, thoughts: list, tries: int = 5) -> dict:
+    """Harmony only: read off how the model itself opens a tool call after its reasoning.
+
+    `thoughts` = prompts that end right where the call starts (ChatFormat.thought). The model
+    continues greedily; the first continuation that addresses 'to=functions.<name>' sets
+    call_open / name_close, so tools are scored in the form the model writes. If none does
+    (it answers in text instead), the template's form is kept and the log says so."""
+    seen = []
+    for t in thoughts[:tries]:
+        gen = generate(model, tok, t, 32, sample=False, seed=0, stop=["<|message|>", "<|call|>"])
+        seen.append(gen[:160])
+        m = re.search(r"^((?:(?!<\|message\|>).)*?to=functions\.)([A-Za-z0-9_]+)(\s*<\|[a-z_]+\|>|\s)",
+                      gen, re.S)
+        if m:
+            fmt.set_call(m.group(1), m.group(3), "model")
+            return {"call_source": "model", "call_open": fmt.call_open, "name_close": fmt.name_close,
+                    "probe_output": gen[:160], "tries": len(seen)}
+    print("WARNING: the model did not open a tool call in the probe; keeping the template's call form")
+    return {"call_source": "template", "call_open": fmt.call_open, "name_close": fmt.name_close,
+            "probe_outputs": seen}
 
 
 def assistant_prefix(base: str, think: str, fmt: ChatFormat = None) -> str:

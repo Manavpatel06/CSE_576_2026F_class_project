@@ -31,7 +31,7 @@ from pathlib import Path
 from common import (
     BASE_MODEL, CONDITIONS, REPLAY_PATH, ROOT, ToolScorer, action_phrase, chat_format, check_template,
     count_tokens, kl, load_model, load_replay, make_filler, make_helper, model_paths, preset,
-    redirect_reasoning, tool_names, with_helper,
+    probe_call_form, redirect_reasoning, resolved_revision, tool_names, with_helper,
 )
 
 FIELDS = ["snapshot", "task_id", "condition", "gt_tool", "gt_tool_type", "wrong_tool", "p_gt", "p_wrong",
@@ -97,6 +97,12 @@ def main():
 
     tok, model = load_model(args.model, args.dtype)
     fmt = chat_format(tok)
+    call_probe = None
+    if fmt.harmony:  # score tools in the call form this model writes (see common.probe_call_form)
+        call_probe = probe_call_form(model, tok, fmt, [
+            fmt.thought(fmt.render(s["system"], s["messages"], replay["tools"], thinking=True), s["reasoning"])
+            for s in snaps[:5]])
+        print("call form probe:", call_probe)
     print("chat format:", fmt.describe())
     for note in check_template(tok):
         print("NOTE chat template:", note)
@@ -175,8 +181,10 @@ def main():
         snap_rel = str(snap_path)
     info = {"model": args.model, "label": preset(args.model)["label"], "snapshots": snap_rel,
             "chat_format": fmt.describe(), "scorer_mode": scorer.mode,
-            "revision": preset(args.model).get("revision"),
+            "revision": preset(args.model).get("revision"), "resolved_revision": resolved_revision(model),
             "sampling": preset(args.model)["sampling"], "dtype": args.dtype}
+    if call_probe:
+        info["call_probe"] = call_probe
     (out / "run_info.json").write_text(json.dumps(info, indent=2))
     ex_path = out / "rq4_examples.md"
     if examples and not ex_path.exists():
