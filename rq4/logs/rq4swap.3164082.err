@@ -1,0 +1,112 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+Loading weights:   0%|          | 0/411 [00:00<?, ?it/s]Loading weights:   0%|          | 1/411 [00:03<27:06,  3.97s/it]Loading weights:   1%|          | 5/411 [00:08<11:06,  1.64s/it]Loading weights:   2%|▏         | 7/411 [00:10<09:14,  1.37s/it]Loading weights:   5%|▌         | 22/411 [00:12<02:12,  2.93it/s]Loading weights:   6%|▌         | 24/411 [00:13<02:19,  2.77it/s]Loading weights:   9%|▉         | 39/411 [00:14<01:19,  4.67it/s]Loading weights:  10%|▉         | 41/411 [00:16<01:41,  3.66it/s]Loading weights:  14%|█▎        | 56/411 [00:17<01:04,  5.47it/s]Loading weights:  14%|█▍        | 58/411 [00:18<01:09,  5.07it/s]Loading weights:  18%|█▊        | 73/411 [00:21<01:04,  5.28it/s]Loading weights:  18%|█▊        | 75/411 [00:21<01:08,  4.88it/s]Loading weights:  22%|██▏       | 90/411 [00:23<00:50,  6.31it/s]Loading weights:  22%|██▏       | 92/411 [00:25<01:17,  4.11it/s]Loading weights:  26%|██▌       | 107/411 [00:27<00:52,  5.82it/s]Loading weights:  31%|███       | 126/411 [00:27<00:27, 10.50it/s]Loading weights:  43%|████▎     | 177/411 [00:27<00:08, 28.03it/s]Loading weights:  55%|█████▌    | 228/411 [00:27<00:03, 51.00it/s]Loading weights:  68%|██████▊   | 279/411 [00:27<00:01, 80.18it/s]Loading weights:  80%|████████  | 330/411 [00:27<00:00, 115.86it/s]Loading weights:  93%|█████████▎| 381/411 [00:27<00:00, 157.53it/s]Loading weights: 100%|██████████| 411/411 [00:27<00:00, 14.71it/s] 
+[W1204 20:27:39.564125819 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2556428288 bytes (free: 1837039616, total: 85125496832).
+[W1204 20:28:37.689319555 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3951034368 bytes (free: 3734962176, total: 85125496832).
+[W1204 20:28:52.312033488 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3955228672 bytes (free: 484376576, total: 85125496832).
+[W1204 20:29:50.294273467 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3969908736 bytes (free: 408879104, total: 85125496832).
+[W1204 20:40:40.918446140 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4607442944 bytes (free: 1772027904, total: 85125496832).
+[W1204 20:40:48.466537950 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4611637248 bytes (free: 4454285312, total: 85125496832).
+[W1204 20:41:09.727969708 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4760535040 bytes (free: 3999203328, total: 85125496832).
+[W1204 20:46:07.978139539 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10806624256 bytes (free: 3539927040, total: 85125496832).
+[W1204 20:46:08.719173776 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10808721408 bytes (free: 10496180224, total: 85125496832).
+[W1204 20:46:08.154743194 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10808721408 bytes (free: 10494083072, total: 85125496832).
+[W1204 20:46:08.156178738 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10808721408 bytes (free: 10494083072, total: 85125496832).
+Traceback (most recent call last):
+  File "/home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/run_swap.py", line 201, in <module>
+    main()
+  File "/home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/run_swap.py", line 166, in main
+    dists[cname] = scorer.score(fmt.prefix(base, think, after=helper))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/common.py", line 689, in score
+    return self.score_nocache(prefix)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/common.py", line 724, in score_nocache
+    o, _ = self._forward(torch.tensor([f], device=self.model.device), keep=keep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/common.py", line 681, in _forward
+    return self.model(input_ids=ids, logits_to_keep=keep, **kw), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/models/gpt_oss/modeling_gpt_oss.py", line 620, in forward
+    outputs: MoeModelOutputWithPast = self.model(
+                                      ^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/models/gpt_oss/modeling_gpt_oss.py", line 474, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/models/gpt_oss/modeling_gpt_oss.py", line 352, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/models/gpt_oss/modeling_gpt_oss.py", line 311, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ppagare1/.conda/envs/rq4m/lib/python3.12/site-packages/transformers/models/gpt_oss/modeling_gpt_oss.py", line 247, in eager_attention_forward
+    combined_logits = combined_logits - combined_logits.max(dim=-1, keepdim=True).values
+                      ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 10.07 GiB. GPU 0 has a total capacity of 79.28 GiB of which 9.77 GiB is free. Including non-PyTorch memory, this process has 69.50 GiB memory in use. Of the allocated memory 59.74 GiB is allocated by PyTorch, and 9.26 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

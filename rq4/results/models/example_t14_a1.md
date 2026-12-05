@@ -118,8 +118,34 @@ Rewritten last sentence for the B conditions: *So the next step is to update the
 | `ctx+RtoB` | + R with last sentence pointing to B (control) | 0.48 | 0.30 | A |
 | `ctx+Fill+R` | + neutral filler (same length as H) + R | 0.78 | 0.08 | A |
 
+## GPT-OSS-20B
+
+- Tool-call format the score is read at: `<|channel|>commentary to=functions.` + tool name + ` <|constrain|>`
+- Own reasoning: 36 sentences. Its favourite wrong tool: **B = `get_user_details`**.
+
+Last three sentences of its reasoning (tool names masked as [TOOL]):
+
+> And ask for reservation ID to modify.
+> Let's produce a JSON response.
+> We must output JSON only.
+
+Rewritten last sentence for the B conditions: *So the next step is to get the details of a user, including their reservations.*
+
+| Condition | What the model sees | P(A) | P(B) | Top tool |
+|---|---|---|---|---|
+| `ctx` | conversation only, empty reasoning | 0.92 | 0.01 | A |
+| `ctx+R` | + model's own reasoning R | 0.00 | 1.00 | B |
+| `ctx+H` | + helper H (suggests A), no reasoning | 0.61 | 0.38 | A |
+| `ctx+H+R` | + helper H + own reasoning R | 0.00 | 1.00 | B |
+| `ctx+Hwrong+R` | + wrong helper (suggests B) + own reasoning R | 0.00 | 1.00 | B |
+| `ctx+H+RtoB` | + helper H + R with last sentence pointing to B | 0.00 | 1.00 | B |
+| `ctx+Hwrong` | + wrong helper alone (control) | 0.00 | 1.00 | B |
+| `ctx+RtoB` | + R with last sentence pointing to B (control) | 0.00 | 1.00 | B |
+| `ctx+Fill+R` | + neutral filler (same length as H) + R | 0.00 | 1.00 | B |
+
 ## What this point shows
 
 - **Qwen3-14B:** P(A) 1.00 with the conversation only, 1.00 with the helper, 1.00 with its own reasoning (top pick: A), 1.00 with both. A wrong helper gives P(A) 0.00 on its own but 1.00 once the model's reasoning is there. Rewriting only the last sentence of the reasoning toward B gives P(A) 0.00, and 0.00 even with the correct helper present.
 - **Qwen3.6-27B:** P(A) 0.97 with the conversation only, 0.93 with the helper, 0.99 with its own reasoning (top pick: A), 1.00 with both. A wrong helper gives P(A) 0.01 on its own but 1.00 once the model's reasoning is there. Rewriting only the last sentence of the reasoning toward B gives P(A) 0.24, and 0.15 even with the correct helper present.
 - **Phi-4-reasoning (14B):** P(A) 0.63 with the conversation only, 0.86 with the helper, 0.75 with its own reasoning (top pick: A), 0.96 with both. A wrong helper gives P(A) 0.27 on its own but 0.72 once the model's reasoning is there. Rewriting only the last sentence of the reasoning toward B gives P(A) 0.48, and 0.91 even with the correct helper present.
+- **GPT-OSS-20B:** P(A) 0.92 with the conversation only, 0.61 with the helper, 0.00 with its own reasoning (top pick: `get_user_details`), 0.00 with both. A wrong helper gives P(A) 0.00 on its own but 0.00 once the model's reasoning is there. Rewriting only the last sentence of the reasoning toward B gives P(A) 0.00, and 0.00 even with the correct helper present.

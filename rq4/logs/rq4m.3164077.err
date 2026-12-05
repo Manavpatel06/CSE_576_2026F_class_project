@@ -1,0 +1,38 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+Loading weights:   0%|          | 0/411 [00:00<?, ?it/s]Loading weights:   0%|          | 1/411 [00:00<04:45,  1.43it/s]Loading weights:   0%|          | 2/411 [00:01<05:16,  1.29it/s]Loading weights:   1%|          | 5/411 [00:03<03:59,  1.70it/s]Loading weights:   2%|▏         | 7/411 [00:03<03:12,  2.09it/s]Loading weights:   5%|▌         | 22/411 [00:04<00:41,  9.36it/s]Loading weights:   6%|▌         | 24/411 [00:04<00:51,  7.46it/s]Loading weights:   9%|▉         | 39/411 [00:05<00:26, 13.90it/s]Loading weights:  10%|█         | 42/411 [00:05<00:31, 11.57it/s]Loading weights:  14%|█▎        | 56/411 [00:06<00:23, 15.26it/s]Loading weights:  14%|█▍        | 58/411 [00:06<00:30, 11.45it/s]Loading weights:  18%|█▊        | 73/411 [00:07<00:22, 15.20it/s]Loading weights:  18%|█▊        | 75/411 [00:07<00:26, 12.50it/s]Loading weights:  22%|██▏       | 90/411 [00:08<00:19, 16.08it/s]Loading weights:  22%|██▏       | 92/411 [00:09<00:24, 12.91it/s]Loading weights:  34%|███▍      | 141/411 [00:09<00:05, 46.40it/s]Loading weights:  47%|████▋     | 192/411 [00:09<00:02, 88.31it/s]Loading weights:  59%|█████▉    | 243/411 [00:09<00:01, 135.76it/s]Loading weights:  72%|███████▏  | 294/411 [00:09<00:00, 186.45it/s]Loading weights:  84%|████████▍ | 345/411 [00:09<00:00, 237.34it/s]Loading weights:  96%|█████████▋| 396/411 [00:09<00:00, 285.28it/s]Loading weights: 100%|██████████| 411/411 [00:09<00:00, 42.23it/s] 
+[W1204 18:47:15.812805063 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 8342470656 bytes (free: 8170438656, total: 85125496832).
+Loading weights:   0%|          | 0/411 [00:00<?, ?it/s]Loading weights:   0%|          | 1/411 [00:09<1:06:58,  9.80s/it]Loading weights:   1%|          | 5/411 [00:15<18:30,  2.74s/it]  Loading weights:   2%|▏         | 7/411 [00:19<16:01,  2.38s/it]Loading weights:   5%|▌         | 22/411 [00:21<03:49,  1.69it/s]Loading weights:   6%|▌         | 24/411 [00:22<03:46,  1.71it/s]Loading weights:   9%|▉         | 39/411 [00:24<01:51,  3.33it/s]Loading weights:  10%|▉         | 41/411 [00:24<01:49,  3.37it/s]Loading weights:  14%|█▎        | 56/411 [00:26<01:17,  4.61it/s]Loading weights:  14%|█▍        | 58/411 [00:30<02:02,  2.88it/s]Loading weights:  18%|█▊        | 73/411 [00:33<01:34,  3.56it/s]Loading weights:  18%|█▊        | 75/411 [00:33<01:33,  3.61it/s]Loading weights:  22%|██▏       | 90/411 [00:34<00:48,  6.67it/s]Loading weights:  23%|██▎       | 94/411 [00:38<01:28,  3.57it/s]Loading weights:  26%|██▌       | 107/411 [00:41<01:22,  3.70it/s]Loading weights:  34%|███▍      | 141/411 [00:41<00:29,  9.27it/s]Loading weights:  47%|████▋     | 192/411 [00:41<00:10, 20.85it/s]Loading weights:  59%|█████▉    | 243/411 [00:41<00:04, 36.43it/s]Loading weights:  72%|███████▏  | 294/411 [00:41<00:02, 56.92it/s]Loading weights:  84%|████████▍ | 345/411 [00:41<00:00, 83.09it/s]Loading weights:  96%|█████████▋| 396/411 [00:42<00:00, 115.29it/s]Loading weights: 100%|██████████| 411/411 [00:42<00:00,  9.78it/s] 
+[W1204 18:55:01.702769418 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3483369472 bytes (free: 2082406400, total: 85125496832).
+[W1204 18:56:07.635075092 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3944742912 bytes (free: 2254372864, total: 85125496832).
+[W1204 18:57:00.670633445 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3957325824 bytes (free: 792657920, total: 85125496832).
+[W1204 19:20:35.195827332 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4190109696 bytes (free: 39780352, total: 85125496832).
+[W1204 19:22:08.050180182 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4594860032 bytes (free: 2820603904, total: 85125496832).
+[W1204 19:22:24.871241790 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4601151488 bytes (free: 4177461248, total: 85125496832).
+[W1204 19:22:47.870826661 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4750049280 bytes (free: 3567190016, total: 85125496832).
+[W1204 19:33:18.444700586 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9921626112 bytes (free: 7851671552, total: 85125496832).
+[W1204 19:33:19.270318704 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9923723264 bytes (free: 6591283200, total: 85125496832).
+[W1204 19:33:34.483666830 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9925820416 bytes (free: 6587088896, total: 85125496832).
+[W1204 19:33:55.939307662 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9930014720 bytes (free: 6580797440, total: 85125496832).
+[W1204 19:36:31.034366900 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10789847040 bytes (free: 6566117376, total: 85125496832).
+[W1204 19:36:32.900903995 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10791944192 bytes (free: 3986620416, total: 85125496832).
+[W1204 19:36:48.249083119 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10794041344 bytes (free: 3982426112, total: 85125496832).
+[W1204 19:37:10.206620236 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10798235648 bytes (free: 3976134656, total: 85125496832).
+[W1204 19:39:16.031201405 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10800332800 bytes (free: 3961454592, total: 85125496832).
+[W1204 19:39:38.789480650 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10804527104 bytes (free: 3955163136, total: 85125496832).

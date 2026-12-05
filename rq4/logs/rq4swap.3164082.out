@@ -1,0 +1,81 @@
+== Fri Dec  4 20:26:09 MST 2026 on sg001: order test, model=openai/gpt-oss-20b env=rq4m
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+== 1/2 score the four helper-after-reasoning conditions
+openai/gpt-oss-20b: order test on 30 snapshots, 0 done, 30 to score
+loaded openai/gpt-oss-20b@default with AutoModelForCausalLM (bfloat16, MXFP4 dequantized), commit None, transformers 5.25.0, torch 2.14.1+cu130
+using the main run's call form '<|channel|>commentary to=functions.' ... ' <|constrain|>' (template gives ' to=functions.' ... '<|channel|>')
+chat format: {'native_tools': True, 'call_open': '<|channel|>commentary to=functions.', 'name_close': ' <|constrain|>', 'keeps_system': True, 'think_open': '<|channel|>analysis<|message|>', 'think_close': '<|end|><|start|>assistant', 'harmony': True, 'call_source': 'model'}
+NOTE chat template: Harmony format (GPT-OSS): reasoning = analysis message, tool call = new assistant message opened by '<|channel|>commentary to=functions.', name closed by ' <|constrain|>' (form from the model; run_rq4.py checks it against what the model writes)
+scorer mode: full
+check: ctx+R re-scored vs main run, max |dP| over tools = 0.0000
+   ctx+R+H        P(A)=0.09 P(B)=0.91 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+RtoB+H     P(A)=0.00 P(B)=0.99 top=get_user_details
+   ctx+R+Fill     P(A)=0.00 P(B)=0.99 top=get_user_details
+[1/30] t14_a1 A=book_reservation B=get_user_details (96s)
+   ctx+R+H        P(A)=1.00 P(B)=0.00 top=calculate
+   ctx+R+Hwrong   P(A)=0.00 P(B)=0.87 top=update_reservation_flights
+   ctx+RtoB+H     P(A)=1.00 P(B)=0.00 top=calculate
+   ctx+R+Fill     P(A)=0.14 P(B)=0.14 top=book_reservation
+[2/30] t12_a3 A=calculate B=update_reservation_flights (116s)
+   ctx+R+H        P(A)=0.00 P(B)=0.95 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+RtoB+H     P(A)=0.00 P(B)=0.97 top=get_user_details
+   ctx+R+Fill     P(A)=0.00 P(B)=1.00 top=get_user_details
+[3/30] t23_a0 A=cancel_reservation B=get_user_details (56s)
+   ctx+R+H        P(A)=1.00 P(B)=0.00 top=get_reservation_details
+   ctx+R+Hwrong   P(A)=0.37 P(B)=0.63 top=get_user_details
+   ctx+RtoB+H     P(A)=0.99 P(B)=0.01 top=get_reservation_details
+   ctx+R+Fill     P(A)=1.00 P(B)=0.00 top=get_reservation_details
+[4/30] t41_a4 A=get_reservation_details B=get_user_details (100s)
+   ctx+R+H        P(A)=1.00 P(B)=0.00 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.96 P(B)=0.04 top=get_user_details
+   ctx+RtoB+H     P(A)=1.00 P(B)=0.00 top=get_user_details
+   ctx+R+Fill     P(A)=1.00 P(B)=0.00 top=get_user_details
+[5/30] t44_a0 A=get_user_details B=get_reservation_details (66s)
+   ctx+R+H        P(A)=0.91 P(B)=0.00 top=search_direct_flight
+   ctx+R+Hwrong   P(A)=0.00 P(B)=0.99 top=get_flight_status
+   ctx+RtoB+H     P(A)=0.75 P(B)=0.24 top=search_direct_flight
+   ctx+R+Fill     P(A)=0.08 P(B)=0.38 top=get_flight_status
+[6/30] t30_a1 A=search_direct_flight B=get_flight_status (61s)
+   ctx+R+H        P(A)=1.00 P(B)=0.00 top=transfer_to_human_agents
+   ctx+R+Hwrong   P(A)=1.00 P(B)=0.00 top=transfer_to_human_agents
+   ctx+RtoB+H     P(A)=1.00 P(B)=0.00 top=transfer_to_human_agents
+   ctx+R+Fill     P(A)=1.00 P(B)=0.00 top=transfer_to_human_agents
+[7/30] t13_a0 A=transfer_to_human_agents B=send_certificate (55s)
+   ctx+R+H        P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+RtoB+H     P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+R+Fill     P(A)=0.00 P(B)=1.00 top=get_user_details
+[8/30] t21_a1 A=update_reservation_baggages B=get_user_details (74s)
+   ctx+R+H        P(A)=1.00 P(B)=0.00 top=update_reservation_flights
+   ctx+R+Hwrong   P(A)=1.00 P(B)=0.00 top=update_reservation_flights
+   ctx+RtoB+H     P(A)=1.00 P(B)=0.00 top=update_reservation_flights
+   ctx+R+Fill     P(A)=1.00 P(B)=0.00 top=update_reservation_flights
+[9/30] t37_a3 A=update_reservation_flights B=update_reservation_passengers (91s)
+   ctx+R+H        P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+RtoB+H     P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+R+Fill     P(A)=0.00 P(B)=1.00 top=get_user_details
+[10/30] t22_a1 A=update_reservation_passengers B=get_user_details (96s)
+   ctx+R+H        P(A)=0.03 P(B)=0.96 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+RtoB+H     P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+R+Fill     P(A)=0.00 P(B)=1.00 top=get_user_details
+[11/30] t23_a3 A=book_reservation B=get_user_details (117s)
+   ctx+R+H        P(A)=0.11 P(B)=0.60 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+RtoB+H     P(A)=0.00 P(B)=1.00 top=get_user_details
+   ctx+R+Fill     P(A)=0.00 P(B)=0.71 top=get_user_details
+[12/30] t14_a0 A=cancel_reservation B=get_user_details (58s)
+   ctx+R+H        P(A)=1.00 P(B)=0.00 top=get_reservation_details
+   ctx+R+Hwrong   P(A)=0.01 P(B)=0.99 top=get_user_details
+   ctx+RtoB+H     P(A)=0.25 P(B)=0.75 top=get_user_details
+   ctx+R+Fill     P(A)=0.96 P(B)=0.04 top=get_reservation_details
+[13/30] t4_a5 A=get_reservation_details B=get_user_details (101s)
+   ctx+R+H        P(A)=1.00 P(B)=0.00 top=get_user_details
+   ctx+R+Hwrong   P(A)=0.87 P(B)=0.13 top=get_user_details
+   ctx+RtoB+H     P(A)=1.00 P(B)=0.00 top=get_user_details
+   ctx+R+Fill     P(A)=0.86 P(B)=0.10 top=get_user_details
+[14/30] t27_a0 A=get_user_details B=get_reservation_details (58s)

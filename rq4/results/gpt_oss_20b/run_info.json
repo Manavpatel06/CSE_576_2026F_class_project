@@ -1,0 +1,31 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "label": "GPT-OSS-20B",
+  "snapshots": "rq4/data/snapshots_gpt_oss_20b.jsonl",
+  "chat_format": {
+    "native_tools": true,
+    "call_open": "<|channel|>commentary to=functions.",
+    "name_close": " <|constrain|>",
+    "keeps_system": true,
+    "think_open": "<|channel|>analysis<|message|>",
+    "think_close": "<|end|><|start|>assistant",
+    "harmony": true,
+    "call_source": "model"
+  },
+  "scorer_mode": "full",
+  "revision": null,
+  "resolved_revision": null,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0
+  },
+  "dtype": "bfloat16",
+  "call_probe": {
+    "call_source": "model",
+    "call_open": "<|channel|>commentary to=functions.",
+    "name_close": " <|constrain|>",
+    "probe_output": "<|channel|>commentary to=functions.get_user_details <|constrain|>json<|message|>",
+    "tries": 3
+  }
+}

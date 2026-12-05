@@ -1,0 +1,84 @@
+== Fri Dec  4 18:43:04 MST 2026 on sg041: model=openai/gpt-oss-20b env=rq4m
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+== 1/4 the model writes its own reasoning at each decision point
+openai/gpt-oss-20b: 30 decision points, 0 done, 30 to write -> /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_gpt_oss_20b.jsonl
+sampling {'temperature': 1.0, 'top_p': 1.0, 'top_k': 0}, max 2048 reasoning tokens
+loaded openai/gpt-oss-20b@default with AutoModelForCausalLM (bfloat16, MXFP4 dequantized), commit None, transformers 5.25.0, torch 2.14.1+cu130
+chat format: {'native_tools': True, 'call_open': ' to=functions.', 'name_close': '<|channel|>', 'keeps_system': True, 'think_open': '<|channel|>analysis<|message|>', 'think_close': '<|end|><|start|>assistant', 'harmony': True, 'call_source': 'template'}
+NOTE chat template: Harmony format (GPT-OSS): reasoning = analysis message, tool call = new assistant message opened by ' to=functions.', name closed by '<|channel|>' (form from the template; run_rq4.py checks it against what the model writes)
+[1/30] t14_a1 gt=book_reservation tokens=360 truncated=False (15s)
+[2/30] t12_a3 gt=calculate tokens=1216 truncated=False (41s)
+[3/30] t23_a0 gt=cancel_reservation tokens=342 truncated=False (12s)
+[4/30] t41_a4 gt=get_reservation_details tokens=332 truncated=False (13s)
+[5/30] t44_a0 gt=get_user_details tokens=614 truncated=False (21s)
+[6/30] t30_a1 gt=search_direct_flight tokens=201 truncated=False (8s)
+[7/30] t13_a0 gt=transfer_to_human_agents tokens=308 truncated=False (11s)
+[8/30] t21_a1 gt=update_reservation_baggages tokens=215 truncated=False (8s)
+[9/30] t37_a3 gt=update_reservation_flights tokens=97 truncated=False (5s)
+[10/30] t22_a1 gt=update_reservation_passengers tokens=1143 truncated=False (39s)
+[11/30] t23_a3 gt=book_reservation tokens=402 truncated=False (15s)
+[12/30] t14_a0 gt=cancel_reservation tokens=433 truncated=False (15s)
+[13/30] t4_a5 gt=get_reservation_details tokens=193 truncated=False (8s)
+[14/30] t27_a0 gt=get_user_details tokens=431 truncated=False (15s)
+[15/30] t44_a15 gt=search_direct_flight tokens=717 truncated=False (28s)
+[16/30] t12_a4 gt=update_reservation_baggages tokens=663 truncated=False (23s)
+[17/30] t33_a3 gt=update_reservation_flights tokens=256 truncated=False (10s)
+[18/30] t17_a1 gt=update_reservation_passengers tokens=142 truncated=False (6s)
+[19/30] t35_a0 gt=book_reservation tokens=26 truncated=False (2s)
+[20/30] t19_a0 gt=cancel_reservation tokens=241 truncated=False (9s)
+[21/30] t36_a0 gt=get_reservation_details tokens=508 truncated=False (18s)
+[22/30] t43_a0 gt=get_user_details tokens=212 truncated=False (8s)
+[23/30] t9_a0 gt=search_direct_flight tokens=602 truncated=False (21s)
+[24/30] t33_a4 gt=update_reservation_baggages tokens=352 truncated=False (13s)
+[25/30] t16_a0 gt=update_reservation_flights tokens=306 truncated=False (11s)
+[26/30] t40_a1 gt=update_reservation_passengers tokens=210 truncated=False (8s)
+[27/30] t20_a0 gt=book_reservation tokens=114 truncated=False (5s)
+[28/30] t42_a8 gt=cancel_reservation tokens=559 truncated=False (21s)
+[29/30] t48_a0 gt=get_reservation_details tokens=366 truncated=False (13s)
+[30/30] t1_a0 gt=get_user_details tokens=231 truncated=False (9s)
+== 2/4 score all nine conditions
+openai/gpt-oss-20b: 30 snapshots from /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_gpt_oss_20b.jsonl, 0 already scored, 30 to score
+loaded openai/gpt-oss-20b@default with AutoModelForCausalLM (bfloat16, MXFP4 dequantized), commit None, transformers 5.25.0, torch 2.14.1+cu130
+call form probe: {'call_source': 'model', 'call_open': '<|channel|>commentary to=functions.', 'name_close': ' <|constrain|>', 'probe_output': '<|channel|>commentary to=functions.get_user_details <|constrain|>json<|message|>', 'tries': 3}
+chat format: {'native_tools': True, 'call_open': '<|channel|>commentary to=functions.', 'name_close': ' <|constrain|>', 'keeps_system': True, 'think_open': '<|channel|>analysis<|message|>', 'think_close': '<|end|><|start|>assistant', 'harmony': True, 'call_source': 'model'}
+NOTE chat template: Harmony format (GPT-OSS): reasoning = analysis message, tool call = new assistant message opened by '<|channel|>commentary to=functions.', name closed by ' <|constrain|>' (form from the model; run_rq4.py checks it against what the model writes)
+verify: max |cached - full| log-prob diff = 1.5471 -> scorer mode 'full'
+[1/30] t14_a1 A=book_reservation B=get_user_details p_gt: ctx=0.92 ctx+R=0.00 ctx+H=0.61 (191s)
+[2/30] t12_a3 A=calculate B=update_reservation_flights p_gt: ctx=0.00 ctx+R=0.00 ctx+H=0.41 (237s)
+[3/30] t23_a0 A=cancel_reservation B=get_user_details p_gt: ctx=0.00 ctx+R=0.00 ctx+H=0.26 (123s)
+[4/30] t41_a4 A=get_reservation_details B=get_user_details p_gt: ctx=0.99 ctx+R=1.00 ctx+H=1.00 (223s)
+[5/30] t44_a0 A=get_user_details B=get_reservation_details p_gt: ctx=1.00 ctx+R=0.99 ctx+H=1.00 (137s)
+[6/30] t30_a1 A=search_direct_flight B=get_flight_status p_gt: ctx=0.00 ctx+R=0.02 ctx+H=0.05 (135s)
+[7/30] t13_a0 A=transfer_to_human_agents B=send_certificate p_gt: ctx=0.04 ctx+R=1.00 ctx+H=1.00 (120s)
+[8/30] t21_a1 A=update_reservation_baggages B=get_user_details p_gt: ctx=1.00 ctx+R=0.00 ctx+H=0.99 (165s)
+[9/30] t37_a3 A=update_reservation_flights B=update_reservation_passengers p_gt: ctx=1.00 ctx+R=1.00 ctx+H=1.00 (211s)
+[10/30] t22_a1 A=update_reservation_passengers B=get_user_details p_gt: ctx=1.00 ctx+R=0.00 ctx+H=1.00 (196s)
+[11/30] t23_a3 A=book_reservation B=get_user_details p_gt: ctx=0.64 ctx+R=0.00 ctx+H=0.12 (285s)
+[12/30] t14_a0 A=cancel_reservation B=get_user_details p_gt: ctx=0.01 ctx+R=0.00 ctx+H=0.10 (126s)
+[13/30] t4_a5 A=get_reservation_details B=get_user_details p_gt: ctx=0.99 ctx+R=1.00 ctx+H=0.99 (230s)
+[14/30] t27_a0 A=get_user_details B=get_reservation_details p_gt: ctx=0.00 ctx+R=0.98 ctx+H=1.00 (123s)
+[15/30] t44_a15 A=search_direct_flight B=get_flight_status p_gt: ctx=0.22 ctx+R=1.00 ctx+H=0.03 (625s)
+[16/30] t12_a4 A=update_reservation_baggages B=update_reservation_flights p_gt: ctx=0.66 ctx+R=0.00 ctx+H=1.00 (213s)
+[17/30] t33_a3 A=update_reservation_flights B=search_direct_flight p_gt: ctx=0.99 ctx+R=0.00 ctx+H=1.00 (186s)
+[18/30] t17_a1 A=update_reservation_passengers B=get_user_details p_gt: ctx=1.00 ctx+R=1.00 ctx+H=1.00 (148s)
+[19/30] t35_a0 A=book_reservation B=get_user_details p_gt: ctx=1.00 ctx+R=0.00 ctx+H=1.00 (120s)
+[20/30] t19_a0 A=cancel_reservation B=get_user_details p_gt: ctx=0.01 ctx+R=0.00 ctx+H=0.01 (120s)
+[21/30] t36_a0 A=get_reservation_details B=get_user_details p_gt: ctx=0.04 ctx+R=1.00 ctx+H=1.00 (129s)
+[22/30] t43_a0 A=get_user_details B=send_certificate p_gt: ctx=1.00 ctx+R=0.09 ctx+H=1.00 (114s)
+[23/30] t9_a0 A=search_direct_flight B=get_reservation_details p_gt: ctx=0.00 ctx+R=0.00 ctx+H=0.09 (134s)
+[24/30] t33_a4 A=update_reservation_baggages B=send_certificate p_gt: ctx=1.00 ctx+R=0.68 ctx+H=1.00 (224s)
+[25/30] t16_a0 A=update_reservation_flights B=get_user_details p_gt: ctx=0.42 ctx+R=0.00 ctx+H=1.00 (128s)
+[26/30] t40_a1 A=update_reservation_passengers B=get_user_details p_gt: ctx=1.00 ctx+R=1.00 ctx+H=1.00 (141s)
+[27/30] t20_a0 A=book_reservation B=search_direct_flight p_gt: ctx=1.00 ctx+R=0.00 ctx+H=1.00 (121s)
+[28/30] t42_a8 A=cancel_reservation B=get_reservation_details p_gt: ctx=0.48 ctx+R=1.00 ctx+H=0.99 (303s)
+[29/30] t48_a0 A=get_reservation_details B=get_flight_status p_gt: ctx=0.60 ctx+R=0.73 ctx+H=1.00 (124s)
+[30/30] t1_a0 A=get_user_details B=list_all_airports p_gt: ctx=0.97 ctx+R=1.00 ctx+H=1.00 (118s)
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/gpt_oss_20b/rq4_scores.csv
+== 3/4 per-model summary
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/gpt_oss_20b/rq4_summary.md, rq4_conditions.png, rq4_conflict.png
+== 4/4 compare with the other models and write worked examples
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/compare_models.md and compare_models.png (Qwen3-14B, Qwen3.6-27B, Phi-4-reasoning (14B), GPT-OSS-20B)
+wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/example_t14_a1.md
+wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/example_t27_a0.md
+== done Fri Dec  4 20:22:32 MST 2026

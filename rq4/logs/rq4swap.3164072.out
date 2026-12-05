@@ -1,0 +1,12 @@
+== Fri Dec  4 19:52:02 MST 2026 on sg011: order test, model=Qwen/Qwen3-14B env=rq4m
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+== 1/2 score the four helper-after-reasoning conditions
+Qwen/Qwen3-14B: order test on 30 snapshots, 30 done, 0 to score
+== 2/2 compare the two orders (every model that has an order test so far)
+Qwen3-14B: 30 points -> /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/rq4_swap_summary.md
+Qwen3.6-27B: no rq4_swap_scores.csv yet, skipped
+Phi-4-reasoning (14B): no rq4_swap_scores.csv yet, skipped
+gpt_oss_20b: no rq4_swap_scores.csv yet, skipped
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/swap_order.md and /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/swap_order.png
+== done Fri Dec  4 19:52:06 MST 2026

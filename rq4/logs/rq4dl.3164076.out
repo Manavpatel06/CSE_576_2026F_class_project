@@ -1,0 +1,6 @@
+== openai/gpt-oss-20b@None: downloaded to /scratch/ppagare1/hf_cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee
+   chat format: {'native_tools': True, 'call_open': ' to=functions.', 'name_close': '<|channel|>', 'keeps_system': True, 'think_open': '<|channel|>analysis<|message|>', 'think_close': '<|end|><|start|>assistant', 'harmony': True, 'call_source': 'template'}
+   NOTE: Harmony format (GPT-OSS): reasoning = analysis message, tool call = new assistant message opened by ' to=functions.', name closed by '<|channel|>' (form from the template; run_rq4.py checks it against what the model writes)
+   FORMAT OK
+ALL FORMATS OK
+== done Fri Dec  4 18:43:02 MST 2026

@@ -1,0 +1,15 @@
+== Fri Dec  4 20:23:56 MST 2026 on sg034: model=openai/gpt-oss-20b env=rq4m
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+== 1/4 the model writes its own reasoning at each decision point
+openai/gpt-oss-20b: 30 decision points, 30 done, 0 to write -> /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_gpt_oss_20b.jsonl
+sampling {'temperature': 1.0, 'top_p': 1.0, 'top_k': 0}, max 2048 reasoning tokens
+== 2/4 score all nine conditions
+openai/gpt-oss-20b: 30 snapshots from /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/data/snapshots_gpt_oss_20b.jsonl, 30 already scored, 0 to score
+== 3/4 per-model summary
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/gpt_oss_20b/rq4_summary.md, rq4_conditions.png, rq4_conflict.png
+== 4/4 compare with the other models and write worked examples
+Wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/compare_models.md and compare_models.png (Qwen3-14B, Qwen3.6-27B, Phi-4-reasoning (14B), GPT-OSS-20B)
+wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/example_t14_a1.md
+wrote /home/ppagare1/CSE_576_2026F_class_project_Prem/rq4/results/models/example_t27_a0.md
+== done Fri Dec  4 20:24:02 MST 2026

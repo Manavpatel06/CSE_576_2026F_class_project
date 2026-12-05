@@ -1,0 +1,19 @@
+{
+  "swap": {
+    "conditions": [
+      "ctx+R",
+      "ctx+H+R",
+      "ctx+Hwrong+R",
+      "ctx+H+RtoB",
+      "ctx+RtoB",
+      "ctx+Fill+R",
+      "ctx+R+H",
+      "ctx+R+Hwrong",
+      "ctx+RtoB+H",
+      "ctx+R+Fill"
+    ],
+    "scorer_mode": "full",
+    "rescored_before": true,
+    "placement": "helper block between the reasoning and the tool call (visible assistant text; Harmony: a commentary message)"
+  }
+}
