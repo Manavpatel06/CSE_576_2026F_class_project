@@ -2,6 +2,12 @@
 
 ## Punarva's RQ3: trace compression
 
+**Final RQ3 deliverables:** [report text](reports/RQ3_FINAL_RESULTS.md),
+[body-only Overleaf section](reports/RQ3_FINAL_OVERLEAF.tex),
+[reviewed summary chart](reports/rq3_summary_reviewed_four.png), and
+[main five-context chart](reports/rq3_v2_five.png). The report distinguishes the
+five-context main cohort from the four-context post-hoc summary subset.
+
 **Summary execution and review:** jobs 3156927_0 and 3155832_1 completed 85/68
 rows; fresh baseline probability errors are all zero. Inspection found the
 scored Qwen27 outputs are action JSON, not reasoning summaries, and Qwen14's
@@ -10,14 +16,14 @@ high scores as faithful-compression gains. See [summary review](reports/RQ3_SUMM
 Eight other Qwen14 prose summaries have now been compared with source traces:
 immediate lookup decisions and main rationales are preserved, while some later
 constraints are omitted. Treat this as a four-point exploratory next-decision
-subset, not exhaustive semantic equivalence. Saved scores need CPU reaggregation. The
+subset, not exhaustive semantic equivalence. CPU reaggregation is complete: summaries preserve all four top tools at both budgets, at 21.75% and 39.01% actual mean retention. The
 five-context deletion/truncation study remains the main evidenced result.
 
 **Deadline scope:** [one-day finish workflow](RQ3_ONE_DAY_FINISH.md) prepares
 half/quarter separate-model summaries on the existing five-context snapshots,
 with controls matched to actual summary length. Two independent GPU tasks can
 run in parallel. No new traces/models/downloads. Summary execution completed;
-fidelity/output-format failures and remaining review are documented above. TokenSkip and
+fidelity/output-format failures and completed scoped review are documented above. TokenSkip and
 broader experiments remain incomplete rather than blocking the report.
 
 Historical summary failure: 3155832_0 failed the exact content guard. CPU
@@ -49,7 +55,7 @@ and [updated chart](reports/rq3_v2_five.png). No general safe ratio is establish
 **Next prepared experiment:** [five-context user-v2 expansion](reports/RQ3_FIVE_CONTEXT_PLAN.md)
 on five fixed tasks with all three models, unchanged shared greedy/4096 settings.
 The corrected two-Qwen action audit passed; Qwen27's extra prose is flagged.
-The expansion is prepared, not yet submitted. Phi exclusions remain visible.
+The expansion completed as array 2367397; results are linked above. Phi exclusions remain visible.
 
 **Current corrected results (November 24):** user-v2 array 2364191 completed
 one point and 16 scored conditions each for Qwen3-14B and Qwen3.6-27B. Both kept

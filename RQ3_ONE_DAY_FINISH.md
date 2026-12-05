@@ -1,5 +1,12 @@
 # RQ3 one-day finish
 
+**Completed deadline deliverables:** [final report](reports/RQ3_FINAL_RESULTS.md),
+[Overleaf body fragment](reports/RQ3_FINAL_OVERLEAF.tex), main five-context figure
+and reviewed four-context summary figure. Scoped review and CPU reaggregation
+are complete. No additional GPU run is required for this report. Historical
+commands below document execution; they are not instructions to rerun.
+
+
 Scope: finish a defensible five-context study with summarization, existing
 deletion/truncation controls, results and limitations. No new original traces,
 models, package installations or downloads. Genuine TokenSkip, larger cohorts,
@@ -52,7 +59,7 @@ per task is a Slurm limit, not a predicted execution time. Queue delay is
 unknown. Existing Qwen27 scoring took roughly one hour for five contexts;
 this extension adds summarization and model loading, so it is not instantaneous.
 
-## Execute
+## Historical execution commands (already completed)
 
 Push the branch in Windows, then on Sol:
 
@@ -64,7 +71,7 @@ sbatch -A class_cse57669240fall2026 scripts/rq3_summary_finish.sbatch \
   artifacts/rq3-v2-five-2367397
 ```
 
-The script is prepared, not yet executed on Sol. A successful script does not
+The script has now executed on Sol, with the guarded retry and results documented above. A successful script does not
 mean semantic review passed. Completion marker:
 `RQ3_SUMMARY_EXTENSION_SCORED_UNREVIEWED`. Inspect both logs and summaries.
 Artifacts: `artifacts/rq3-summary-ARRAYID/qwen14/` and `qwen27/`.
@@ -77,8 +84,7 @@ Logs: `rq3-summary-ARRAYID_0.log` and `_1.log`.
 Array 3155832: task 0 failed after loading the Qwen27 compressor at the exact
 instruction-preservation check, before any summaries were reported. Task 1
 generated 9/10 mechanically valid summaries; the t32_a0 quarter failed checks,
-so only four points qualify for paired scoring. Task 1 was still running in
-the latest supplied accounting; its scoring success is not yet confirmed.
+so only four points qualify for paired scoring. Task 1 subsequently completed 0:0 in 44m52s; retry 3156927_0 completed 0:0 in 25m20s.
 
 The repair permits only outer whitespace trimming of a user message, while
 still requiring its entire non-whitespace body verbatim. This is a possible

@@ -2,7 +2,7 @@
 
 Evidence: user-supplied accounting, both summary CSVs, baseline-check JSONs and
 the accepted summary text. Source trace IDs and all artifacts remain on Sol.
-No new model execution is needed to perform the remaining source comparison.
+Source comparison and CPU reaggregation are complete; no additional GPU inference was required.
 
 ## Execution and mechanical coverage
 
@@ -97,9 +97,14 @@ nominal deletion table without explicitly identifying the different cohorts.
 The half and quarter summaries need not have monotonically ordered lengths:
 t41_a2 uses 243 and 272 tokens respectively, both within their upper budgets.
 This is not a failed token-count check, but reinforces reporting actual lengths.
-The four-point scores must be recomputed from saved rows; their probabilities
-cannot be inferred from the aggregate five-point table. No GPU inference is
-needed for this recomputation.
+CPU reaggregation of 68 saved rows is now complete and was supplied from Sol.
+See [exact four-point aggregates](rq3-summary-reviewed-four.csv) and
+[final report](RQ3_FINAL_RESULTS.md). Summaries preserve 4/4 top tools at both
+budgets, at actual mean retention of 21.75% and 39.01%. Mean gold-tool
+probabilities are 99.96% and 99.90%, respectively; full original is 99.62%.
+The shorter matched end control preserves 3/4, versus 4/4 for the longer one.
+Longer end retention has slightly lower KL than the summary. These are scoped
+exploratory findings, with the post-hoc exclusion disclosed.
 
 ## Final-report interpretation
 

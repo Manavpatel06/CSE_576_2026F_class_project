@@ -14,8 +14,10 @@
   conditional escalation. This is not a faithful preservation improvement.
 - Eight prose summaries on the other four Qwen14 contexts have passed a
   qualitative immediate-next-decision source comparison, with omissions of
-  some later-task constraints. Reaggregate the four-point scores on CPU and
-  disclose the post-hoc exclusion; do not claim full semantic equivalence.
+  some later-task constraints. CPU reaggregation is complete: both budgets
+  preserve 4/4 top tools at 21.75% and 39.01% actual mean retention. At the
+  shorter length, matched end retention preserves 3/4 and beginning 1/4.
+  Disclose the post-hoc exclusion; do not claim full semantic equivalence.
   Keep nominal five-context truncation/deletion results as the main finding.
   No new GPU run is needed to document these negative summary findings.
 

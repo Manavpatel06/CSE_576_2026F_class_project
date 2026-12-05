@@ -1,0 +1,142 @@
+% Body-only fragment: insert inside the existing document, not in its preamble.
+% Upload rq3_v2_five.png and rq3_summary_reviewed_four.png alongside this file.
+% Existing ACL documents normally already load graphicx.
+\subsection{RQ3: Reasoning Trace Compression}
+\label{sec:rq3-final}
+
+\paragraph{Implementation and evaluation.}
+We implemented controlled trace compression while holding the airline policy,
+conversation and tool candidates fixed. Initial reconstruction produced 142
+decision points from 43 tasks and 37 selected successful-trace snapshots from
+23 tasks using Manav's RQ2 inputs. The completed evaluation is smaller: five
+fixed contexts from five tasks, covering two gold tool types, with model-native
+traces from Qwen3-14B and Qwen3.6-27B. Phi-4-reasoning was also attempted but
+reached the shared 4096-token greedy-generation cap on all five contexts,
+leaving no eligible compression scores. This is not completed three-model
+replication. All contexts use the corrected user-message protocol and seed 0.
+
+The benchmark is the pinned airline domain of tau2-bench with 14 tools.
+Uncached BF16/SDPA full-sequence scoring sums conditional log probabilities for
+each complete tool name plus closing quote, using FP32 log-softmax, then
+normalizes over candidates. We measure gold-tool probability, original top-tool
+preservation, gold-tool accuracy, KL divergence and retained token fraction.
+These metrics do not establish argument correctness or full-task success.
+Literal tool names are masked in traces, while descriptive action cues remain.
+
+\paragraph{Deletion and truncation results.}
+Each Qwen model completed five traces and 80 scored conditions: full/no trace,
+first/end retention at half and quarter length, and random retention with five
+fixed seeds per budget. Random seeds are intervention replicates, not additional
+tasks. Table~\ref{tab:rq3-five-final} summarizes mean gold-tool probabilities.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\hline
+Condition & Qwen3-14B & Qwen3.6-27B \\
+\hline
+Full trace & 82.24\% & 88.47\% \\
+No trace & 39.80\% & 95.09\% \\
+First half & 79.56\% & 97.51\% \\
+Last half & 79.13\% & 94.62\% \\
+Random half & 70.80\% & 97.66\% \\
+First quarter & 41.51\% & 93.20\% \\
+Last quarter & 77.62\% & 95.24\% \\
+Random quarter & 79.32\% & 96.56\% \\
+\hline
+\end{tabular}
+\caption{Mean normalized gold-tool probability on five fixed contexts.
+Random results average seeds within context before averaging tasks.}
+\label{tab:rq3-five-final}
+\end{table}
+
+For 14B, the last quarter preserves all five original top tools, versus one
+for the first quarter. However, full-trace gold accuracy is only 80\%:
+end retention preserves an incorrect human-transfer choice on
+\texttt{t43\_a1}. The equal-length first and last quarters each contain 432
+sanitized tokens but retain lookup versus escalation reasoning. Preservation
+therefore needs to be assessed alongside correctness. Qwen3.6-27B keeps the
+gold tool first under every tested condition, including no trace. These
+small-cohort results establish neither a general safe ratio nor a pure model-size
+effect, since architectures and native traces differ.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rq3_v2_five.png}
+\caption{Five-context deletion and truncation study. Preservation may retain
+an incorrect choice. Phi has zero eligible traces.}
+\label{fig:rq3-five-final}
+\end{figure}
+
+\paragraph{Exploratory summarization.}
+The opposite Qwen model summarized each saved trace under half/quarter upper
+token budgets. Beginning, end and random controls were matched to each
+summary's actual target-token count. All nine recomputed original baselines
+exactly matched their saved probabilities. Mechanical acceptance did not ensure
+fidelity: 14B's \texttt{t43\_a1} summary changed the original escalation
+decision at one budget and added an unsupported claim at the other. We excluded
+that context at both budgets after review and retain its failure in the report.
+Eight prose summaries on the other four contexts preserve the immediate lookup
+decision and main rationale in an assistant qualitative source comparison, with
+some later-task constraints omitted. This is not independent human annotation
+or exhaustive semantic equivalence.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\hline
+Condition & Retained & $P(\mathrm{gold})$ & Preserved \\
+\hline
+Full original & 100\% & 99.62\% & 100\% \\
+Summary & 21.75\% & 99.96\% & 100\% \\
+Matched first & 21.75\% & 26.90\% & 25\% \\
+Matched end & 21.75\% & 84.47\% & 75\% \\
+Matched random & 21.75\% & 64.67\% & 65\% \\
+Summary & 39.01\% & 99.90\% & 100\% \\
+Matched first & 39.01\% & 51.64\% & 50\% \\
+Matched end & 39.01\% & 99.19\% & 100\% \\
+Matched random & 39.01\% & 83.23\% & 85\% \\
+\hline
+\end{tabular}
+\caption{Qwen3-14B on the four-context post-hoc next-decision-reviewed
+subset. Retention is actual mean length, not requested upper budget. All four
+originals are correct. This cohort differs from Table~\ref{tab:rq3-five-final}.}
+\label{tab:rq3-summary-final}
+\end{table}
+
+Summaries preserve all four top tools at both budgets. At 21.75\% mean retention,
+summary gold-tool probability exceeds matched end retention by 15.48 percentage
+points. At 39.01\%, both methods preserve every top tool and end retention has
+slightly lower KL (0.0074 versus 0.0079 nats). Summaries therefore do not dominate
+every metric. The selected subset and post-hoc exclusion limit generalization.
+All eight scored outputs for the 27B target were action-only JSON rather than
+reasoning summaries; they are reported as output-protocol failures, not evidence
+of faithful 98\% compression. Compressor identity also differs across targets.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rq3_summary_reviewed_four.png}
+\caption{Exploratory four-context summary comparison with actual-length-matched
+controls. Context \texttt{t43\_a1} was excluded after semantic review.}
+\label{fig:rq3-summary-final}
+\end{figure}
+
+\paragraph{Challenges and contribution.}
+A larger control run timed out. Cached BF16 scoring exhibited a 1.76-percentage-
+point diagnostic discrepancy; we retained full-sequence scoring. Prompt and
+completion audits found dropped instructions and malformed reasoning boundaries,
+leading to the corrected protocol. Sixty-three offline software tests passed at
+the summary-validator checkpoint, separately from GPU experiment evidence.
+Punarva implemented and ran the RQ3 controls, reconstruction and verification,
+checkpointing, model replication, numerical diagnostics, qualitative audits,
+visualization and documentation on ASU Sol. Manav provided the initial RQ2 replay
+inputs, traces and reference scorer. Code, run instructions and evidence are on
+the project repository's \texttt{punarva/rq3-trace-compression} branch.
+
+\paragraph{Limitations and next steps.}
+The completed scope is a five-context two-model control study and a scoped
+four-context summary comparison, with third-model and summary failures disclosed.
+Larger cohorts, a successful third-model protocol, independent semantic review,
+length-matched filler, genuine TokenSkip, attribution-guided compression,
+argument scoring and full-trajectory evaluation remain future work. We do not
+claim statistical significance or a universally safe compression ratio.

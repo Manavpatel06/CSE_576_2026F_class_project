@@ -311,7 +311,7 @@
   "gpu_smoke_status": "COMPLETED 0:0; pass marker and five-condition coverage observed; numeric rows not inspected",
   "rq3_gpu_result_scope": "Passed one-point BF16 execution smoke and FP32/math five-condition pilot. No completed full-population results.",
   "full_deletion_controls_status": "66440685 TIMEOUT at three-hour limit; no completed report confirmed",
-  "work_checkpoint": "Completed qualitative source comparison of other eight Qwen14 prose summaries: immediate lookup decision/rationale preserved, later constraints sometimes omitted. Four-point exploratory next-decision subset needs CPU-only reaggregation. t43 excluded post hoc, Qwen27 action-only diagnostics excluded from reasoning-summary claims.",
+  "work_checkpoint": "Final report, Overleaf fragment and reviewed four-context summary comparison prepared; publication pending",
   "original_inputs_commit": "3e821dc2417cccf44c87958a9aaf69fb2ccb13c8",
   "original_input_checksums_verified": 6,
   "original_input_audit": "reports/rq3-rq2-original-input-audit.json",
@@ -400,7 +400,7 @@
     }
   },
   "summary_extension": {
-    "status": "scored_with_fidelity_failures_remaining_source_review",
+    "status": "completed_scoped_review_and_cpu_reaggregation_with_failures_disclosed",
     "script": "scripts/rq3_summary_finish.sbatch",
     "module": "rq3.summary_finish",
     "source_run": "artifacts/rq3-v2-five-2367397",
@@ -419,6 +419,32 @@
     "actual_length_controls": true,
     "job_array": "3155832",
     "review_report": "reports/RQ3_SUMMARY_REVIEW.md",
-    "review_decisions": "reports/rq3-summary-review-decisions.csv"
-  }
+    "review_decisions": "reports/rq3-summary-review-decisions.csv",
+    "reviewed_subset": {
+      "point_ids": [
+        "t1_a0",
+        "t32_a0",
+        "t41_a2",
+        "t45_a0"
+      ],
+      "excluded_post_hoc": "t43_a1 at both budgets",
+      "rows": 68,
+      "actual_mean_retained": [
+        0.21745020693551517,
+        0.39014851293994757
+      ],
+      "summary_p_gold": [
+        0.9995594054440328,
+        0.998991107820424
+      ],
+      "top_tool_preserved": [
+        1.0,
+        1.0
+      ],
+      "aggregate_csv": "reports/rq3-summary-reviewed-four.csv",
+      "review_scope": "Assistant qualitative immediate-next-decision comparison, not full semantic equivalence or independent human annotation"
+    }
+  },
+  "final_report": "reports/RQ3_FINAL_RESULTS.md",
+  "final_overleaf_fragment": "reports/RQ3_FINAL_OVERLEAF.tex"
 }
