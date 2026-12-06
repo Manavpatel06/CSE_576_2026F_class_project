@@ -1,0 +1,17 @@
+== multi/unmask_Qwen3-4B.csv
+all                          n= 26 none=0.425 filler=0.345 full=0.924 | @25%: back=0.906 rand=0.855 fwd=0.508 | AUCmargin back=6.14 fwd=2.55 | back>fwd 23/26 p=8.8e-05
+== multi/unmask_Qwen3-8B.csv
+all                          n= 36 none=0.581 filler=0.582 full=0.912 | @25%: back=0.794 rand=0.832 fwd=0.743 | AUCmargin back=4.15 fwd=2.82 | back>fwd 27/36 p=0.00393
+== tau_unmask.csv
+all                          n= 37 none=0.678 filler=0.645 full=0.996 | @25%: back=0.974 rand=0.868 fwd=0.806 | AUCmargin back=8.25 fwd=4.62 | back>fwd 32/37 p=7.43e-06
+== multi/unmask_Qwen3-32B.csv
+all                          n= 65 none=0.820 filler=0.761 full=0.972 | @25%: back=0.909 rand=0.905 fwd=0.862 | AUCmargin back=5.35 fwd=3.98 | back>fwd 55/65 p=1.18e-08
+== bucket/unmask_all14B.csv
+all                          n= 78 none=0.847 filler=0.828 full=0.984 | @25%: back=0.971 rand=0.869 fwd=0.873 | AUCmargin back=9.37 fwd=6.19 | back>fwd 69/78 p=1.38e-12
+trace->gold                  n= 77 none=0.845 filler=0.825 full=0.997 | @25%: back=0.974 rand=0.880 fwd=0.871 | AUCmargin back=9.50 fwd=6.27 | back>fwd 69/77 p=3.14e-13
+all/flaky                    n= 11 none=0.804 filler=0.712 full=1.000 | @25%: back=1.000 rand=0.894 fwd=0.747 | AUCmargin back=9.99 fwd=5.22 | back>fwd 10/11 p=0.0117
+trace->gold/flaky            n= 11 none=0.804 filler=0.712 full=1.000 | @25%: back=1.000 rand=0.894 fwd=0.747 | AUCmargin back=9.99 fwd=5.22 | back>fwd 10/11 p=0.0117
+all/mostly_pass              n=  6 none=0.636 filler=0.618 full=1.000 | @25%: back=0.975 rand=0.874 fwd=0.669 | AUCmargin back=9.59 fwd=5.47 | back>fwd 5/6 p=0.219
+trace->gold/mostly_pass      n=  6 none=0.636 filler=0.618 full=1.000 | @25%: back=0.975 rand=0.874 fwd=0.669 | AUCmargin back=9.59 fwd=5.47 | back>fwd 5/6 p=0.219
+all/mostly_fail              n= 61 none=0.876 filler=0.869 full=0.980 | @25%: back=0.965 rand=0.864 fwd=0.915 | AUCmargin back=9.24 fwd=6.43 | back>fwd 54/61 p=4.32e-10
+trace->gold/mostly_fail      n= 60 none=0.874 filler=0.867 full=0.996 | @25%: back=0.969 rand=0.878 fwd=0.914 | AUCmargin back=9.40 fwd=6.54 | back>fwd 54/60 p=9.72e-11
