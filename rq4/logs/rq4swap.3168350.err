@@ -1,0 +1,19 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+Loading weights:   0%|          | 0/411 [00:00<?, ?it/s]Loading weights:   0%|          | 1/411 [00:01<11:14,  1.65s/it]Loading weights:   0%|          | 2/411 [00:03<13:34,  1.99s/it]Loading weights:   1%|          | 5/411 [00:07<09:26,  1.40s/it]Loading weights:   2%|▏         | 7/411 [00:10<09:22,  1.39s/it]Loading weights:   5%|▌         | 22/411 [00:11<02:07,  3.05it/s]Loading weights:   6%|▌         | 24/411 [00:12<02:11,  2.95it/s]Loading weights:   9%|▉         | 39/411 [00:12<01:02,  5.93it/s]Loading weights:  10%|▉         | 41/411 [00:14<01:21,  4.53it/s]Loading weights:  14%|█▎        | 56/411 [00:15<00:54,  6.56it/s]Loading weights:  14%|█▍        | 58/411 [00:16<01:05,  5.37it/s]Loading weights:  18%|█▊        | 73/411 [00:18<00:54,  6.22it/s]Loading weights:  18%|█▊        | 75/411 [00:21<01:22,  4.05it/s]Loading weights:  22%|██▏       | 90/411 [00:22<00:56,  5.63it/s]Loading weights:  22%|██▏       | 92/411 [00:24<01:20,  3.95it/s]Loading weights:  26%|██▌       | 107/411 [00:25<00:48,  6.32it/s]Loading weights:  38%|███▊      | 158/411 [00:25<00:12, 20.24it/s]Loading weights:  51%|█████     | 209/411 [00:25<00:05, 38.75it/s]Loading weights:  63%|██████▎   | 260/411 [00:25<00:02, 62.72it/s]Loading weights:  76%|███████▌  | 311/411 [00:25<00:01, 92.72it/s]Loading weights:  85%|████████▍ | 348/411 [00:26<00:00, 117.00it/s]Loading weights:  96%|█████████▋| 396/411 [00:26<00:00, 156.36it/s]Loading weights: 100%|██████████| 411/411 [00:26<00:00, 15.70it/s] 

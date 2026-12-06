@@ -27,5 +27,16 @@
     "name_close": " <|constrain|>",
     "probe_output": "<|channel|>commentary to=functions.get_user_details <|constrain|>json<|message|>",
     "tries": 3
+  },
+  "swap": {
+    "conditions": [
+      "ctx+R+H",
+      "ctx+R+Hwrong",
+      "ctx+RtoB+H",
+      "ctx+R+Fill"
+    ],
+    "scorer_mode": "full",
+    "rescored_before": false,
+    "placement": "helper block between the reasoning and the tool call (visible assistant text; Harmony: a commentary message)"
   }
 }
