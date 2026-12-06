@@ -1,0 +1,21 @@
+29 points, 221 non-truncated traces
+
+== 1. Context-only top tool vs majority of traces (is each the gold tool?)
+  both right: 16
+  both wrong: 9
+  traces RESCUE (context wrong, traces right): 2
+     t27_a0 tier A1: gold=get_user_details ctx_p_gt=0.000 traces reaching gold=0.75 of 8, majority=get_user_details
+     t48_a0 tier A1: gold=get_reservation_details ctx_p_gt=0.073 traces reaching gold=1.00 of 8, majority=get_reservation_details
+  traces HURT (context right, traces wrong): 2
+     t16_a0 tier A2: gold=update_reservation_flights ctx_p_gt=1.000 traces reaching gold=0.00 of 6, majority=search_direct_flight
+     t17_a1 tier A2: gold=update_reservation_passengers ctx_p_gt=1.000 traces reaching gold=0.43 of 7, majority=get_user_details (tied with gold; majority chosen by tie-break)
+  Note: points were chosen by tier from earlier results, so these counts describe this sample,
+  not the airline domain as a whole.
+
+== 2. Wrong traces: what type of tool do they pick?
+  86 of 221 traces have a wrong top tool
+  type of the wrong pick: {'WRITE': 20, 'READ': 65, 'GENERIC': 1}
+  gold is WRITE: 52 wrong traces -> picked {'WRITE': 8, 'READ': 44} (85% picked a READ lookup)
+  gold is READ: 19 wrong traces -> picked {'READ': 15, 'WRITE': 3, 'GENERIC': 1} (79% picked a READ lookup)
+  gold is GENERIC: 15 wrong traces -> picked {'WRITE': 9, 'READ': 6} (40% picked a READ lookup)
+  most common wrong picks: [('get_reservation_details', 28), ('get_user_details', 22), ('update_reservation_flights', 18), ('get_flight_status', 9), ('search_direct_flight', 6)]
