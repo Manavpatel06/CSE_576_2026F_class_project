@@ -123,7 +123,7 @@ def example_rows(snapshot: str) -> dict:
 
 def order_figure(sw: dict, path: Path):
     plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"],
-                         "mathtext.fontset": "stix", "font.size": 8})
+                         "mathtext.fontset": "stix", "font.size": 8, "pdf.fonttype": 42})
     names = [("helper", "Correct helper $H$"), ("wrong_helper", "Wrong helper $H_B$"),
              ("helper_vs_RtoB", "$H$ vs. $R_{\\to B}$"), ("filler", "Filler (control)")]
     panels = [(lab, sw[k]) for k, lab, _ in MODELS if sw.get(k)]
