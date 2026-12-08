@@ -110,23 +110,46 @@ def validate(ids, snaps, csv_rows, score_fn, tol):
     return rows, ok
 
 
+def self_check(ids, snaps, fast_fn, ref_fn, tol):
+    """Model-independent check (for models other than Prem's Qwen3-14B, where rq4_scores.csv
+    does not apply): the fast cached scorer must agree with the slow full-forward reference.
+    Returns (rows, ok). ok = same top tool everywhere and max |dp_gt| <= tol."""
+    rows, ok = [], True
+    for sid in ids:
+        s = snaps[sid]
+        for cond, text in (("ctx", ""), ("ctx+R", s["reasoning"])):
+            fast = summarize(fast_fn(s, text), s["gt_tool"])
+            ref = summarize(ref_fn(s, text), s["gt_tool"])
+            d = abs(fast["p_gt"] - ref["p_gt"])
+            same = fast["top_tool"] == ref["top_tool"]
+            ok = ok and same and d <= tol
+            rows.append({"id": sid, "cond": cond, "p_gt_fast": fast["p_gt"], "p_gt_ref": ref["p_gt"],
+                         "abs_diff": d, "top_fast": fast["top_tool"], "top_ref": ref["top_tool"], "same_top": same})
+    return rows, ok
+
+
 # ---------- the real model ----------
 
-def make_real_scorer(model_name, dtype, replay_path, nocache):
+def make_real_scorer(model_name, dtype, replay_path, nocache, with_ref=False):
     sys.path.insert(0, str(HERE / "vendor"))
     import common
 
     replay = common.load_replay(replay_path)
     names = common.tool_names(replay)
     tok, model = common.load_model(model_name, dtype)
+    problems = common.check_template(tok)
+    if problems:
+        raise ValueError(f"{model_name}: chat template is not the Qwen3 format the scorer prefills: {problems}")
     scorer = common.ToolScorer(model, tok, names)
-    fn = scorer.score_nocache if nocache else scorer.score
 
-    def score_fn(snap, text):
-        base = common.render(tok, snap["system"], snap["messages"], replay["tools"], thinking=True)
-        return fn(common.assistant_prefix(base, text))
+    def make(fn):
+        def score_fn(snap, text):
+            base = common.render(tok, snap["system"], snap["messages"], replay["tools"], thinking=True)
+            return fn(common.assistant_prefix(base, text))
+        return score_fn
 
-    return score_fn
+    fast = make(scorer.score_nocache if nocache else scorer.score)
+    return (fast, make(scorer.score_nocache)) if with_ref else fast
 
 
 def main(argv=None):
@@ -141,6 +164,8 @@ def main(argv=None):
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--nocache", action="store_true", help="use the slow full-forward reference scorer")
     ap.add_argument("--validate", action="store_true")
+    ap.add_argument("--self-check", action="store_true",
+                    help="for non-14B models: compare cached vs full-forward scorer on --validate-ids")
     ap.add_argument("--validate-ids", nargs="+", default=["t17_a1", "t48_a0", "t42_a8"])
     ap.add_argument("--tol", type=float, default=0.05)
     ap.add_argument("--dry-run", action="store_true")
@@ -149,7 +174,7 @@ def main(argv=None):
     try:
         snaps = load_snapshots(args.snapshots)
         points = json.load(open(args.points, encoding="utf-8"))
-        if args.validate:
+        if args.validate or args.self_check:
             ids = args.validate_ids
         else:
             traces = load_jsonl(args.traces)
@@ -163,7 +188,19 @@ def main(argv=None):
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
 
-    score_fn = make_real_scorer(args.model, args.dtype, args.replay, args.nocache)
+    try:
+        score_fn = make_real_scorer(args.model, args.dtype, args.replay, args.nocache, with_ref=args.self_check)
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    if args.self_check:
+        fast_fn, ref_fn = score_fn
+        rows, ok = self_check(ids, snaps, fast_fn, ref_fn, args.tol)
+        for r in rows:
+            print(f"{r['id']:8s} {r['cond']:6s} p_gt fast={r['p_gt_fast']:.4f} ref={r['p_gt_ref']:.4f} "
+                  f"diff={r['abs_diff']:.4f} top fast={r['top_fast']} ref={r['top_ref']} same={r['same_top']}")
+        print("SELF-CHECK", "PASSED" if ok else "FAILED", f"(tol={args.tol})")
+        return 0 if ok else 2
     if args.validate:
         with open(args.prem_scores, newline="", encoding="utf-8") as f:
             rows, ok = validate(ids, snaps, list(csv.DictReader(f)), score_fn, args.tol)

@@ -374,9 +374,18 @@ class ToolScorer:
         raw = {}
         with torch.no_grad():
             for name, f in zip(self.names, fulls):
-                o = self.model(input_ids=torch.tensor([f], device=self.model.device))
-                lps = torch.log_softmax(o.logits[0].float(), -1)
-                raw[name] = sum(lps[j - 1, f[j]].item() for j in range(L, len(f)))
+                # Only positions L-1 .. len(f)-1 predict the tool-name tokens; keeping just those
+                # logits (not all ~8k x vocab) avoids running out of GPU memory on large models.
+                keep = len(f) - L + 1
+                ids = torch.tensor([f], device=self.model.device)
+                try:
+                    logits = self.model(input_ids=ids, logits_to_keep=keep).logits[0, -keep:]
+                except TypeError:  # older transformers without logits_to_keep
+                    logits = self.model(input_ids=ids).logits[0, -keep:]
+                lps = torch.log_softmax(logits.float(), -1)
+                # lps row i is position (L-1)+i, so position j-1 is row j-L.
+                raw[name] = sum(lps[j - L, f[j]].item() for j in range(L, len(f)))
+                del logits, lps
         return normalize(raw)
 
 

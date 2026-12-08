@@ -127,6 +127,21 @@ class Validation(unittest.TestCase):
         self.assertFalse(ok)
 
 
+
+class SelfCheck(unittest.TestCase):
+    def test_identical_scorers_pass(self):
+        rows, ok = sc.self_check(["p1", "p2"], snaps(), fake_score, fake_score, 0.05)
+        self.assertTrue(ok)
+        self.assertEqual(len(rows), 4)
+
+    def test_fail_on_large_diff(self):
+        ref = lambda s, t: lp(0.5, 0.4, 0.1) if t == "" else fake_score(s, t)
+        self.assertFalse(sc.self_check(["p1"], snaps(), fake_score, ref, 0.05)[1])
+
+    def test_fail_on_top_tool_mismatch(self):
+        ref = lambda s, t: lp(0.1, 0.8, 0.1)
+        self.assertFalse(sc.self_check(["p1"], snaps(), fake_score, ref, 1.0)[1])
+
 class RealFiles(unittest.TestCase):
     def test_validate_ids_exist_and_dry_plan(self):
         s, c = HERE / "inputs" / "snapshots.jsonl", HERE / "inputs" / "rq4_scores.csv"

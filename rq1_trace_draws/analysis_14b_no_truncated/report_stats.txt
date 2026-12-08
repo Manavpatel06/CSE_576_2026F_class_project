@@ -1,0 +1,33 @@
+﻿=== all traces 30 points 240 traces
+  ctx P                            0.650094 [0.481192, 0.814046]
+  ctx top1                         0.633333 [0.466667, 0.800000]
+  stored P                         0.566203 [0.398788, 0.732877]
+  stored top1                      0.566667 [0.400000, 0.733333]
+  sampled P (trace-wtd)            0.578247 [0.423546, 0.728358]
+  sampled top1 (trace-wtd)         0.583333 [0.429167, 0.733333]
+  agree same                       0.954918 [0.911623, 0.987900]
+  agree indep                      0.794962 [0.705273, 0.877189]
+  gap                              0.159956 [0.097067, 0.228920]
+  flip(top tool)                   0.198810 [0.119048, 0.285714]
+  delta sampled-ctx (point mean)   -0.071847 [-0.196913, 0.062926]
+  delta stored-ctx                 -0.083891 [-0.214889, 0.044362]
+  all draws gold 11 some 12 none 7 split(2+ tools) 15
+  draws per point [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+=== drop truncated 29 points 221 traces
+  ctx P                            0.638028 [0.465358, 0.806253]
+  ctx top1                         0.620690 [0.448276, 0.793103]
+  stored P                         0.551517 [0.378847, 0.723936]
+  stored top1                      0.551724 [0.379310, 0.724138]
+  sampled P (trace-wtd)            0.606874 [0.446799, 0.755755]
+  sampled top1 (trace-wtd)         0.610860 [0.452055, 0.757848]
+  agree same                       0.969765 [0.939853, 0.990440]
+  agree indep                      0.804433 [0.715937, 0.883365]
+  gap                              0.165332 [0.098306, 0.240641]
+  flip(top tool)                   0.199507 [0.117816, 0.290230]
+  delta sampled-ctx (point mean)   -0.047606 [-0.168858, 0.077403]
+  delta stored-ctx                 -0.086511 [-0.224414, 0.043620]
+  all draws gold 11 some 11 none 7 split(2+ tools) 14
+  draws per point [6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+=== check: report definition of "independent traces" = sum_a mean_p(a)^2 (self-pairs included)
+  all  0.815
+  drop 0.8267
