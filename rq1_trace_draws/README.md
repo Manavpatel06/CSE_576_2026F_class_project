@@ -55,7 +55,7 @@ rq1_trace_draws/
 No download is needed to reproduce the results: the inputs and all model outputs are committed.
 
 - `inputs/snapshots.jsonl` and `inputs/rq4_scores.csv` come from the RQ4 pipeline on the `Prem`
-  branch (`rq4/`), which replays the gold action sequences of the τ²-bench airline domain.
+  branch (`rq4/`, commit `4c96f90`), which replays the gold action sequences of the τ²-bench airline domain.
 - `vendor/common.py` and `vendor/airline_replay.json` are copies of the RQ4 prompt builder, scorer
   and airline configuration, so that RQ1 scores exactly as RQ4 does.
 - Model weights (`Qwen/Qwen3-14B`) are downloaded from Hugging Face into `HF_HOME` on a login
@@ -96,9 +96,9 @@ uses a fixed seed per point and draw (20000 + 100 x the point's index among the 
 
 ## License and notices
 
-The code in this folder is covered by the repository's `LICENSE` file at the root
-([TODO: name the license, e.g. MIT, and what it covers]). Third-party material keeps its own
-terms:
+The code, scripts and result files in this folder are released under the MIT License in the
+repository's root `LICENSE` file. The license does not cover the third-party material below,
+which keeps its own terms:
 
 - Qwen3-14B weights (Qwen team) are not redistributed here; see their model
   cards on Hugging Face for their license.
@@ -106,6 +106,6 @@ terms:
   its license.
 - `vendor/` contains team code from the RQ4 pipeline on the `Prem` branch.
 
-© 2026 [TODO: copyright holder(s)]
-Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University.
+© 2026 Venkatesh Mishra  
+Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University.  
 Course instructor: Dr. Vivek Gupta.
